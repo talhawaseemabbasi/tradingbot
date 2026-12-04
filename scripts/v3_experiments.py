@@ -183,6 +183,8 @@ def manifest(exp_id: str, files: dict[str, Any]) -> dict[str, Any]:
 def build(force: bool = False) -> None:
     for exp_id, spec in specs().items():
         d = EXP_DIR / exp_id
+        # Freqtrade opens its sqlite db_url before any strategy code runs: the state dir must exist before first start.
+        (ROOT / "user_data" / "state" / "experiments" / exp_id).mkdir(parents=True, exist_ok=True)
         files = files_for(exp_id, spec)
         man = manifest(exp_id, files)
         old = d / "MANIFEST.json"

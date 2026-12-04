@@ -23,11 +23,17 @@ are inline SVG. Dark-mode-first (`<html class="dark">`, Tailwind `darkMode: 'cla
 
 ## Evidence labels
 
-Every performance figure carries a badge derived from the API's `evidence` field:
-`PAPER (simulated fills)`, `LIVE (real money)`, `Historical backtest`, `EXPERIMENTAL PAPER (simulated
-fills)` (V3 research accounts), or `EVIDENCE UNKNOWN` for anything unexpected. V1 endpoints without `evidence` use the response's `mode` (same rule as the
-backend). Research / validation results on the Deployment and AI-model pages are labelled
-"Historical backtest" and drawn in a separate dashed-violet section, apart from account performance.
+Every performance figure carries a badge derived from the API's `evidence` field (or, in the evidence
+comparison, the evidence-type key). The categories are distinct and named the same everywhere
+(`src/labels.ts`): **Historical research** (`backtest`, `historical_backtest`), **Locked holdout**
+(`locked_holdout`), **Experimental shadow** (`experimental_shadow`, signals only), **Experimental paper
+trading** (`experimental paper`, the V3 research accounts), **Approved paper trading** (`paper`, the
+production paper account, `approved_prospective_paper`), **Exchange testnet** (`exchange_testnet`,
+execution checks only, not strategy performance) and **Real-money trading** (`live`, `real_money`).
+Anything unexpected is `EVIDENCE UNKNOWN`. V1 endpoints without `evidence` use the response's `mode`
+(same rule as the backend). Research / validation results on the Deployment and AI-model pages are
+labelled "Historical research" and drawn in a separate dashed-violet section, apart from account
+performance.
 
 ## Pages (hash routing, `#/<page>`)
 
@@ -56,14 +62,32 @@ market data stale beyond 2 candles of its timeframe (same rule as the backend da
 ## Experiments page
 
 Shows the V3 forward research accounts (separate dry-run bots, 100 USDT virtual each) under a fixed
-"NOT production validation" banner (text from the API's `note` when present), and an evidence
-comparison with one column per evidence type, headed by the API's own `labels` map. A cell whose
-`available` is not `true` shows "unavailable" plus the API's `reason`; numbers are never combined
-across columns. For an account that has not started, or whose response lists `errors`, the backend's
-trade aggregates (computed from an empty trade list as `0`) are shown as unavailable; a not-started
-account's `config_intact: false` is reported as "not started", not as a config change. Observation
-progress uses only the API's `days_elapsed` and `days_remaining_to_minimum`. Pure helpers live in
+"NOT production validation" banner (text from the API's `note` when present), one card per account,
+and an evidence comparison with one column per evidence type (including `exchange_testnet`), headed by
+the API's own `labels` map.
+
+Each card carries a "SIMULATED · experimental paper / not approved validation" label and shows the
+strategy name and version, starting capital, total equity (including the reserve) with available /
+reserved / in-positions balances (the API's `reserved_note` explains that the reserve is not a loss),
+net P&L and return, completed trades, win rate, profit factor, max drawdown, days running, data
+coverage (`decision_coverage` with candles evaluated / expected), downtime and uptime, the next
+evaluation checkpoint, and the financial validation status (`validation_status` badge, never green,
+plus the verdict text). Secondary figures: fees, unrealized / realized P&L, exposure, Sharpe ratios,
+regime per pair, execution quality, and the API's time-to-evidence figure, labelled as an ESTIMATE
+from historical trade frequency (shown only when the API sends it).
+
+A null metric is shown as "unavailable" with its reason (the API's `unavailable[metric]`, or why it is
+withheld); nothing is computed or estimated in the UI. For an account that has not started, or whose
+response lists `errors`, the backend's placeholders (trade aggregates of `0`, total equity = starting
+balance) are shown as unavailable; a not-started account's `config_intact: false` is reported as "not
+started", not as a config change. Observation progress uses only the API's `days_elapsed` and
+`days_remaining_to_minimum`. A comparison cell whose `available` is not `true` shows "unavailable"
+plus the API's `reason`; numbers are never combined across columns. Pure helpers live in
 `src/experiments.ts`.
+
+Table cells: use `TD_WRAP` / `TH_WRAP` (`src/tableClasses.ts`) for text that should wrap. Appending
+`whitespace-normal` to `TD` does not work: Tailwind emits `.whitespace-nowrap` after
+`.whitespace-normal`, so nowrap wins regardless of class order.
 
 ## Auth and errors
 

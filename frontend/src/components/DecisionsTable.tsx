@@ -1,7 +1,7 @@
 import type { Decision, ListResponse } from '../api';
 import { flag, reasonList } from '../format';
 import type { Slot } from '../useDashboard';
-import { EmptyState, Na, StatusPill, TD, TH, TableWrap, Time } from './Display';
+import { EmptyState, Na, StatusPill, TD, TD_WRAP, TH, TableWrap, Time } from './Display';
 import { Panel } from './Panel';
 
 function detailsTitle(details: unknown): string | undefined {
@@ -43,7 +43,7 @@ function DecisionsBody({ items }: { items: Decision[] }) {
                   <Na />
                 )}
               </td>
-              <td className={`${TD} min-w-[12rem] whitespace-normal break-words`}>
+              <td className={`${TD_WRAP} min-w-[12rem]`}>
                 {reasons === null ? (
                   <Na />
                 ) : reasons.length === 0 ? (

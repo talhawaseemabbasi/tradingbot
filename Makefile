@@ -27,7 +27,8 @@ EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-e
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \
         train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
-        compose-check frontend experiments experiments-verify daily testnet-plan testnet-check
+        compose-check frontend experiments experiments-verify daily testnet-plan testnet-check backup-verify \
+        restore-test backup-export telegram-test watchdog-check watchdog-install watchdog-uninstall
 
 help:  ## list commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -74,6 +75,7 @@ research-holdout:  ## open the LOCKED V2 holdout once (refuses unless a candidat
 
 paper:  ## start paper stack: tradebot (V2 decision engine), AI shadow, scheduler/watchdog, read-only API/dashboard
 	@test -f .env || python3 scripts/setup.py
+	@rm -f user_data/state/OPERATOR_STOPPED
 	docker compose up -d tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api $(EXP_SERVICES)
 	@echo "Paper bot: container 'tradebot'. Dashboard/API: http://127.0.0.1:8090 (token in .env)"
 
@@ -83,8 +85,18 @@ dashboard: frontend  ## build the dashboard and (re)start the API that serves it
 
 MODE ?= paper
 
-backup:  ## consistent snapshot of state DBs (user_data/backups/<MODE>/<ts>); MODE=paper by default
-	$(PY) scripts/backup_cli.py backup $(MODE)
+backup:  ## consistent, verified snapshot of EVERY account (paper, AI shadow, experiments); ACCOUNT=paper|ai_shadow|experiments/<ID> for one
+	$(PY) scripts/backup_cli.py backup $(or $(ACCOUNT),all)
+
+backup-verify:  ## integrity-check the latest snapshot of every account
+	$(PY) scripts/backup_cli.py verify
+
+restore-test:  ## restore the latest snapshots into a temporary directory and open them (live state untouched)
+	$(PY) scripts/backup_cli.py restore-test
+
+backup-export:  ## ENCRYPTED off-device export (asks for a passphrase; OUT=/path/to/usb or folder). Never uploads anything.
+	@test -x .venv/bin/python || (echo "needs the local venv: make setup-local"; exit 2)
+	PYTHONPATH=backend .venv/bin/python scripts/backup_export.py export $(if $(OUT),--out "$(OUT)",)
 
 restore:  ## restore a snapshot (stops the bot first): make restore BACKUP=user_data/backups/paper/<ts>
 	@test -n "$(BACKUP)" || (echo "usage: make restore BACKUP=user_data/backups/paper/<ts>"; exit 2)
@@ -113,6 +125,7 @@ logs:  ## follow paper bot + scheduler logs
 	docker compose logs -f --tail 200 tradebot tradebot-scheduler
 
 stop:  ## graceful stop of paper services incl. experiment accounts (positions are NOT liquidated)
+	@mkdir -p user_data/state && date -u +%FT%TZ > user_data/state/OPERATOR_STOPPED
 	docker compose stop tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api $(EXP_SERVICES)
 
 kill:  ## ENGAGE persistent kill switch (blocks entries; exits/stops stay managed)
@@ -120,7 +133,9 @@ kill:  ## ENGAGE persistent kill switch (blocks entries; exits/stops stay manage
 	else $(HOSTPY) scripts/tm.py kill --reason "$${REASON:-manual kill switch}"; fi
 
 emergency-stop: kill  ## kill switch, then stop every trading process incl. experiment bots (no liquidation; docs/RUNBOOK.md)
+	@mkdir -p user_data/state && date -u +%FT%TZ > user_data/state/OPERATOR_STOPPED
 	docker compose stop tradebot tradebot-ai-shadow $(EXP_SERVICES)
+	-docker compose --profile live stop tradebot-live
 
 unkill:  ## disengage kill switch (interactive, human review)
 	@if $(BOT_UP); then $(TM_TTY) unkill; else $(HOSTPY) scripts/tm.py unkill; fi
@@ -145,10 +160,29 @@ experiments:  ## V3 forward experiment accounts: status table (experimental pape
 experiments-verify:  ## verify frozen experiment configs (hashes) - refuses edited experiments
 	$(HOSTPY) scripts/v3_experiments.py verify
 
-daily:  ## ONE daily monitoring command: containers, heartbeats, halts, data freshness, backups, experiments
-	@docker ps -a --filter name=tradebot --format 'table {{.Names}}\t{{.Status}}'
+daily:  ## ONE daily monitoring command: containers+health, CPU/memory, heartbeats, experiments, data, backups, errors, risk, live lock
+	@docker ps -a --filter label=com.docker.compose.project=tradebot --format 'table {{.Names}}\t{{.Status}}'
+	@docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' $$(docker ps -q --filter label=com.docker.compose.project=tradebot) 2>/dev/null || true
+	@test ! -f user_data/state/OPERATOR_STOPPED || echo "NOTE: operator stop marker present - run 'make paper' to resume"
 	@docker compose exec -T tradebot-scheduler python scripts/daily_check.py; rc=$$?; \
 	docker compose exec -T tradebot-scheduler python scripts/experiments.py status; exit $$rc
+
+telegram-test:  ## send ONE test alert through the outbound-only notifier (needs TRADEMIND_TELEGRAM_* in .env; docs/TELEGRAM_SETUP.md)
+	docker compose exec -T tradebot-scheduler python scripts/telegram_test.py
+
+watchdog-check:  ## run the host watchdog once in dry-run mode (what it would do)
+	/usr/bin/python3 scripts/host_watchdog.py --dry-run
+
+watchdog-install:  ## macOS: install the host watchdog LaunchAgent (every 5 min; alerts if Docker is down, restarts unhealthy tradebot containers)
+	@mkdir -p $(HOME)/Library/LaunchAgents user_data/logs
+	sed "s#__ROOT__#$(CURDIR)#g" deploy/macos/com.trademind.watchdog.plist.template > $(HOME)/Library/LaunchAgents/com.trademind.watchdog.plist
+	-launchctl bootout gui/$$(id -u)/com.trademind.watchdog 2>/dev/null
+	launchctl bootstrap gui/$$(id -u) $(HOME)/Library/LaunchAgents/com.trademind.watchdog.plist
+	@echo "installed; log: user_data/logs/host_watchdog.log  (remove: make watchdog-uninstall)"
+
+watchdog-uninstall:  ## macOS: remove the host watchdog LaunchAgent
+	-launchctl bootout gui/$$(id -u)/com.trademind.watchdog
+	rm -f $(HOME)/Library/LaunchAgents/com.trademind.watchdog.plist
 
 testnet-plan:  ## list the Binance SPOT TESTNET execution checks (no network)
 	$(HOSTPY) scripts/testnet_check.py plan

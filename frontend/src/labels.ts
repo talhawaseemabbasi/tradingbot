@@ -7,61 +7,119 @@ import { isFiniteNumber, type Level } from './format';
 
 // ---------------------------------------------------------------- evidence
 
-export type EvidenceKind = 'paper' | 'live' | 'backtest' | 'backtest+paper' | 'experimental' | 'unknown';
+/**
+ * Evidence categories, weakest to strongest. Every label in the UI uses one of these names:
+ * Historical research, Locked holdout, Experimental shadow, Experimental paper trading,
+ * Approved paper trading, Exchange testnet, Real-money trading. `backtest+paper` is the combined
+ * label of the models endpoint; `unknown` is anything unrecognised.
+ */
+export type EvidenceKind =
+  | 'backtest'
+  | 'holdout'
+  | 'shadow'
+  | 'experimental'
+  | 'paper'
+  | 'testnet'
+  | 'live'
+  | 'backtest+paper'
+  | 'unknown';
 
 export interface EvidenceInfo {
   kind: EvidenceKind;
-  /** Short badge text, e.g. "PAPER (simulated fills)". */
+  /** Badge text, e.g. "Production paper account (approved strategies only, simulated fills)". */
   label: string;
+  /** Category name only, e.g. "Approved paper trading" (narrow places such as column headers). */
+  short: string;
   /** One-sentence explanation for the tooltip / small print. */
   detail: string;
   /** The raw value as received (for the tooltip), or null if missing. */
   raw: string | null;
 }
 
-const EVIDENCE: Record<Exclude<EvidenceKind, 'unknown'>, { label: string; detail: string }> = {
-  paper: {
-    label: 'PAPER (simulated fills)',
-    detail: 'Paper trading with simulated fills. Not real money and not proof of live profitability.',
-  },
-  live: {
-    label: 'LIVE (real money)',
-    detail: 'Results of the live account, traded with real money.',
-  },
+const EVIDENCE: Record<Exclude<EvidenceKind, 'unknown'>, { label: string; short: string; detail: string }> = {
   backtest: {
-    label: 'Historical backtest',
-    detail: 'Simulated on past market data. Not account performance and no guarantee of future results.',
-  },
-  'backtest+paper': {
-    label: 'Historical backtest + PAPER (simulated fills)',
+    label: 'Historical research (backtest)',
+    short: 'Historical research',
     detail:
-      'Research / validation results from historical data combined with paper-trading state. None of it is real-money performance.',
+      'Development research simulated on past market data (walk-forward backtest, simulated fills). Not account performance and no guarantee of future results.',
+  },
+  holdout: {
+    label: 'Locked holdout',
+    short: 'Locked holdout',
+    detail:
+      'Sealed out-of-sample data, opened only once for a frozen candidate that passed every development gate, with owner authorization.',
+  },
+  shadow: {
+    label: 'Experimental shadow (signals only)',
+    short: 'Experimental shadow',
+    detail: 'Signals logged in real time without opening positions. No P&L, not validation.',
   },
   experimental: {
-    label: 'EXPERIMENTAL PAPER (simulated fills)',
+    label: 'Experimental paper trading (simulated fills)',
+    short: 'Experimental paper trading',
     detail:
-      'Research account with simulated fills and a virtual balance. Not production validation and never promotes a strategy automatically.',
+      'Research account with simulated fills and a virtual balance. Not approved validation and never promotes a strategy automatically.',
+  },
+  paper: {
+    label: 'Production paper account (approved strategies only, simulated fills)',
+    short: 'Approved paper trading',
+    detail:
+      'Production paper account: only owner-approved strategies may trade, with simulated fills and no real money. Not proof of live profitability.',
+  },
+  testnet: {
+    label: 'Exchange testnet (test funds)',
+    short: 'Exchange testnet',
+    detail:
+      'Exchange execution checks with test funds (order placement, fills, cancellation). Says nothing about strategy profitability.',
+  },
+  live: {
+    label: 'Real-money trading',
+    short: 'Real-money trading',
+    detail: 'Results of the live account, traded with real money.',
+  },
+  'backtest+paper': {
+    label: 'Historical research + Approved paper trading',
+    short: 'Historical research + Approved paper trading',
+    detail:
+      'Research / validation results from historical data combined with paper-trading state (simulated fills). None of it is real-money performance.',
   },
 };
+
+/**
+ * Accepted spellings per category: the API's `evidence` values ("paper", "live", "backtest",
+ * "backtest+paper", "experimental paper") and the evidence-type keys of GET /api/v3/comparison.
+ */
+const EVIDENCE_ALIASES: Record<Exclude<EvidenceKind, 'unknown'>, readonly string[]> = {
+  backtest: ['backtest', 'historical backtest', 'historical_backtest', 'historical research'],
+  holdout: ['locked_holdout', 'locked holdout'],
+  shadow: ['experimental_shadow', 'experimental shadow'],
+  experimental: ['experimental paper', 'experimental_paper', 'experimental paper trading'],
+  paper: ['paper', 'approved_prospective_paper', 'approved paper', 'approved paper trading'],
+  testnet: ['exchange_testnet', 'exchange testnet', 'testnet'],
+  live: ['live', 'real_money', 'real money', 'real-money trading'],
+  'backtest+paper': ['backtest+paper', 'paper+backtest'],
+};
+
+const ALIAS_TO_KIND = new Map<string, EvidenceKind>(
+  (Object.entries(EVIDENCE_ALIASES) as Array<[EvidenceKind, readonly string[]]>).flatMap(([kind, names]) =>
+    names.map((n): [string, EvidenceKind] => [n, kind]),
+  ),
+);
 
 function norm(v: unknown): string | null {
   return typeof v === 'string' && v.trim() ? v.trim().toLowerCase() : null;
 }
 
-/** Badge information for an `evidence` value reported by the API. */
+/** Badge information for an `evidence` value (or a comparison evidence-type key) reported by the API. */
 export function evidenceInfo(v: unknown): EvidenceInfo {
   const raw = typeof v === 'string' ? v : v === null || v === undefined ? null : JSON.stringify(v);
   const n = norm(v);
-  let kind: EvidenceKind = 'unknown';
-  if (n === 'paper') kind = 'paper';
-  else if (n === 'live') kind = 'live';
-  else if (n === 'backtest' || n === 'historical backtest') kind = 'backtest';
-  else if (n === 'backtest+paper' || n === 'paper+backtest') kind = 'backtest+paper';
-  else if (n === 'experimental paper' || n === 'experimental_paper') kind = 'experimental';
+  const kind: EvidenceKind = (n !== null ? ALIAS_TO_KIND.get(n) : undefined) ?? 'unknown';
   if (kind === 'unknown') {
     return {
       kind,
       label: 'EVIDENCE UNKNOWN',
+      short: 'Evidence unknown',
       detail: `The API did not report a recognised evidence label (${raw === null ? 'missing' : JSON.stringify(raw)}). Treat these figures as unverified.`,
       raw,
     };

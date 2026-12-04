@@ -658,8 +658,8 @@ class TradeMindBaseStrategy(IStrategy):
             self.risk.store.record_signal(
                 pair, row["date"].to_pydatetime(), pred if pred is None or math.isfinite(pred) else None,
                 self.entry_threshold() if prediction_col else None,
-                int(row["do_predict"]) if "do_predict" in df else None,
-                int(row.get("enter_long", 0) or 0) == 1,
+                _int_or_none(row["do_predict"]) if "do_predict" in df else None,
+                _int_or_none(row.get("enter_long")) == 1,  # enter_long is NaN on candles without a signal
                 self._model_ts(pair),
                 {"stop_frac": _f(row.get("tm_stop_frac")), "atr_pct": _f(row.get("tm_atr_pct")),
                  "vol_ok": bool(row.get("tm_vol_ok", False))},
@@ -670,6 +670,11 @@ class TradeMindBaseStrategy(IStrategy):
 
     def _model_ts(self, pair: str) -> str | None:
         return None
+
+
+def _int_or_none(v: Any) -> int | None:
+    x = _f(v)
+    return None if x is None else int(x)
 
 
 def _f(v: Any) -> float | None:

@@ -57,6 +57,7 @@ class Scheduler:
     def startup(self, now: datetime | None = None) -> dict[str, Any] | None:
         """On (re)start: record the downtime since the last scheduler heartbeat (host asleep, Docker down, crash)."""
         now = now or datetime.now(UTC)
+        self.state["started_at"] = now.isoformat()
         o = ops.detect_outage(self.root, self.state.get("heartbeat"), now)
         if o:
             self.notifier.send("outage_recovered", f"TradeMind stack was OFFLINE {o['start']} -> {o['end']} "

@@ -17,9 +17,10 @@ import {
   formatSignedMoney,
   formatSignedPct,
   isFiniteNumber,
+  parseUtc,
   type Level,
 } from './format';
-import { verdictLevel } from './labels';
+import { evidenceInfo, verdictLevel } from './labels';
 
 const MINUS = '−';
 
@@ -168,12 +169,112 @@ export function splitVerdict(v: unknown): { head: string; rest: string | null } 
   return { head: m[1].trim(), rest: m[2].trim() || null };
 }
 
-/** Verdict colour from its leading word: PASS ok, FAIL error, INCONCLUSIVE warn, OBSERVED info. */
+/**
+ * Verdict colour from its leading word: PASS ok, FAIL error, INCONCLUSIVE / NOT VALIDATED warn,
+ * OBSERVED info.
+ */
 export function experimentVerdictLevel(v: unknown): Level {
   const parts = splitVerdict(v);
   if (parts === null) return 'unknown';
-  if (parts.head.toUpperCase() === 'OBSERVED') return 'info';
+  const head = parts.head.toUpperCase();
+  if (head === 'OBSERVED') return 'info';
+  if (head === 'NOT VALIDATED') return 'warn';
   return verdictLevel(parts.head);
+}
+
+// ---------------------------------------------------------------- financial validation status
+
+export type ValidationKind = 'not_started' | 'collecting' | 'futility' | 'ready' | 'confirmatory_done' | 'unknown';
+
+export interface ValidationInfo {
+  kind: ValidationKind;
+  /** The API's code as received (trimmed), or null. */
+  code: string | null;
+  level: Level;
+  label: string;
+  /** Tooltip text. */
+  detail: string;
+}
+
+const VALIDATION: Record<string, Omit<ValidationInfo, 'code'>> = {
+  NOT_STARTED: {
+    kind: 'not_started',
+    level: 'unknown',
+    label: 'not started',
+    detail: 'No forward evidence yet: the account has not started.',
+  },
+  COLLECTING: {
+    kind: 'collecting',
+    level: 'info',
+    label: 'collecting evidence',
+    detail:
+      'NOT VALIDATED. Forward evidence is still being collected toward the pre-registered checkpoints (>= 90 days and 200 closed trades for the single confirmatory test).',
+  },
+  FUTILITY: {
+    kind: 'futility',
+    level: 'error',
+    label: 'futility flag',
+    detail:
+      'Evidence of negative expectancy at a futility look (non-binding; the owner decides on retirement). Not validated.',
+  },
+  READY_FOR_CONFIRMATORY_TEST: {
+    kind: 'ready',
+    level: 'warn',
+    label: 'confirmatory test due',
+    detail: 'The trades_200 checkpoint is reached: the single pre-registered confirmatory test is due. Not validated yet.',
+  },
+  CONFIRMATORY_TEST_DONE: {
+    kind: 'confirmatory_done',
+    level: 'info',
+    label: 'confirmatory test recorded',
+    detail:
+      'The confirmatory test is recorded; the financial acceptance criteria still apply. Even a forward PASS is experimental paper evidence only, never approved validation.',
+  },
+};
+
+/**
+ * Badge for `validation_status`. Nothing maps to "ok": an experiment account never counts as
+ * approved validation, whatever its status. Unknown or missing codes are "unknown".
+ */
+export function validationStatus(v: unknown): ValidationInfo {
+  const code = str(v);
+  const key = code === null ? '' : code.toUpperCase().replace(/[\s-]+/g, '_');
+  const known = VALIDATION[key];
+  if (known) return { ...known, code };
+  return {
+    kind: 'unknown',
+    code,
+    level: 'unknown',
+    label: code ?? 'validation status unavailable',
+    detail: `The API did not report a recognised validation status (${code === null ? 'missing' : JSON.stringify(code)}).`,
+  };
+}
+
+// ---------------------------------------------------------------- evidence label of an account
+
+export const SIMULATED_LABEL = 'SIMULATED · experimental paper';
+export const NOT_APPROVED_TEXT = 'not approved validation';
+
+export interface AccountEvidence {
+  text: string;
+  /** False when the API contradicts the label (simulated: false, or another evidence value). */
+  consistent: boolean;
+  detail: string;
+}
+
+/**
+ * The fixed "SIMULATED · experimental paper" label every account carries. It is flagged as
+ * inconsistent when the API reports `simulated: false` or an evidence value other than experimental paper.
+ */
+export function accountEvidence(a: { simulated?: unknown; evidence?: unknown }): AccountEvidence {
+  const consistent = evidenceInfo(a.evidence).kind === 'experimental' && a.simulated !== false;
+  return {
+    text: SIMULATED_LABEL,
+    consistent,
+    detail: consistent
+      ? 'Simulated fills on a virtual balance (Freqtrade dry run). Experimental paper trading: not approved validation and never promotes a strategy.'
+      : `The API reported simulated=${JSON.stringify(a.simulated ?? null)} and evidence=${JSON.stringify(a.evidence ?? null)}; expected simulated=true and evidence "experimental paper".`,
+  };
 }
 
 // ---------------------------------------------------------------- integrity
@@ -246,13 +347,38 @@ export function configIntegrity(a: {
  * Trade-derived aggregates (closed trades, wins / losses, win rate, profit factor, expectancy, realized
  * P&L and drawdown, fees) are shown only for a started account whose response lists no errors: the
  * backend computes them from an empty trade list (0 / 0.0) when the account has not started or its trade
- * database is missing or unreadable, so they would otherwise read as real zeros.
+ * database is missing or unreadable, so they would otherwise read as real zeros. The same applies to the
+ * balances (the backend reports total equity = virtual balance + 0 + 0 before the start).
  */
 export function tradeStatsUsable(a: { started_at?: unknown; status?: unknown; errors?: unknown }): boolean {
   return hasStarted(a) && !reportsErrors(a.errors);
 }
 
-export const NOT_MEANINGFUL_TEXT = 'n < 30 trades: not statistically meaningful';
+/** Short reasons (shown next to each withheld value); the page explains the placeholders once. */
+export const NOT_STARTED_REASON = 'account has not started';
+export const ERRORS_REASON = 'withheld: the API reported errors for this account';
+export const NO_REASON = 'not reported by the API (no reason given)';
+
+/** Why observed values of an account are withheld, or null when they can be shown. */
+export function withheldReason(a: { started_at?: unknown; status?: unknown; errors?: unknown }): string | null {
+  if (!hasStarted(a)) return NOT_STARTED_REASON;
+  if (reportsErrors(a.errors)) return ERRORS_REASON;
+  return null;
+}
+
+/** The API's `unavailable` map (metric -> reason), keeping only non-empty string reasons. */
+export function apiReasons(v: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!isObj(v)) return out;
+  for (const [k, r] of Object.entries(v)) {
+    const s = str(r);
+    if (s !== null) out[k] = s;
+  }
+  return out;
+}
+
+/** The API's `statistically_meaningful` flag (n >= the protocol minimum, currently 200 closed trades) is false. */
+export const NOT_MEANINGFUL_TEXT = 'sample below the protocol minimum: not statistically meaningful';
 
 /** Small-sample warning; shown unless the API explicitly says the sample is meaningful. */
 export function significanceNote(v: unknown): string | null {
@@ -284,11 +410,133 @@ export function strategyViews(v: unknown): StrategyView[] | null {
   });
 }
 
+export interface CheckpointView {
+  id: string | null;
+  /** As received: an ISO time for dated checkpoints, a text such as "at 30 closed trades (0/30)" otherwise. */
+  due: string | null;
+  /** `due` parsed as a time, or null when it is a trade-count condition (or unparseable). */
+  dueTime: Date | null;
+  kind: string | null;
+  reached: boolean | null;
+}
+
+export function checkpointView(v: unknown): CheckpointView | null {
+  if (!isObj(v)) return null;
+  const due = str(v.due);
+  return {
+    id: str(v.id),
+    due,
+    dueTime: parseUtc(due),
+    kind: str(v.kind),
+    reached: typeof v.reached === 'boolean' ? v.reached : null,
+  };
+}
+
+export interface RegimeEntry {
+  pair: string;
+  regime: string | null;
+}
+
+/** Latest regime per pair, sorted by pair; null when not reported. */
+export function regimeList(v: unknown): RegimeEntry[] | null {
+  if (!isObj(v)) return null;
+  return Object.entries(v)
+    .map(([pair, r]) => ({ pair, regime: str(r) }))
+    .sort((a, b) => a.pair.localeCompare(b.pair));
+}
+
+export interface ExecutionQualityView {
+  basis: string | null;
+  entriesMeasured: number | null;
+  entrySlippageBp: number | null;
+  exitsMeasured: number | null;
+  exitSlippageBp: number | null;
+  /** Closed trades per exit reason, most frequent first; null when not reported. */
+  exitReasons: Array<{ reason: string; count: number | null }> | null;
+}
+
+export function executionQualityView(v: unknown): ExecutionQualityView | null {
+  if (!isObj(v)) return null;
+  return {
+    basis: str(v.basis),
+    entriesMeasured: num(v.entries_measured),
+    entrySlippageBp: num(v.entry_slippage_bp_mean),
+    exitsMeasured: num(v.exits_measured),
+    exitSlippageBp: num(v.exit_slippage_bp_mean),
+    exitReasons: isObj(v.exit_reasons)
+      ? Object.entries(v.exit_reasons)
+          .map(([reason, c]) => ({ reason, count: num(c) }))
+          .sort((a, b) => (b.count ?? -1) - (a.count ?? -1) || a.reason.localeCompare(b.reason))
+      : null,
+  };
+}
+
+/** Why a slippage mean is null: the API's measured count of 0 means "nothing measured yet". */
+export function slippageReason(measured: number | null, what: 'entries' | 'exits'): string {
+  return measured === 0 ? `no ${what} measured yet` : NO_REASON;
+}
+
+export const TIME_TO_EVIDENCE_LABEL = 'ESTIMATE from historical trade frequency, not a result';
+
+export interface TimeToEvidenceView {
+  tradesPerMonth: number | null;
+  monthsTo30: number | null;
+  monthsTo200: number | null;
+  assumption: string | null;
+}
+
+/** The API's own time-to-evidence estimate; null when the API sends none (never estimated here). */
+export function timeToEvidenceView(v: unknown): TimeToEvidenceView | null {
+  if (!isObj(v)) return null;
+  return {
+    tradesPerMonth: num(v.expected_trades_per_month),
+    monthsTo30: num(v.months_to_30_trades),
+    monthsTo200: num(v.months_to_200_trades),
+    assumption: str(v.assumption),
+  };
+}
+
+/** Metric keys whose value is withheld for a not-started account or one whose response lists errors. */
+export const OBSERVED_KEYS = [
+  'closed_trades',
+  'wins',
+  'losses',
+  'win_rate',
+  'profit_factor',
+  'expectancy_usdt',
+  'realized_usdt',
+  'realized_return',
+  'fees_usdt',
+  'per_trade_sharpe',
+  'total_equity_usdt',
+  'tradable_equity_usdt',
+  'available_usdt',
+  'reserved_usdt',
+  'in_positions_usdt',
+  'net_pnl_usdt',
+  'net_return',
+  'unrealized_usdt',
+  'max_drawdown',
+  'daily_sharpe_annualized',
+  'exposure_fraction',
+  'decision_coverage',
+  'candles_expected',
+  'candles_evaluated',
+] as const;
+
+export type ObservedKey = (typeof OBSERVED_KEYS)[number];
+
 export interface AccountView {
   id: string | null;
+  /** Human strategy name from the API. */
+  label: string | null;
+  version: string | null;
+  evidence: AccountEvidence;
   status: ExperimentStatusInfo;
+  validation: ValidationInfo;
   started: boolean;
   startedAt: string | null;
+  /** Starting capital (configuration, shown even before the start). */
   virtualBalance: number | null;
   configHash: string | null;
   strategies: StrategyView[] | null;
@@ -302,14 +550,29 @@ export interface AccountView {
   expectancyUsdt: number | null;
   realizedUsdt: number | null;
   realizedReturn: number | null;
-  maxDrawdownRealized: number | null;
   feesUsdt: number | null;
+  perTradeSharpe: number | null;
   significance: string | null;
   openPositions: ExperimentPosition[] | null;
   recentTrades: ExperimentTrade[] | null;
-  equity: number | null;
+  /** TOTAL equity including the reserve (`total_equity_usdt`, or `equity` from older responses). */
+  totalEquity: number | null;
+  tradableEquity: number | null;
+  availableUsdt: number | null;
+  reservedUsdt: number | null;
+  reservedNote: string | null;
+  inPositionsUsdt: number | null;
+  netPnlUsdt: number | null;
+  netReturn: number | null;
   unrealizedUsdt: number | null;
-  maxDrawdownSampled: number | null;
+  /** Max drawdown of sampled total equity (`max_drawdown`, or `max_drawdown_sampled` from older responses). */
+  maxDrawdown: number | null;
+  dailySharpe: number | null;
+  exposureFraction: number | null;
+  decisionCoverage: number | null;
+  candlesExpected: number | null;
+  candlesEvaluated: number | null;
+  coverageBasis: string | null;
   heartbeatAgeS: number | null;
   downtimeHours: number | null;
   uptimeFraction: number | null;
@@ -317,52 +580,169 @@ export interface AccountView {
   halts: string[] | null;
   killSwitch: boolean | null;
   processBlocks: string[] | null;
+  regime: RegimeEntry[] | null;
+  executionQuality: ExecutionQualityView | null;
+  nextCheckpoint: CheckpointView | null;
+  checkpoints: CheckpointView[] | null;
+  timeToEvidence: TimeToEvidenceView | null;
   verdict: string | null;
   integrity: Integrity;
   errors: string[];
+  /** Why each null metric is unavailable, keyed by the API field name (e.g. `win_rate`). */
+  reasons: Record<string, string>;
 }
 
 /** Display view of one account from GET /api/v3/experiments (tolerates a malformed entry). */
 export function accountView(raw: unknown): AccountView {
   const a = isObj(raw) ? raw : {};
   const usable = tradeStatsUsable(a);
-  const trade = (v: unknown): number | null => (usable ? num(v) : null);
+  const started = hasStarted(a);
+  const withheld = withheldReason(a);
+  const fromApi = apiReasons(a.unavailable);
+  const reasons: Record<string, string> = {};
+  const fallback = (key: string, extra?: string): string =>
+    fromApi[key] ?? (!started ? NOT_STARTED_REASON : extra ?? NO_REASON);
+  /** An observed value: withheld (with its reason) unless the account has started and lists no errors. */
+  const observed = (key: ObservedKey, value: unknown, extra?: string): number | null => {
+    if (withheld !== null) {
+      reasons[key] = withheld;
+      return null;
+    }
+    const v = num(value);
+    if (v === null) reasons[key] = fallback(key, extra);
+    return v;
+  };
+  /** A value the backend itself reports as null when it is unknown. */
+  const plain = (key: string, value: unknown): number | null => {
+    const v = num(value);
+    if (v === null) reasons[key] = fallback(key);
+    return v;
+  };
+
+  const progress = observationProgress(a);
+  if (progress.elapsed === null) reasons.days_elapsed = fallback('days_elapsed');
+  const candlesExpected = observed('candles_expected', a.candles_expected);
+  const coverageExtra = candlesExpected === 0 ? 'no execution candle has closed since the start yet' : undefined;
+  const virtualBalance = num(a.virtual_balance_usdt);
+  if (virtualBalance === null) reasons.virtual_balance_usdt = fromApi.virtual_balance_usdt ?? NO_REASON;
+  const checkpoints = Array.isArray(a.checkpoints)
+    ? a.checkpoints.map(checkpointView).filter((c): c is CheckpointView => c !== null)
+    : null;
+
   return {
     id: str(a.experiment_id),
+    label: str(a.label),
+    version: str(a.version),
+    evidence: accountEvidence(a),
     status: experimentStatus(a.status),
-    started: hasStarted(a),
+    validation: validationStatus(a.validation_status),
+    started,
     startedAt: str(a.started_at),
-    virtualBalance: num(a.virtual_balance_usdt),
+    virtualBalance,
     configHash: str(a.config_hash),
     strategies: strategyViews(a.strategies),
-    progress: observationProgress(a),
+    progress,
     statsUsable: usable,
-    closedTrades: trade(a.closed_trades),
-    wins: trade(a.wins),
-    losses: trade(a.losses),
-    winRate: trade(a.win_rate),
-    profitFactor: trade(a.profit_factor),
-    expectancyUsdt: trade(a.expectancy_usdt),
-    realizedUsdt: trade(a.realized_usdt),
-    realizedReturn: trade(a.realized_return),
-    maxDrawdownRealized: trade(a.max_drawdown_realized),
-    feesUsdt: trade(a.fees_usdt),
+    closedTrades: observed('closed_trades', a.closed_trades),
+    wins: observed('wins', a.wins),
+    losses: observed('losses', a.losses),
+    winRate: observed('win_rate', a.win_rate),
+    profitFactor: observed('profit_factor', a.profit_factor),
+    expectancyUsdt: observed('expectancy_usdt', a.expectancy_usdt),
+    realizedUsdt: observed('realized_usdt', a.realized_usdt),
+    realizedReturn: observed('realized_return', a.realized_return),
+    feesUsdt: observed('fees_usdt', a.fees_usdt),
+    perTradeSharpe: observed('per_trade_sharpe', a.per_trade_sharpe),
     significance: significanceNote(a.statistically_meaningful),
     openPositions: Array.isArray(a.open_positions) ? (a.open_positions as ExperimentPosition[]) : null,
     recentTrades: Array.isArray(a.recent_trades) ? (a.recent_trades as ExperimentTrade[]) : null,
-    equity: num(a.equity),
-    unrealizedUsdt: num(a.unrealized_usdt),
-    maxDrawdownSampled: num(a.max_drawdown_sampled),
-    heartbeatAgeS: num(a.heartbeat_age_s),
-    downtimeHours: num(a.downtime_hours),
-    uptimeFraction: num(a.uptime_fraction),
+    totalEquity: observed('total_equity_usdt', a.total_equity_usdt ?? a.equity),
+    tradableEquity: observed('tradable_equity_usdt', a.tradable_equity_usdt),
+    availableUsdt: observed('available_usdt', a.available_usdt),
+    reservedUsdt: observed('reserved_usdt', a.reserved_usdt),
+    reservedNote: str(a.reserved_note),
+    inPositionsUsdt: observed('in_positions_usdt', a.in_positions_usdt),
+    netPnlUsdt: observed('net_pnl_usdt', a.net_pnl_usdt),
+    netReturn: observed('net_return', a.net_return),
+    unrealizedUsdt: observed('unrealized_usdt', a.unrealized_usdt),
+    maxDrawdown: observed('max_drawdown', a.max_drawdown ?? a.max_drawdown_sampled, 'no equity samples yet'),
+    dailySharpe: observed('daily_sharpe_annualized', a.daily_sharpe_annualized),
+    exposureFraction: observed('exposure_fraction', a.exposure_fraction),
+    decisionCoverage: observed('decision_coverage', a.decision_coverage, coverageExtra),
+    candlesExpected,
+    candlesEvaluated: observed('candles_evaluated', a.candles_evaluated),
+    coverageBasis: str(a.coverage_basis),
+    heartbeatAgeS: plain('heartbeat_age_s', a.heartbeat_age_s),
+    downtimeHours: plain('downtime_hours', a.downtime_hours),
+    uptimeFraction: plain('uptime_fraction', a.uptime_fraction),
     outages: Array.isArray(a.outages) ? (a.outages as ExperimentOutage[]) : null,
     halts: strings(a.halts),
     killSwitch: typeof a.kill_switch === 'boolean' ? a.kill_switch : null,
     processBlocks: strings(a.process_blocks),
+    regime: regimeList(a.regime),
+    executionQuality: usable ? executionQualityView(a.execution_quality) : null,
+    nextCheckpoint: checkpointView(a.next_checkpoint),
+    checkpoints,
+    timeToEvidence: timeToEvidenceView(a.time_to_evidence),
     verdict: str(a.verdict),
     integrity: configIntegrity(a),
     errors: strings(a.errors) ?? [],
+    reasons,
+  };
+}
+
+/** Reason a metric of the account is unavailable (keyed by API field name), or null. */
+export function reasonFor(a: { reasons: Record<string, string> }, key: string): string | null {
+  return a.reasons[key] ?? null;
+}
+
+// ---------------------------------------------------------------- display values
+
+export const UNAVAILABLE_TEXT = 'unavailable';
+
+export interface DisplayValue {
+  /** Formatted value, or "unavailable". Never "0" for a missing value. */
+  text: string;
+  unavailable: boolean;
+  /** Why it is unavailable (from the API's `unavailable` map or the account state); null if shown. */
+  reason: string | null;
+}
+
+/** Formatted metric, or "unavailable" plus its reason. Never computes or estimates a missing value. */
+export function displayMetric(kind: MetricKind, value: unknown, reason?: string | null): DisplayValue {
+  const s = formatMetric(kind, value);
+  if (s === null) return { text: UNAVAILABLE_TEXT, unavailable: true, reason: reason ?? null };
+  return { text: s, unavailable: false, reason: null };
+}
+
+export const DEFAULT_RESERVED_NOTE =
+  'Held back by the bot for fees / rounding. Part of total equity, not a loss.';
+
+export interface BalanceView {
+  /** Virtual starting capital. */
+  starting: DisplayValue;
+  /** TOTAL equity, including the reserve. */
+  total: DisplayValue;
+  available: DisplayValue;
+  reserved: DisplayValue;
+  inPositions: DisplayValue;
+  /** The API's `reserved_note`, or a fixed explanation that the reserve is not a loss. */
+  reservedNote: string;
+}
+
+/**
+ * Balance lines of an account, all from the API: total equity is shown as reported (it already
+ * includes the reserve), and the reserve is shown separately with its note so it is not read as a loss.
+ */
+export function balanceView(a: AccountView): BalanceView {
+  const money = (v: number | null, key: string): DisplayValue => displayMetric('money', v, reasonFor(a, key));
+  return {
+    starting: money(a.virtualBalance, 'virtual_balance_usdt'),
+    total: money(a.totalEquity, 'total_equity_usdt'),
+    available: money(a.availableUsdt, 'available_usdt'),
+    reserved: money(a.reservedUsdt, 'reserved_usdt'),
+    inPositions: money(a.inPositionsUsdt, 'in_positions_usdt'),
+    reservedNote: a.reservedNote ?? DEFAULT_RESERVED_NOTE,
   };
 }
 
@@ -386,6 +766,7 @@ export const KNOWN_EVIDENCE_KEYS = [
   'experimental_shadow',
   'experimental_paper',
   'approved_prospective_paper',
+  'exchange_testnet',
   'real_money',
 ] as const;
 
@@ -393,15 +774,23 @@ const ROW_META_KEYS = new Set(['candidate', 'name']);
 
 export interface EvidenceColumn {
   key: string;
-  /** Column header: the API's label, or the raw key when the API sent none. */
+  /**
+   * Column header: the API's label; without one, the dashboard's category name for a known evidence
+   * type (e.g. "Exchange testnet"), or the raw key.
+   */
   label: string;
   fromApi: boolean;
+}
+
+function fallbackColumnLabel(key: string): string {
+  const info = evidenceInfo(key);
+  return info.kind === 'unknown' ? key : info.short;
 }
 
 /**
  * One column per evidence type, in the order of the API's `labels` map, headed by the API's own
  * label. An evidence cell found in the rows whose type is missing from `labels` is still shown
- * (headed by its raw key) rather than silently dropped.
+ * (headed by its category name or raw key) rather than silently dropped.
  */
 export function evidenceColumns(labels: unknown, rows: unknown): EvidenceColumn[] {
   const cols: EvidenceColumn[] = [];
@@ -410,7 +799,7 @@ export function evidenceColumns(labels: unknown, rows: unknown): EvidenceColumn[
     for (const [key, v] of Object.entries(labels)) {
       if (ROW_META_KEYS.has(key)) continue;
       const label = str(v);
-      cols.push({ key, label: label ?? key, fromApi: label !== null });
+      cols.push({ key, label: label ?? fallbackColumnLabel(key), fromApi: label !== null });
       seen.add(key);
     }
   }
@@ -419,7 +808,7 @@ export function evidenceColumns(labels: unknown, rows: unknown): EvidenceColumn[
       if (!isObj(r)) continue;
       for (const [key, v] of Object.entries(r)) {
         if (ROW_META_KEYS.has(key) || seen.has(key) || !isObj(v) || !('available' in v)) continue;
-        cols.push({ key, label: key, fromApi: false });
+        cols.push({ key, label: fallbackColumnLabel(key), fromApi: false });
         seen.add(key);
       }
     }
@@ -463,7 +852,9 @@ export type MetricKind =
   | 'code'
   | 'time'
   | 'verdict'
-  | 'status';
+  | 'status'
+  | 'validation'
+  | 'yesno';
 
 export interface Metric {
   label: string;
@@ -504,22 +895,23 @@ export function formatMetric(kind: MetricKind, v: unknown): string | null {
       return formatHours(v);
     case 'days':
       return formatDays(v);
+    case 'yesno':
+      return v === true ? 'yes' : v === false ? 'no' : null;
     case 'text':
     case 'code':
     case 'time':
     case 'verdict':
     case 'status':
+    case 'validation':
       return str(v);
   }
 }
-
-const WITHHELD =
-  'unavailable: the account has not started or the API reported errors for it, so these trade aggregates are placeholders';
 
 /**
  * Metrics shown in an available comparison cell, taken only from that cell's own object.
  * Returns null for an evidence type without a fixed layout (rendered generically).
  * `accountErrors` is the matching account's `errors` from /api/v3/experiments, if known.
+ * A null value carries its reason in `title` (the cell's own `unavailable` map, or why it is withheld).
  */
 export function cellMetrics(key: string, d: Record<string, unknown>, accountErrors?: unknown): Metric[] | null {
   switch (key) {
@@ -538,26 +930,46 @@ export function cellMetrics(key: string, d: Record<string, unknown>, accountErro
       ];
     case 'experimental_paper': {
       const started = hasStarted(d);
-      const usable = tradeStatsUsable({ started_at: d.started_at, status: d.status, errors: accountErrors });
-      const trade = (label: string, kind: MetricKind, value: unknown): Metric =>
-        usable ? { label, kind, value } : { label, kind, value: null, title: WITHHELD };
+      const withheld = withheldReason({ started_at: d.started_at, status: d.status, errors: accountErrors });
+      const why = apiReasons(d.unavailable);
+      const obs = (label: string, kind: MetricKind, field: string): Metric =>
+        withheld !== null
+          ? { label, kind, value: null, title: withheld }
+          : { label, kind, value: d[field], title: why[field] };
       return [
         { label: 'Account', kind: 'code', value: d.experiment_id },
         { label: 'Status', kind: 'status', value: d.status },
-        { label: 'Started', kind: 'time', value: d.started_at },
-        { label: 'Days elapsed', kind: 'days', value: started ? d.days_elapsed : null },
-        { label: 'Days to minimum', kind: 'days', value: started ? d.days_remaining_to_minimum : null },
-        trade('Closed trades', 'int', d.closed_trades),
-        trade('Win rate', 'pct', d.win_rate),
-        trade('Profit factor', 'num2', d.profit_factor),
-        trade('Realized', 'signedMoney', d.realized_usdt),
-        trade('Realized return', 'signedPct', d.realized_return),
-        { label: 'Equity', kind: 'money', value: d.equity },
-        { label: 'Max DD (sampled)', kind: 'pct', value: d.max_drawdown_sampled },
-        { label: 'Downtime', kind: 'hours', value: d.downtime_hours },
+        { label: 'Validation', kind: 'validation', value: d.validation_status },
+        { label: 'Started', kind: 'time', value: d.started_at, title: started ? undefined : NOT_STARTED_REASON },
+        {
+          label: 'Days elapsed',
+          kind: 'days',
+          value: started ? d.days_elapsed : null,
+          title: started ? undefined : NOT_STARTED_REASON,
+        },
+        {
+          label: 'Days to minimum',
+          kind: 'days',
+          value: started ? d.days_remaining_to_minimum : null,
+          title: started ? undefined : NOT_STARTED_REASON,
+        },
+        obs('Closed trades', 'int', 'closed_trades'),
+        obs('Win rate', 'pct', 'win_rate'),
+        obs('Profit factor', 'num2', 'profit_factor'),
+        obs('Net P&L', 'signedMoney', 'net_pnl_usdt'),
+        obs('Net return', 'signedPct', 'net_return'),
+        obs('Total equity', 'money', 'equity'),
+        obs('Max drawdown', 'pct', 'max_drawdown'),
+        { label: 'Downtime', kind: 'hours', value: d.downtime_hours, title: started ? why.downtime_hours : NOT_STARTED_REASON },
         { label: 'Verdict', kind: 'verdict', value: d.verdict },
       ];
     }
+    case 'exchange_testnet':
+      return [
+        { label: 'All passed', kind: 'yesno', value: d.all_passed },
+        { label: 'Finished', kind: 'time', value: d.finished_at },
+        { label: 'Scope', kind: 'text', value: d.scope },
+      ];
     default:
       return null;
   }

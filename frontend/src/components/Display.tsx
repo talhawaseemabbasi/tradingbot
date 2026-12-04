@@ -177,11 +177,9 @@ export function TableWrap({ children, maxHeight = 'max-h-[28rem]' }: { children:
   );
 }
 
-export const TH =
-  'sticky top-0 z-10 whitespace-nowrap border-b border-zinc-200 bg-white px-3 py-1.5 text-left font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400';
-export const TH_NUM = `${TH} text-right`;
-export const TD = 'whitespace-nowrap border-b border-zinc-100 px-3 py-1.5 align-top dark:border-zinc-800/70';
-export const TD_NUM = `${TD} text-right tabular-nums`;
+// Cell class names live in a pure module (unit tested). Use TD_WRAP / TH_WRAP for text that should
+// wrap: appending `whitespace-normal` to TD does not override its `whitespace-nowrap` in Tailwind.
+export { TD, TD_NUM, TD_WRAP, TH, TH_NUM, TH_WRAP, cls } from '../tableClasses';
 
 /** Headline number tile (no plot), used for KPI rows. */
 export function Tile({

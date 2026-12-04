@@ -1,0 +1,10 @@
+# TradeMind host watchdog (Linux). Install: see docs/ALWAYS_ON_DEPLOYMENT.md. Replace /opt/tradingbot with your path.
+[Unit]
+Description=TradeMind host watchdog (one check)
+After=docker.service
+
+[Service]
+Type=oneshot
+User=trademind
+WorkingDirectory=/opt/tradingbot
+ExecStart=/usr/bin/python3 /opt/tradingbot/scripts/host_watchdog.py

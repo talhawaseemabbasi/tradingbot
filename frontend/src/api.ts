@@ -447,12 +447,61 @@ export interface ExperimentOutage {
 export type ExperimentStatusValue = 'running' | 'stale' | 'halted' | 'not_started' | (string & {});
 
 /**
+ * Financial validation status from the pre-registered prospective protocol (config/prospective_v4.json).
+ * None of these means "approved": a forward PASS is still experimental paper evidence only.
+ */
+export type ValidationStatusValue =
+  | 'NOT_STARTED'
+  | 'COLLECTING'
+  | 'FUTILITY'
+  | 'READY_FOR_CONFIRMATORY_TEST'
+  | 'CONFIRMATORY_TEST_DONE'
+  | (string & {});
+
+/** A dated (`due` ISO time) or trade-count (`due` text such as "at 30 closed trades (0/30)") checkpoint. */
+export interface ExperimentCheckpoint {
+  id?: string | null;
+  due?: string | null;
+  kind?: string | null;
+  reached?: boolean | null;
+}
+
+/** Simulated-fill quality (Freqtrade dry run): fill vs requested price in basis points, positive = adverse. */
+export interface ExecutionQuality {
+  basis?: string | null;
+  entries_measured?: number | null;
+  entry_slippage_bp_mean?: number | null;
+  exits_measured?: number | null;
+  exit_slippage_bp_mean?: number | null;
+  exit_reasons?: Record<string, number> | null;
+}
+
+/**
+ * ESTIMATE of how long until enough closed trades exist, from the historical trade frequency
+ * (reports/research_v4/time_to_evidence.json). Not a result; absent when no estimate exists.
+ */
+export interface TimeToEvidence {
+  expected_trades_per_month?: number | null;
+  months_to_30_trades?: number | null;
+  months_to_200_trades?: number | null;
+  assumption?: string | null;
+  [key: string]: unknown;
+}
+
+/**
  * One V3 forward experiment account (separate Freqtrade dry-run bot, 100 USDT virtual).
- * Fractions: win_rate, realized_return, max_drawdown_*, uptime_fraction. Money in USDT.
+ * Fractions: win_rate, realized_return, net_return, max_drawdown*, uptime_fraction, exposure_fraction,
+ * decision_coverage. Money in USDT. Fields marked optional were added later and may be absent.
  */
 export interface ExperimentAccount {
   experiment_id: string | null;
+  /** Version suffix of the experiment id, e.g. "v1". */
+  version?: string | null;
+  /** Human strategy name, e.g. "V2 breakout 1h (C_breakout n55, volume z 1.5, 2xATR stop)". */
+  label?: string | null;
   evidence: EvidenceValue | null;
+  /** Always true for experiment accounts (dry-run bot, simulated fills). */
+  simulated?: boolean | null;
   counts_as_production_validation: boolean | null;
   status: ExperimentStatusValue | null;
   strategies: ExperimentStrategy[] | null;
@@ -490,6 +539,43 @@ export interface ExperimentAccount {
   outages: ExperimentOutage[] | null;
   verdict: string | null;
   errors: string[] | null;
+
+  // ---- added with the prospective protocol (optional: older responses lack them)
+  /** Starting capital is `virtual_balance_usdt`; TOTAL equity (incl. the reserve) is `total_equity_usdt` (= `equity`). */
+  total_equity_usdt?: number | null;
+  /** Risk-engine basis: total equity minus the reserve. */
+  tradable_equity_usdt?: number | null;
+  available_usdt?: number | null;
+  /** Held back by Freqtrade (tradable_balance_ratio) for fees / rounding; part of equity, not a loss. */
+  reserved_usdt?: number | null;
+  reserved_note?: string | null;
+  in_positions_usdt?: number | null;
+  /** realized + unrealized. */
+  net_pnl_usdt?: number | null;
+  /** net_pnl_usdt / virtual_balance_usdt. */
+  net_return?: number | null;
+  fees_closed_usdt?: number | null;
+  /** Max drawdown of sampled TOTAL equity. */
+  max_drawdown?: number | null;
+  per_trade_sharpe?: number | null;
+  daily_sharpe_annualized?: number | null;
+  exposure_fraction?: number | null;
+  /** Share of closed execution candles since start that the bot evaluated (0..1). */
+  decision_coverage?: number | null;
+  candles_expected?: number | null;
+  candles_evaluated?: number | null;
+  coverage_basis?: string | null;
+  /** Latest regime per pair. */
+  regime?: Record<string, string | null> | null;
+  execution_quality?: ExecutionQuality | null;
+  checkpoints?: ExperimentCheckpoint[] | null;
+  next_checkpoint?: ExperimentCheckpoint | null;
+  validation_status?: ValidationStatusValue | null;
+  /** Metric key -> why it is null (e.g. "needs >= 10 closed trades (has 0)"). */
+  unavailable?: Record<string, string> | null;
+  time_to_evidence?: TimeToEvidence | null;
+  timeframes?: string[] | null;
+  code_fingerprint?: string | null;
 }
 
 /** GET /api/v3/experiments */
@@ -497,6 +583,10 @@ export interface ExperimentsV3 extends WithMode {
   generated_at: string | null;
   evidence: EvidenceValue | null;
   note: string | null;
+  /** Path of the pre-registered prospective protocol, e.g. "config/prospective_v4.json". */
+  protocol?: string | null;
+  /** Evidence type key -> human-readable label (same map as /api/v3/comparison). */
+  labels?: Record<string, unknown> | null;
   experiments: ExperimentAccount[] | null;
 }
 
@@ -511,7 +601,21 @@ export interface EvidenceCellValue {
   [key: string]: unknown;
 }
 
-/** One candidate row; every key other than candidate / name is an evidence type (see `labels`). */
+/**
+ * `exchange_testnet` cell: exchange execution checks with test funds (not strategy performance).
+ * Unavailable: `{available: false, reason}`; available: `{available: true, all_passed, finished_at, scope}`.
+ */
+export interface ExchangeTestnetCell extends EvidenceCellValue {
+  all_passed?: boolean | null;
+  finished_at?: string | null;
+  scope?: string | null;
+}
+
+/**
+ * One candidate row; every key other than candidate / name is an evidence type (see `labels`):
+ * historical_backtest, locked_holdout, experimental_shadow, experimental_paper,
+ * approved_prospective_paper, exchange_testnet, real_money.
+ */
 export interface ComparisonRow {
   candidate?: unknown;
   name?: unknown;

@@ -347,3 +347,18 @@ def test_live_reconcile_cancels_intent_when_exchange_proves_entry_never_placed(t
     s._live_reconcile(NOW + timedelta(seconds=200))
     assert j.rows()[0]["state"] == OJ.NOT_PLACED
     assert [i["status"] for i in s.risk.store.intents(pair="BTC/USDT")][-1] == INTENT_CANCELLED
+
+
+@pytest.mark.freqtrade
+def test_signal_audit_records_candles_without_entry_signal(tmp_path: Path) -> None:
+    """V4 regression: enter_long is NaN on candles without a signal; int(NaN) used to drop the audit row (AI shadow)."""
+    import numpy as np
+    import pandas as pd
+
+    s = make(tmp_path)
+    before = len(s.risk.store.query("SELECT * FROM signals"))
+    df = pd.DataFrame({"date": [pd.Timestamp("2027-01-05 12:00", tz="UTC")], "enter_long": [np.nan], "do_predict": [np.nan],
+                       "pred": [0.001]})
+    s.record_signal(df, "BTC/USDT", "pred")
+    rows = s.risk.store.query("SELECT * FROM signals")
+    assert len(rows) == before + 1

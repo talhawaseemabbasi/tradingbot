@@ -1,0 +1,17 @@
+# TradeMind paper stack at boot (Linux). Docker's restart policies keep containers up; this unit (re)creates them
+# after a reboot or upgrade. Install: see docs/ALWAYS_ON_DEPLOYMENT.md. Replace /opt/tradingbot with your path.
+[Unit]
+Description=TradeMind paper stack (docker compose project tradebot)
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=trademind
+WorkingDirectory=/opt/tradingbot
+ExecStart=/usr/bin/make paper
+ExecStop=/usr/bin/make stop
+
+[Install]
+WantedBy=multi-user.target

@@ -49,6 +49,18 @@ class Notifier:
         except queue.Full:
             logger.warning("notification queue full; dropping message")
 
+    def send_sync(self, kind: str, message: str) -> tuple[bool, str]:
+        """Send one message now and report the outcome (used by `make telegram-test`). Never returns the token."""
+        if not self.enabled:
+            return False, "not configured (TRADEMIND_TELEGRAM_BOT_TOKEN / TRADEMIND_TELEGRAM_CHAT_ID missing)"
+        text = redact_text(f"[{self.mode_label}] {kind}: {message}")[:3500]
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{self.token}/sendMessage",
+                              json={"chat_id": self.chat_id, "text": text}, timeout=15)
+        except requests.RequestException as exc:
+            return False, f"network error: {type(exc).__name__}"
+        return r.status_code == 200, f"HTTP {r.status_code}"
+
     def _run(self) -> None:
         url = f"https://api.telegram.org/bot{self.token}/sendMessage"
         while True:

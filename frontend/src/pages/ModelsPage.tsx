@@ -15,6 +15,7 @@ import {
   StatusPill,
   SubHeading,
   TD,
+  TD_WRAP,
   TH,
   TableWrap,
   Tile,
@@ -114,7 +115,7 @@ function RegistryBody({ m }: { m: ModelsV2 }) {
                   </td>
                   <td className={`${TD} font-mono`}>{str(s?.family) ?? <Na />}</td>
                   <td className={`${TD} font-mono`}>{str(s?.tf) ?? <Na />}</td>
-                  <td className={`${TD} min-w-[8rem] whitespace-normal`}>
+                  <td className={`${TD_WRAP} min-w-[8rem]`}>
                     {Array.isArray(s?.allowed_regimes) ? (
                       s.allowed_regimes.length ? (
                         (s.allowed_regimes as unknown[]).map(String).join(', ')
@@ -125,8 +126,8 @@ function RegistryBody({ m }: { m: ModelsV2 }) {
                       <Na />
                     )}
                   </td>
-                  <td className={`${TD} min-w-[10rem] max-w-[18rem] whitespace-normal`}>{compactJson(s?.params)}</td>
-                  <td className={`${TD} min-w-[10rem] whitespace-normal`}>
+                  <td className={`${TD_WRAP} min-w-[10rem] max-w-[18rem]`}>{compactJson(s?.params)}</td>
+                  <td className={`${TD_WRAP} min-w-[10rem]`}>
                     {id !== null && status && id in status ? <JsonValue value={status[id]} /> : <Na />}
                   </td>
                 </tr>
@@ -238,10 +239,10 @@ function CandidatesBody({ m }: { m: ModelsV2 }) {
                       <Na />
                     )}
                   </td>
-                  <td className={`${TD} min-w-[12rem] whitespace-normal break-words`}>
+                  <td className={`${TD_WRAP} min-w-[12rem]`}>
                     {reasons === null ? <Na /> : reasons.length === 0 ? 'none given' : reasons.join('; ')}
                   </td>
-                  <td className={`${TD} min-w-[12rem] whitespace-normal`}>
+                  <td className={`${TD_WRAP} min-w-[12rem]`}>
                     {metrics === null ? (
                       <Na />
                     ) : metrics.length === 0 ? (

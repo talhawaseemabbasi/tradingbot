@@ -10,7 +10,7 @@ import {
   reasonList,
 } from '../format';
 import type { Slot } from '../useDashboard';
-import { DateTime, EmptyState, KV, Na, StatusPill, SubHeading, TD, TH, TableWrap, Time } from './Display';
+import { DateTime, EmptyState, KV, Na, StatusPill, SubHeading, TD, TD_WRAP, TH, TableWrap, Time } from './Display';
 import { Panel } from './Panel';
 
 /** FreqAI's trained timestamp is a unix integer; an ISO string is also accepted. */
@@ -163,7 +163,7 @@ function ModelBody({ m, maxAgeHours }: { m: ModelStatus; maxAgeHours: unknown })
                             <Na />
                           )}
                         </td>
-                        <td className={`${TD} whitespace-normal`}>
+                        <td className={TD_WRAP}>
                           <Reasons value={field(rec, 'reasons')} />
                         </td>
                       </tr>

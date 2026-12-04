@@ -18,6 +18,7 @@ import {
   StatusPill,
   SubHeading,
   TD,
+  TD_WRAP,
   TD_NUM,
   TH,
   TH_NUM,
@@ -108,7 +109,7 @@ function VerdictsBody({ d }: { d: DeploymentV2 }) {
               .sort(([a], [b]) => a.localeCompare(b))
               .map(([name, v]) => (
                 <tr key={name}>
-                  <td className={`${TD} whitespace-normal break-words font-mono`}>{name}</td>
+                  <td className={`${TD_WRAP} font-mono`}>{name}</td>
                   <td className={TD}>
                     <VerdictPill value={v} />
                   </td>
@@ -155,11 +156,12 @@ function ResearchBody({ d }: { d: DeploymentV2 }) {
   );
 }
 
+/** Stages of /api/v2/deployment `evidence_labels`, named with the UI's evidence categories. */
 const LADDER: Array<{ key: string; label: string }> = [
-  { key: 'research', label: 'Research' },
-  { key: 'paper', label: 'Paper' },
-  { key: 'testnet', label: 'Testnet' },
-  { key: 'live', label: 'Live' },
+  { key: 'research', label: evidenceInfo('backtest').short },
+  { key: 'paper', label: evidenceInfo('paper').short },
+  { key: 'testnet', label: evidenceInfo('exchange_testnet').short },
+  { key: 'live', label: evidenceInfo('real_money').short },
 ];
 
 function EvidenceLadder({ d }: { d: DeploymentV2 }) {
@@ -189,7 +191,7 @@ function EvidenceLadder({ d }: { d: DeploymentV2 }) {
         ]}
       />
       <p className="text-xs text-zinc-500 dark:text-zinc-400">
-        What each stage of evidence consists of, as reported by the API. Only the live stage would be real money.
+        What each stage of evidence consists of, as reported by the API. Only real-money trading would use real money.
       </p>
     </div>
   );
@@ -322,7 +324,7 @@ function SummariesBody({ r }: { r: ReportsV2 }) {
               <td className={TD_NUM}>
                 <Pct value={s.max_drawdown} />
               </td>
-              <td className={`${TD} min-w-[8rem] whitespace-normal`}>
+              <td className={`${TD_WRAP} min-w-[8rem]`}>
                 {typeof s.risk_status === 'string' ? s.risk_status : <JsonValue value={s.risk_status} depth={2} />}
               </td>
             </tr>
