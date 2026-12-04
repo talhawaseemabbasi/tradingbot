@@ -34,3 +34,5 @@ V2 research code=d9753774b8e8 dev=2019-01-01->2025-06-01 blocks=13
   stress: ['C_breakout@1h', 'C_breakout@1h+gated', 'C_breakout@4h']
 [10:40:13] stage stress done in 2s
 [10:40:13] stage features
+  feature analysis: stability=0.8738683605999791, 5 highly correlated pairs
+[10:46:09] stage features done in 357s

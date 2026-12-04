@@ -271,6 +271,91 @@ def validation_gate(gates: dict[str, Any], tests: dict[str, Any] | None, sec: di
             "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS."}
 
 
+def paper_report(vg: dict[str, Any]) -> str:
+    import sqlite3
+
+    sd = ROOT / "user_data" / "state" / "paper"
+    L = ["# Paper-trading report", "", f"Generated {datetime.now(UTC).isoformat()[:16]} UTC from `user_data/state/paper/` "
+         "(simulated fills against the live order book; **not real money**).", ""]
+    db = sd / "risk_state.sqlite"
+    tdb = sd / "tradesv3.paper.sqlite"
+    if not db.exists():
+        return "\n".join(L + ["Paper bot has not run yet."]) + "\n"
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    eq = con.execute("SELECT ts, equity FROM equity ORDER BY ts").fetchall()
+    dec = con.execute("SELECT COUNT(*) n, MIN(ts) a, MAX(ts) b FROM decisions WHERE stage='decision'").fetchone()
+    acts = con.execute("SELECT reasons, COUNT(*) n FROM decisions WHERE stage='decision' GROUP BY reasons ORDER BY n DESC LIMIT 5").fetchall()
+    shadow = con.execute("SELECT COUNT(*) n FROM events WHERE kind='shadow_signal'").fetchone()["n"]
+    crit = con.execute("SELECT ts, kind, message FROM events WHERE severity='critical' ORDER BY id DESC LIMIT 10").fetchall()
+    kv = {r["key"]: json.loads(r["value"]) for r in con.execute("SELECT key, value FROM kv").fetchall()}
+    con.close()
+    trades = []
+    if tdb.exists():
+        c2 = sqlite3.connect(f"file:{tdb}?mode=ro", uri=True)
+        trades = c2.execute("SELECT is_open, close_profit_abs, fee_open_cost, fee_close_cost FROM trades").fetchall()
+        c2.close()
+    closed = [t for t in trades if t[0] == 0]
+    pe = j(ROOT / "reports" / "paper_evidence.json") or {}
+    L += ["| Item | Value |", "|---|---|",
+          "| Initial virtual balance | 100 USDT (`dry_run_wallet`; 99 USDT tradable at `tradable_balance_ratio` 0.99) |",
+          f"| First / last equity sample | {eq[0]['ts'][:19] if eq else '—'} / {eq[-1]['ts'][:19] if eq else '—'} |",
+          f"| Current equity | {eq[-1]['equity'] if eq else kv.get('hwm')} USDT |",
+          f"| Completed paper trades | {len(closed)} |",
+          f"| Open paper trades | {len(trades) - len(closed)} |",
+          f"| Simulated net P&L | {sum((t[1] or 0) for t in closed):.4f} USDT |",
+          f"| Fees (simulated) | {sum((t[2] or 0) + (t[3] or 0) for t in trades):.4f} USDT |",
+          f"| Decisions logged | {dec['n']} ({(dec['a'] or '')[:16]} → {(dec['b'] or '')[:16]}) |",
+          f"| Shadow-strategy signals logged | {shadow} |",
+          f"| Continuous days / outages > 1h | {pe.get('continuous_days', '—')} / {len(pe.get('outages_over_1h', []))} |",
+          f"| Active halts | {sorted((kv.get('halts') or {}).keys()) or 'none'} |", "",
+          "Most frequent decisions:", ""] + [f"- {r['reasons']}: {r['n']}" for r in acts] + [
+          "", "Recent critical events:", ""] + ([f"- {r['ts'][:19]} {r['kind']}: {r['message']}" for r in crit] or ["- none"]) + [
+          "", "## Validation status", "",
+          "**PENDING.** No strategy passed historical validation, so there is no production strategy to validate "
+          "prospectively. The bot holds cash; inactivity is not evidence of profitability. The 90-day prospective trial "
+          "starts only after a strategy passes research gates and is approved by the owner. Shadow strategies are logged "
+          "from 2026-12-04 to build untouched prospective evidence for future research.", ""]
+    return "\n".join(L) + "\n"
+
+
+def live_readiness(vg: dict[str, Any]) -> str:
+    L = ["# Live-readiness report", "", f"Generated {vg['generated_at'][:16]} UTC · git `{vg['git_head']}` · code fingerprint "
+         f"`{vg['code_fingerprint'][:16]}…`", "", "## Verdicts", "", "| Area | Verdict |", "|---|---|"]
+    L += [f"| {k.replace('_', ' ')} | **{v}** |" for k, v in vg["verdicts"].items()]
+    L += ["", f"**Live eligibility: {vg['live_eligibility']}.** Live trading stays locked (`make live-check` lists every "
+          "failing item). Real-money readiness can only become PASS when all 20 requirements are PASS; technical "
+          "completion is not profitability evidence.", "", "## The 20 live requirements", "",
+          "| # | Requirement | Status | Evidence |", "|---|---|---|---|"]
+    L += [f"| {r['id']} | {r['name']} | {r['status']} | {r['evidence']} |" for r in vg["requirements"]]
+    return "\n".join(L) + "\n"
+
+
+def update_readme(vg: dict[str, Any], gates: dict[str, Any], results: dict[str, dict[str, Any]], bench: dict[str, Any]) -> None:
+    readme = ROOT / "README.md"
+    start, end = "<!-- V2RESULTS:START -->", "<!-- V2RESULTS:END -->"
+    text = readme.read_text()
+    if start not in text:
+        return
+    order = sorted(gates["candidates"].items(), key=lambda kv: (kv[1]["holm_p"] if kv[1]["holm_p"] is not None else 9))[:8]
+    out = [start, "", f"_Auto-generated by `make report` ({vg['generated_at'][:16]} UTC, git `{vg['git_head']}`) from measured "
+           "outputs. Details: [reports/FINAL_RESEARCH_REPORT.md](reports/FINAL_RESEARCH_REPORT.md)._", "",
+           f"**Research verdict: {gates['overall']}** — {gates['n_candidates_tested']} pre-registered candidates tested on "
+           f"{gates['period'][0]} → {gates['period'][1]} (walk-forward OOS); the locked holdout stays sealed. "
+           "**Live eligibility: NOT ELIGIBLE.** The paper bot holds cash.", "",
+           "Strongest candidates (none passed; Holm-corrected for multiple testing):", "",
+           "| Candidate | Trades | Win rate | Profit factor | Net (0.5% risk/trade) | Max DD | Holm p | Status |", "|---|---|---|---|---|---|---|---|"]
+    for cid, g in order:
+        m = results.get(cid, {}).get("metrics", {})
+        out.append(f"| {cid} | {m.get('trades', 0)} | {pct(m.get('win_rate'), 1)} | {num(m.get('profit_factor'))} | "
+                   f"{pct(m.get('net_return'), 1)} | {pct(m.get('max_drawdown'), 1)} | {num(g['holm_p'], 3)} | {g['status']} |")
+    bh = bench.get("buy_and_hold", {})
+    out += ["", f"Buy & hold (same period): {pct(bh.get('net_return'), 1)} with {pct(bh.get('max_drawdown'), 1)} max drawdown. "
+            "Verdicts: " + ", ".join(f"{k.replace('_', ' ')} **{v}**" for k, v in vg["verdicts"].items()) + ".", "", end]
+    i, k = text.index(start), text.index(end) + len(end)
+    readme.write_text(text[:i] + "\n".join(out) + text[k:])
+
+
 def main() -> int:
     gates = j(R2 / "gates.json")
     if not gates:
@@ -298,6 +383,9 @@ def main() -> int:
     (ROOT / "reports" / "STRESS_TEST_REPORT.md").write_text(stress_report(stress, v1, tests))
     vg = validation_gate(gates, tests, sec, analysis, equiv, cross, paper)
     (ROOT / "reports" / "VALIDATION_GATE.json").write_text(json.dumps(vg, indent=2, default=str))
+    (ROOT / "reports" / "PAPER_TRADING_REPORT.md").write_text(paper_report(vg))
+    (ROOT / "reports" / "LIVE_READINESS_REPORT.md").write_text(live_readiness(vg))
+    update_readme(vg, gates, results, bench)
     print(json.dumps(vg["verdicts"], indent=2))
     return 0
 

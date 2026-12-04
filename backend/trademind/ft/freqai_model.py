@@ -66,6 +66,24 @@ class TradeMindPurgedRegressor(BaseRegressionModel):
     def fit(self, data_dictionary: dict[str, Any], dk: FreqaiDataKitchen, **kwargs: Any) -> Any:  # pragma: no cover
         raise NotImplementedError
 
+    def extract_data_and_train_model(self, new_trained_timerange: Any, pair: str, strategy: Any,
+                                     dk: FreqaiDataKitchen, data_load_timerange: Any) -> Any:
+        """Live: honour the retrain backoff BEFORE FreqAI loads data and engineers features. Without this, a
+        pair with no approved model would redo the full data pipeline every loop just to be rejected."""
+        if self.live:
+            last = self._registry(dk).last_rejection(pair)
+            backoff = timedelta(hours=float(self._tm().get("retrain_backoff_hours", 6)))
+            now = datetime.now(UTC)
+            if last is not None and now - last < backoff:
+                seen = getattr(self, "_tm_backoff_logged", {})
+                if now - seen.get(pair, datetime.min.replace(tzinfo=UTC)) > timedelta(minutes=30):
+                    logger.info("%s: candidate rejected at %s; next retrain attempt after %s (no model -> no predictions)",
+                                pair, last.isoformat(), (last + backoff).isoformat())
+                    seen[pair] = now
+                    self._tm_backoff_logged = seen
+                return None
+        return super().extract_data_and_train_model(new_trained_timerange, pair, strategy, dk, data_load_timerange)
+
     # ------------------------------------------------------------------ training
     def train(self, unfiltered_df: pd.DataFrame, pair: str, dk: FreqaiDataKitchen, **kwargs: Any) -> Any:
         """Thin wrapper: all heavy work happens in ``_train_candidate`` so that, when a candidate is

@@ -1,44 +1,44 @@
 # TradeMind AI V2 — persistent progress checklist
 
-Single source of truth for what is done, running, pending or blocked. Updated as work proceeds so an
-interrupted session can resume. Status: `[x]` done · `[~]` in progress/running · `[ ]` pending · `[!]` blocked (reason given).
+Single source of truth for what is done, running, pending or blocked; updated as work proceeds so an interrupted
+session can resume. `[x]` done · `[~]` running · `[ ]` pending · `[!]` blocked (reason given).
 
-Git baseline before V2: `98e86a6` (V1 state, no secrets).
+Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `c7fecf5`.
 
 ## Phase 1 — finish and audit V1
-- [ ] Extended data download (2017-08 → latest complete candle; 5m/15m/1h/4h/1d) + manifest
-- [ ] Re-run full V1 development batch with current code (LightGBM, Random Forest, baselines)
-- [ ] Doubled-cost stress, increased-slippage stress, dropped-fill stress, diagnostics (no-halt)
-- [ ] Prove memory refactor is behaviour-neutral (trade-by-trade comparison vs pre-refactor run)
-- [ ] Freqtrade lookahead-analysis + recursive-analysis + direct truncation test; explain every warning
-- [ ] Source-code audit (targets, alignment, leakage, cache contamination, accounting, costs, risk bypass, duplicates, sizing, stops, restart, data) → reports/SECURITY_AUDIT.md + reports/AUDIT_FINDINGS in FINAL report
-- [ ] Full test suite locally + in Docker
-- [ ] Docker / dashboard / API / persistent risk controls verified
-- [ ] V1 reports regenerated
+- [x] Extended data download 2017-08-17 → latest closed candle (5m/15m/1h/4h/1d), manifest OK (0 duplicates; outages flagged)
+- [~] V1 development batch re-run with current code (LightGBM done; Random Forest running), stress (2× fee, slippage, dropped fills), diagnostics
+- [ ] Behaviour-equivalence check of the memory refactor (runs automatically after the batch)
+- [ ] Lookahead/recursive analysis + direct truncation test (runs automatically after the batch)
+- [x] Source-code audit → reports/SECURITY_AUDIT.md (defects found and fixed are listed)
+- [x] Cross-engine check: research simulator vs Freqtrade production engine (95% entries matched; production 27% lower returns)
+- [x] Docker paper stack verified (tradebot healthy, reconciled, HOLD decisions logged; API 401/200; scheduler healthy)
 
 ## V2 research
-- [ ] Pre-register V2 protocol (config/research_v2.json, docs/RESEARCH_PROTOCOL.md) BEFORE experiments
-- [ ] Holdout status audit (is 2025-06-01 → latest untouched?)
-- [ ] Research engine: data loader, causal features v2, causal regimes, strategy families A–E,G, conservative simulator, nested walk-forward, experiment log with checkpoints
-- [ ] ML: predictive-signal study (horizons × timeframes × models), meta-labeling (LogReg/RF/LightGBM/XGBoost), calibration
-- [ ] Statistics: block bootstrap, Holm correction, deflated Sharpe, per-regime/per-pair, account-size scenarios
-- [ ] Run bounded experiments (budget in protocol); record every experiment incl. failures
-- [ ] Gate each strategy PASS/FAIL/INCONCLUSIVE; freeze candidates; open holdout once only if a candidate passes development gates
-- [ ] Stress tests (costs, slippage, latency, missed/partial fills, crashes)
+- [x] Protocol pre-registered before experiments (config/research_v2.json, commit d138e5d)
+- [x] Holdout audit: 2025-06-01 → latest never evaluated by any experiment → SEALED (no candidate qualified)
+- [x] Engine: causal features/regimes, families A–E (+G on 4h/1d), conservative simulator, nested walk-forward, regime gating, adaptive portfolios
+- [x] ML: signal study (32 cells), F1 direct (12), F2 meta-labelling (12), calibration, feature diagnostics
+- [x] Statistics: block bootstrap, Holm (71 candidates), deflated Sharpe (263 trials), random-entry benchmarks
+- [x] Result: 0 / 71 candidates passed development gates (40 FAIL, 31 INCONCLUSIVE)
+- [x] Stress for top-3 candidates (costs, slippage, stop slippage, missed/partial fills, crash windows, 50–5000 USDT accounts)
 
 ## Production system
-- [ ] Decision engine (BUY/SELL/HOLD/SUSPEND with audited reasons), approved-strategy registry (empty → HOLD)
-- [ ] Champion–challenger: versioning, expiry, degradation monitor, rollback
-- [ ] Scheduler service (data sync, reports, backups), heartbeat watchdog, resource limits
-- [ ] Telegram: start/stop/fills/risk/model events + daily/weekly/monthly summaries
-- [ ] Security: dependency scan, secret scan, API rate limiting, config validation
-- [ ] Dashboard V2 (8 pages) + API endpoints
-- [ ] Exchange integration verification (paths, reconciliation, client order IDs, testnet template)
-- [ ] Paper infrastructure running in `tradebot`
+- [x] Decision engine + V2 strategy (approved registry empty → HOLD; 3 shadow strategies logged)
+- [x] Champion/challenger FreqAI in AI shadow bot (never trades); backoff fix for live retry storm
+- [x] Scheduler/watchdog, summaries, backups/restore, degradation monitor, resource limits, restart policies
+- [x] Telegram send-only events (start, fills, risk, suspension, model promoted/rejected, connectivity, summaries)
+- [x] Security: secret scan, hardening, pip-audit (0), npm audit (dev-only findings), rate limiting
+- [x] Live guard: 20 requirements + independent review + code/risk/registry/gate fingerprints
+- [~] Dashboard V2 (8 pages) — background agent
+- [!] Exchange testnet run — needs owner-created testnet keys (not requested by design)
 
 ## Documentation and reports
-- [ ] docs/: ARCHITECTURE, INSTALLATION, STRATEGIES, AI_MODELS, RESEARCH_PROTOCOL, RISK_MANAGEMENT, SECURITY, PAPER_TRADING, LIVE_TRADING, LIVE_CHECKLIST, RUNBOOK, TROUBLESHOOTING, DEPLOYMENT
-- [ ] reports/: STRATEGY_COMPARISON, FINAL_RESEARCH_REPORT, STRESS_TEST_REPORT, OVERFITTING_ANALYSIS, SECURITY_AUDIT, PROTOCOL_CHANGES, PAPER_TRADING_REPORT, LIVE_READINESS_REPORT, VALIDATION_GATE.json
+- [x] docs/: ARCHITECTURE, INSTALLATION, STRATEGIES, AI_MODELS, RESEARCH_PROTOCOL, RISK_MANAGEMENT, SECURITY, PAPER_TRADING, LIVE_TRADING, LIVE_CHECKLIST, RUNBOOK, TROUBLESHOOTING, DEPLOYMENT
+- [ ] reports regenerated after Phase 1 completes (FINAL_RESEARCH_REPORT, STRATEGY_COMPARISON, OVERFITTING_ANALYSIS, STRESS_TEST_REPORT, PAPER_TRADING_REPORT, LIVE_READINESS_REPORT, VALIDATION_GATE.json)
 
 ## Log
 - 2026-12-04 10:11 UTC — V2 started; baseline commit 98e86a6.
+- 10:30 — V2 protocol pre-registered and committed before any V2 experiment.
+- 10:37 — V2 research complete: no candidate passed; holdout remains sealed.
+- 10:42 — paper stack running in Docker (tradebot, ai-shadow, scheduler, api).

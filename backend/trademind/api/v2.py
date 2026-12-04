@@ -181,9 +181,12 @@ def register_v2(app: FastAPI, settings: Any, ft: Any, store: Callable[[], RiskSt
         sched = _read_json(root / "user_data" / "state" / "scheduler.json") or {}
         status = _read_json(settings.state_dir / "strategy_status.json") or {}
         hist = []
-        f = settings.models_dir / "trademind_registry.jsonl"
-        if f.exists():
-            hist = [json.loads(x) for x in f.read_text().splitlines()[-100:] if x.strip()]
+        # Paper bot identifier + the AI shadow bot (where FreqAI champion/challenger actually trains).
+        for d in (settings.models_dir, settings.models_dir.parent / "trademind-ai-shadow-v1"):
+            f = d / "trademind_registry.jsonl"
+            if f.exists():
+                hist += [{**json.loads(x), "source": d.name} for x in f.read_text().splitlines()[-100:] if x.strip()]
+        hist.sort(key=lambda h: str(h.get("ts")))
         return redact_obj({"mode": settings.mode, "strategies": reg.get("strategies", []), "strategy_status": status,
                            "research_overall": gates.get("overall"), "research_generated_at": gates.get("generated_at"),
                            "freqai_candidates": list(reversed(hist)),

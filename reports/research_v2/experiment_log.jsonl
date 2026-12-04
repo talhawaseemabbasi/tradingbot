@@ -106,3 +106,4 @@
 {"ts": "2026-12-04T10:40:03.036193+00:00", "code": "d9753774b8e8", "id": "ADAPTIVE@1h", "kind": "adaptive_regime_portfolio", "tf": "1h", "status": "ok", "trades": 612, "expectancy_r": 0.0013296254464604655, "profit_factor": 1.4493125411370125}
 {"ts": "2026-12-04T10:40:08.925973+00:00", "code": "d9753774b8e8", "id": "ADAPTIVE@4h", "kind": "adaptive_regime_portfolio", "tf": "4h", "status": "ok", "trades": 292, "expectancy_r": 0.0013841995795335236, "profit_factor": 1.6318289279658456}
 {"ts": "2026-12-04T10:40:10.371821+00:00", "code": "d9753774b8e8", "id": "ADAPTIVE@1d", "kind": "adaptive_regime_portfolio", "tf": "1d", "status": "ok", "trades": 24, "expectancy_r": -0.00018088821569211297, "profit_factor": 0.9102742141886299}
+{"ts": "2026-12-04T10:46:09.947154+00:00", "code": "d9753774b8e8", "id": "FEATURES_diagnostic@15m", "kind": "feature_analysis", "status": "ok"}

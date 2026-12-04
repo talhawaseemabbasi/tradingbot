@@ -181,7 +181,7 @@ function ModelBody({ m, maxAgeHours }: { m: ModelStatus; maxAgeHours: unknown })
 
 export function ModelPanel({ slot, maxAgeHours }: { slot: Slot<ModelStatus>; maxAgeHours: unknown }) {
   return (
-    <Panel title="Model" slot={slot} endpoint="/api/model">
+    <Panel title="Approved FreqAI model per pair" slot={slot} endpoint="/api/model">
       {(m) => <ModelBody m={m} maxAgeHours={maxAgeHours} />}
     </Panel>
   );

@@ -40,7 +40,7 @@ export function Login({ message, onSubmit }: { message: string | null; onSubmit:
       <ModeBanner mode={mode} />
       <main className="mx-auto flex max-w-md flex-col gap-4 px-4 py-10">
         <div>
-          <h1 className="text-lg font-semibold">TradeMind monitor</h1>
+          <h1 className="text-lg font-semibold">TradeMind control centre</h1>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Read-only dashboard. It cannot place orders or change any setting.
           </p>

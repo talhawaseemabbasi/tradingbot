@@ -1,5 +1,6 @@
 /**
- * Typed, READ-ONLY client for the TradeMind monitoring API (docs/API_CONTRACT.md, v1).
+ * Typed, READ-ONLY client for the TradeMind monitoring API (docs/API_CONTRACT.md: the v1 table and the
+ * "V2 endpoints" section).
  *
  * Only GET requests exist here, by design. The backend exposes no write endpoints, and this
  * dashboard must never place/cancel orders, change risk limits, toggle live mode or touch the
@@ -192,6 +193,220 @@ export interface ModelStatus extends WithMode {
   history: Array<Record<string, unknown>> | null;
 }
 
+// ------------------------------------------------------------------ V2 contract types
+
+/**
+ * Evidence class of performance numbers. The contract promises "paper" | "live" for account
+ * performance; /api/v2/models reports "backtest+paper". Kept open so an unexpected value is shown
+ * as "evidence unknown" instead of being trusted.
+ */
+export type EvidenceValue = 'paper' | 'live' | (string & {});
+
+/** Closed-trade statistics (USDT; `win_rate` is a fraction). */
+export interface PerfStats {
+  trades: number | null;
+  win_rate: number | null;
+  profit_factor: number | null;
+  avg_win: number | null;
+  avg_loss: number | null;
+  expectancy: number | null;
+  net: number | null;
+  fees: number | null;
+}
+
+/** GET /api/v2/performance */
+export interface PerformanceV2 extends WithMode {
+  evidence: EvidenceValue | null;
+  overall: PerfStats | null;
+  periods: { daily?: PerfStats | null; weekly?: PerfStats | null; monthly?: PerfStats | null } | null;
+  by_strategy: Record<string, PerfStats | null> | null;
+  by_pair: Record<string, PerfStats | null> | null;
+  /** Oldest first. */
+  equity: Array<{ ts: string | null; equity: number | null }> | null;
+  /** Oldest first; fraction below the high-water mark. */
+  drawdown: Array<{ ts: string | null; drawdown: number | null }> | null;
+  errors: string[] | null;
+}
+
+export type DecisionAction = 'BUY' | 'SELL' | 'HOLD' | 'SUSPEND' | (string & {});
+
+/** GET /api/v2/scanner item: the latest decision per pair. */
+export interface ScannerItem {
+  pair: string;
+  candle_ts: string | null;
+  recorded_at: string | null;
+  decision: DecisionAction | null;
+  regime: string | null;
+  strategy: string | null;
+  reasons: string[] | null;
+  shadow_entries: string[] | null;
+  prediction: number | null;
+  prediction_uncertainty: number | null;
+  last_close: number | null;
+}
+
+export interface ScannerV2 extends ListResponse<ScannerItem> {
+  errors: string[] | null;
+}
+
+export interface PendingOrder {
+  side: string | null;
+  type: string | null;
+  status: string | null;
+  amount: number | null;
+  filled: number | null;
+  price: number | null;
+}
+
+/** GET /api/v2/positions item: an open position. */
+export interface PositionV2 {
+  trade_id: number | null;
+  pair: string | null;
+  strategy: string | null;
+  open_date: string | null;
+  open_rate: number | null;
+  amount: number | null;
+  stake_amount: number | null;
+  current_rate: number | null;
+  unrealized_pnl: number | null;
+  stop_loss: number | null;
+  take_profit: number | null;
+  fees: number | null;
+  pending_orders: PendingOrder[] | null;
+}
+
+export interface PositionsV2 extends ListResponse<PositionV2> {
+  evidence: EvidenceValue | null;
+  errors: string[] | null;
+}
+
+/** GET /api/v2/risk. All values are fractions; utilisation = value / limit. */
+export interface RiskV2 extends WithMode {
+  /** True when the kill-switch file is present. */
+  kill_switch: boolean | null;
+  halts: Record<string, Halt> | null;
+  cooldown_until: string | null;
+  daily_loss: number | null;
+  daily_loss_utilisation: number | null;
+  drawdown: number | null;
+  drawdown_utilisation: number | null;
+  exposure: number | null;
+  open_risk: number | null;
+  open_risk_utilisation: number | null;
+  consecutive_losses: number | null;
+  consecutive_loss_limit: number | null;
+  limits: RiskLimits | null;
+  errors: string[] | null;
+}
+
+/** Registry entry from config/approved_strategies.json. */
+export interface StrategyEntry {
+  id?: unknown;
+  family?: unknown;
+  tf?: unknown;
+  params?: unknown;
+  /** "paper" = may open paper trades; "shadow" = evaluated and logged only. */
+  mode?: unknown;
+  allowed_regimes?: unknown;
+  [key: string]: unknown;
+}
+
+/** GET /api/v2/models */
+export interface ModelsV2 extends WithMode {
+  strategies: StrategyEntry[] | null;
+  strategy_status: Record<string, unknown> | null;
+  research_overall: string | null;
+  research_generated_at: string | null;
+  /** FreqAI registry records, newest first. */
+  freqai_candidates: Array<Record<string, unknown>> | null;
+  promoted: number | null;
+  rejected: number | null;
+  last_training: string | null;
+  next_scheduled: Record<string, unknown> | null;
+  evidence: EvidenceValue | null;
+}
+
+export interface RecentError {
+  ts: string | null;
+  severity: string | null;
+  kind: string | null;
+  message: string | null;
+}
+
+/** GET /api/v2/system */
+export interface SystemV2 extends WithMode {
+  workers: {
+    paper_bot?: { heartbeat: string | null; age_seconds: number | null } | null;
+    scheduler?: { heartbeat: string | null; last_runs: Record<string, unknown> | null } | null;
+  } | null;
+  exchange_connectivity: { freqtrade_api?: boolean | null } | null;
+  /** Keyed "PAIR TF", e.g. "BTC/USDT 5m". */
+  data_freshness: Record<string, { last: string | null; stale_hours: number | null } | null> | null;
+  data_manifest_generated_at: string | null;
+  database: { risk_db?: boolean | null } | null;
+  last_reconciliation: string | null;
+  recent_errors: RecentError[] | null;
+  docker: string | null;
+  errors: string[] | null;
+}
+
+/** reports/paper_evidence.json as produced by `make paper-report`. */
+export interface PaperEvidence {
+  generated_at?: unknown;
+  first_sample?: unknown;
+  last_sample?: unknown;
+  span_days?: unknown;
+  continuous_days?: unknown;
+  outages_over_1h?: unknown;
+  equity_first?: unknown;
+  equity_last?: unknown;
+  max_drawdown_sampled?: unknown;
+  critical_events?: unknown;
+  unresolved_incidents?: unknown;
+  note?: unknown;
+  [key: string]: unknown;
+}
+
+/** GET /api/v2/deployment */
+export interface DeploymentV2 extends WithMode {
+  research: Record<string, unknown> | null;
+  verdicts: Record<string, unknown> | null;
+  backtesting: Record<string, unknown> | null;
+  stress_testing: Record<string, unknown> | null;
+  security: Record<string, unknown> | null;
+  paper: PaperEvidence | null;
+  live_eligibility: string | null;
+  live_configured: boolean | null;
+  outstanding: unknown[] | null;
+  evidence_labels: Record<string, unknown> | null;
+}
+
+/** One paper period summary (reports/paper/summaries/*.json). */
+export interface PeriodSummary {
+  period?: unknown;
+  start?: unknown;
+  end?: unknown;
+  starting_balance?: unknown;
+  ending_balance?: unknown;
+  realized?: unknown;
+  unrealized?: unknown;
+  fees?: unknown;
+  trades?: unknown;
+  wins?: unknown;
+  losses?: unknown;
+  win_rate?: unknown;
+  profit_factor?: unknown;
+  max_drawdown?: unknown;
+  strategies?: unknown;
+  risk_status?: unknown;
+  [key: string]: unknown;
+}
+
+/** GET /api/v2/reports (newest first). An unreadable summary file arrives as null. */
+export interface ReportsV2 extends ListResponse<PeriodSummary | null> {
+  evidence: EvidenceValue | null;
+}
+
 // ------------------------------------------------------------------ errors
 
 /** 401 from the API: the token is missing or wrong. */
@@ -211,8 +426,11 @@ export class ApiError extends Error {
   }
 }
 
+export const RATE_LIMITED_MESSAGE = 'Rate limited by the API (HTTP 429) – retrying at the next poll';
+
 export function describeError(e: unknown): string {
   if (e instanceof UnauthorizedError) return `Unauthorized (401): ${e.message}`;
+  if (e instanceof ApiError && e.status === 429) return RATE_LIMITED_MESSAGE;
   if (e instanceof ApiError) return e.message;
   if (e instanceof Error) return e.message || e.name;
   return String(e);
@@ -328,4 +546,26 @@ export const api = {
     getList<EquityPoint>(`/api/equity?limit=${limit}`, token, signal),
   logs: (token: string, lines: number, signal?: AbortSignal) =>
     getList<string>(`/api/logs?lines=${lines}`, token, signal),
+
+  // V2 (dashboard control centre)
+  performanceV2: (token: string, signal?: AbortSignal) =>
+    getObject<PerformanceV2>('/api/v2/performance', token, signal),
+  scannerV2: (token: string, signal?: AbortSignal) =>
+    getList<ScannerItem>('/api/v2/scanner', token, signal) as Promise<ScannerV2>,
+  positionsV2: (token: string, signal?: AbortSignal) =>
+    getList<PositionV2>('/api/v2/positions', token, signal) as Promise<PositionsV2>,
+  riskV2: (token: string, signal?: AbortSignal) => getObject<RiskV2>('/api/v2/risk', token, signal),
+  modelsV2: (token: string, signal?: AbortSignal) => getObject<ModelsV2>('/api/v2/models', token, signal),
+  systemV2: (token: string, signal?: AbortSignal) => getObject<SystemV2>('/api/v2/system', token, signal),
+  deploymentV2: (token: string, signal?: AbortSignal) =>
+    getObject<DeploymentV2>('/api/v2/deployment', token, signal),
+  reportsV2: (token: string, limit: number, signal?: AbortSignal) =>
+    getList<PeriodSummary | null>(`/api/v2/reports?limit=${limit}`, token, signal) as Promise<ReportsV2>,
 } as const;
+
+/** HTTP status of a failed request, if there was a response at all. */
+export function errorStatus(e: unknown): number | null {
+  if (e instanceof UnauthorizedError) return 401;
+  if (e instanceof ApiError) return e.status;
+  return null;
+}

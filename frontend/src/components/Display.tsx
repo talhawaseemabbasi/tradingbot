@@ -182,3 +182,104 @@ export const TH =
 export const TH_NUM = `${TH} text-right`;
 export const TD = 'whitespace-nowrap border-b border-zinc-100 px-3 py-1.5 align-top dark:border-zinc-800/70';
 export const TD_NUM = `${TD} text-right tabular-nums`;
+
+/** Headline number tile (no plot), used for KPI rows. */
+export function Tile({
+  label,
+  value,
+  unit,
+  sub,
+  title,
+}: {
+  label: ReactNode;
+  value: ReactNode;
+  unit?: string;
+  sub?: ReactNode;
+  title?: string;
+}) {
+  return (
+    <div className="min-w-0 rounded-md border border-zinc-200 px-2.5 py-2 dark:border-zinc-800" title={title}>
+      <div className="text-xs text-zinc-500 dark:text-zinc-400">{label}</div>
+      <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-lg font-semibold leading-tight">
+        {value}
+        {unit ? <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">{unit}</span> : null}
+      </div>
+      {sub ? <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{sub}</div> : null}
+    </div>
+  );
+}
+
+/** The `errors` list a V2 response carries (reasons why some values are null). */
+export function ApiErrors({ errors }: { errors: unknown }) {
+  if (!Array.isArray(errors) || errors.length === 0) return null;
+  return (
+    <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+      <p className="text-xs font-semibold">The API reported problems; affected values are shown as —:</p>
+      <ul className="mt-1 list-inside list-disc">
+        {errors.map((e, i) => (
+          <li key={i} className="break-words">
+            {typeof e === 'string' ? e : JSON.stringify(e)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** An operator CLI command, shown as plain text only (it is run on the host, never from here). */
+export function Cli({ children }: { children: string }) {
+  return (
+    <code className="whitespace-nowrap rounded bg-zinc-100 px-1 py-px font-mono text-[0.85em] text-zinc-800 ring-1 ring-inset ring-zinc-300 dark:bg-zinc-800 dark:text-zinc-100 dark:ring-zinc-700">
+      {children}
+    </code>
+  );
+}
+
+const CALLOUT: Record<'info' | 'warn' | 'error', string> = {
+  info: 'border-sky-300 bg-sky-50 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100',
+  warn: 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100',
+  error: 'border-red-300 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/50 dark:text-red-100',
+};
+
+/** Prominent message block for an important state (e.g. "the bot is holding cash"). */
+export function Callout({
+  tone,
+  title,
+  children,
+}: {
+  tone: 'info' | 'warn' | 'error';
+  title: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={`rounded-md border px-3 py-2.5 ${CALLOUT[tone]}`}>
+      <p className="text-sm font-semibold">{title}</p>
+      {children ? <div className="mt-1 text-sm opacity-90">{children}</div> : null}
+    </div>
+  );
+}
+
+/** Plain string or —. */
+export function Str({ value, mono = false }: { value: unknown; mono?: boolean }) {
+  if (typeof value !== 'string' || !value.trim()) return <Na />;
+  return <span className={`break-words ${mono ? 'font-mono' : ''}`}>{value}</span>;
+}
+
+/** Boolean as Yes / No with a status level, or —. */
+export function YesNo({
+  value,
+  yes = 'Yes',
+  no = 'No',
+  yesLevel = 'ok',
+  noLevel = 'error',
+}: {
+  value: unknown;
+  yes?: string;
+  no?: string;
+  yesLevel?: Level;
+  noLevel?: Level;
+}) {
+  if (value === true) return <StatusPill level={yesLevel}>{yes}</StatusPill>;
+  if (value === false) return <StatusPill level={noLevel}>{no}</StatusPill>;
+  return <Na />;
+}

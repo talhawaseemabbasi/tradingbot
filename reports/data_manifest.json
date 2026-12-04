@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:14:25.290864+00:00",
+  "generated_at": "2026-12-04T10:42:40.213750+00:00",
   "exchange": "binance",
   "data_dir": "/workspace/user_data/data/binance",
   "all_ok": true,
@@ -9,11 +9,11 @@
       "timeframe": "5m",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-5m.feather",
-      "sha256": "133d983941707a4fcc29fcb7a4aa11bb87db8d1ab4150a293cf023b651875b77",
-      "bytes": 26306122,
-      "rows": 976407,
+      "sha256": "5434b1039a4ebcd65449bf97474b3fd687ef815390e258923d6112e682d9572f",
+      "bytes": 26306306,
+      "rows": 976413,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T10:05:00+00:00",
+      "last": "2026-12-04T10:35:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -155,19 +155,19 @@
       "nan_rows": 0,
       "zero_volume": 910,
       "incomplete_last": false,
-      "stale_seconds": 265.2908639907837,
-      "coverage_frac": 0.9935173559033678
+      "stale_seconds": 160.21374988555908,
+      "coverage_frac": 1.0
     },
     {
       "pair": "BTC/USDT",
       "timeframe": "15m",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-15m.feather",
-      "sha256": "66d3582def7af8eae33610e0c254b458d7e13cacec353dfb6215d7624499883f",
-      "bytes": 9098210,
-      "rows": 325475,
+      "sha256": "2e77b7d0a25025a7e79671031aabd6ba8cd84948fe1af94cf7ec165ebef59e6b",
+      "bytes": 9098290,
+      "rows": 325477,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T09:45:00+00:00",
+      "last": "2026-12-04T10:15:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -309,8 +309,8 @@
       "nan_rows": 0,
       "zero_volume": 56,
       "incomplete_last": false,
-      "stale_seconds": 865.2908639907837,
-      "coverage_frac": 0.9935376932281619
+      "stale_seconds": 760.2137498855591,
+      "coverage_frac": 1.0
     },
     {
       "pair": "BTC/USDT",
@@ -463,8 +463,8 @@
       "nan_rows": 0,
       "zero_volume": 4,
       "incomplete_last": false,
-      "stale_seconds": 865.2908639907837,
-      "coverage_frac": 0.9936994798407776
+      "stale_seconds": 2560.213749885559,
+      "coverage_frac": 1.0
     },
     {
       "pair": "BTC/USDT",
@@ -532,8 +532,8 @@
       "nan_rows": 0,
       "zero_volume": 1,
       "incomplete_last": false,
-      "stale_seconds": 8065.290863990784,
-      "coverage_frac": 0.9944808049233174
+      "stale_seconds": 9760.213749885559,
+      "coverage_frac": 1.0
     },
     {
       "pair": "BTC/USDT",
@@ -557,19 +557,19 @@
       "nan_rows": 0,
       "zero_volume": 0,
       "incomplete_last": false,
-      "stale_seconds": 36865.290863990784,
-      "coverage_frac": 0.9953106682297772
+      "stale_seconds": 38560.21374988556,
+      "coverage_frac": 1.0
     },
     {
       "pair": "ETH/USDT",
       "timeframe": "5m",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-5m.feather",
-      "sha256": "e2b152d20273831835e5c4053c1fad6331665065005ba652c83912ea98470a88",
-      "bytes": 23809410,
-      "rows": 976407,
+      "sha256": "6943bbfaaafe4de829f39a92fb25a3a846f0be0f61f0fedcd2239796a82ac4d1",
+      "bytes": 23809562,
+      "rows": 976413,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T10:05:00+00:00",
+      "last": "2026-12-04T10:35:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -711,19 +711,19 @@
       "nan_rows": 0,
       "zero_volume": 1795,
       "incomplete_last": false,
-      "stale_seconds": 265.2908639907837,
-      "coverage_frac": 0.9935173559033678
+      "stale_seconds": 160.21374988555908,
+      "coverage_frac": 1.0
     },
     {
       "pair": "ETH/USDT",
       "timeframe": "15m",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-15m.feather",
-      "sha256": "76120d43ac51cf0209304cdad3595921c29ce38f411de271fc4e75bfc4190a12",
-      "bytes": 8287026,
-      "rows": 325475,
+      "sha256": "dba5b4b9da8429438dd5fcfdddbdf1e79494f3dc8ced4fe0cd305da28bceb4d5",
+      "bytes": 8287082,
+      "rows": 325477,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T09:45:00+00:00",
+      "last": "2026-12-04T10:15:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -865,8 +865,8 @@
       "nan_rows": 0,
       "zero_volume": 150,
       "incomplete_last": false,
-      "stale_seconds": 865.2908639907837,
-      "coverage_frac": 0.9935376932281619
+      "stale_seconds": 760.2137498855591,
+      "coverage_frac": 1.0
     },
     {
       "pair": "ETH/USDT",
@@ -1019,8 +1019,8 @@
       "nan_rows": 0,
       "zero_volume": 6,
       "incomplete_last": false,
-      "stale_seconds": 865.2908639907837,
-      "coverage_frac": 0.9936994798407776
+      "stale_seconds": 2560.213749885559,
+      "coverage_frac": 1.0
     },
     {
       "pair": "ETH/USDT",
@@ -1088,8 +1088,8 @@
       "nan_rows": 0,
       "zero_volume": 1,
       "incomplete_last": false,
-      "stale_seconds": 8065.290863990784,
-      "coverage_frac": 0.9944808049233174
+      "stale_seconds": 9760.213749885559,
+      "coverage_frac": 1.0
     },
     {
       "pair": "ETH/USDT",
@@ -1113,11 +1113,11 @@
       "nan_rows": 0,
       "zero_volume": 0,
       "incomplete_last": false,
-      "stale_seconds": 36865.290863990784,
-      "coverage_frac": 0.9953106682297772
+      "stale_seconds": 38560.21374988556,
+      "coverage_frac": 1.0
     }
   ],
-  "timerange_requested": "20170801-",
+  "timerange_requested": "20261104-",
   "freqtrade_version": "2026.11",
   "source": "public OHLCV via Freqtrade download-data (CCXT)"
 }

@@ -1,0 +1,133 @@
+{
+  "code": "d9753774b8e8",
+  "model": "lightgbm meta-labelling @15m",
+  "folds": 13,
+  "mean_importance": {
+    "f_htf_adx": 0.05200785097675734,
+    "f_rvol_ratio": 0.04662376579817609,
+    "f_adx_14": 0.04530496665593164,
+    "f_btc_close_ema200": 0.04393134028230525,
+    "f_dist_high_100": 0.03991933013376902,
+    "f_htf_ret_4": 0.03865665428210103,
+    "f_vol_chg_4": 0.037666720341845435,
+    "f_btc_ret_16": 0.03684305508644323,
+    "f_vol_z_50": 0.03560645751675058,
+    "f_atr_pct_14": 0.03461687704718441,
+    "f_macd_hist": 0.034012736727175606,
+    "f_bb_pos_20": 0.03346287379525407,
+    "f_ret_1": 0.032996155024389476,
+    "f_rvol_24": 0.03214474231986741,
+    "f_ret_48": 0.031897921592346175,
+    "f_htf_close_ema50": 0.03186968321171323,
+    "f_di_diff": 0.03118255582873167,
+    "f_ret_4": 0.030908164387435298,
+    "f_dist_low_100": 0.030551276814679246,
+    "f_roc_12": 0.030523882836248812,
+    "f_donchian_pos_20": 0.029947215043712547,
+    "f_ema20_50": 0.029919781790761053,
+    "f_rsi_14": 0.029287206717514076,
+    "f_close_ema200": 0.02851768138937546,
+    "f_bb_width_20": 0.02717188101391103,
+    "f_ret_16": 0.022254004037420765,
+    "f_close_ema50": 0.020138423049430913,
+    "f_close_ema20": 0.01890208076412508,
+    "f_mom_persist_24": 0.012967602447588152,
+    "f_stochrsi_14": 0.007363069382368883,
+    "fam=D_momentum": 0.006538756097369393,
+    "fam=C_breakout": 0.005164992262919352,
+    "reg_gate=sideways": 0.004368151505392392,
+    "reg_strength=strong": 0.004121271866089593,
+    "reg_gate=bear": 0.004065934065934066,
+    "reg_vol=normal": 0.0038188973285470783,
+    "reg_gate=bull": 0.003791503350116645,
+    "reg_vol=low": 0.0035989796479431926,
+    "reg_vol=high": 0.0025275707137751456,
+    "reg_gate=stress": 0.0025002552843868073
+  },
+  "importance_rank_stability_spearman": 0.8738683605999791,
+  "high_correlation_pairs_gt_0.9": [
+    [
+      "f_close_ema20",
+      "f_close_ema50",
+      0.9177963053118509
+    ],
+    [
+      "f_close_ema50",
+      "f_close_sma50",
+      0.9822357031848672
+    ],
+    [
+      "f_close_ema200",
+      "f_htf_close_ema50",
+      0.9119944932679365
+    ],
+    [
+      "f_ema20_50",
+      "f_ema50_slope_10",
+      0.9606538159258281
+    ],
+    [
+      "f_atr_pct_14",
+      "f_rvol_24",
+      0.9311332219411802
+    ]
+  ],
+  "ablation": {
+    "full": {
+      "mean_auc": 0.5374849706644503,
+      "mean_brier_skill": -0.011023582255129347,
+      "accepted": 235,
+      "accepted_expectancy_r": -0.0004279564490989887
+    },
+    "without_returns": {
+      "mean_auc": 0.5363116972240534,
+      "mean_brier_skill": -0.015204924548247067,
+      "accepted": 369,
+      "accepted_expectancy_r": -0.0006741152662858717
+    },
+    "without_trend": {
+      "mean_auc": 0.537075641065004,
+      "mean_brier_skill": -0.011372427258403612,
+      "accepted": 462,
+      "accepted_expectancy_r": -0.0005872629712222419
+    },
+    "without_oscillators": {
+      "mean_auc": 0.5442466296009509,
+      "mean_brier_skill": -0.00619017727524833,
+      "accepted": 425,
+      "accepted_expectancy_r": -0.0006336943593394598
+    },
+    "without_volatility": {
+      "mean_auc": 0.5393055279843014,
+      "mean_brier_skill": -0.010220386615442164,
+      "accepted": 257,
+      "accepted_expectancy_r": -0.0004275434958076783
+    },
+    "without_volume": {
+      "mean_auc": 0.5406250546376842,
+      "mean_brier_skill": -0.01133684225144297,
+      "accepted": 334,
+      "accepted_expectancy_r": -0.0002721788660012756
+    },
+    "without_structure": {
+      "mean_auc": 0.5339688808663398,
+      "mean_brier_skill": -0.005155749108199253,
+      "accepted": 294,
+      "accepted_expectancy_r": -0.000279566227165657
+    },
+    "without_htf": {
+      "mean_auc": 0.5375028916633378,
+      "mean_brier_skill": -0.012196914137964567,
+      "accepted": 301,
+      "accepted_expectancy_r": -0.0006087238578664066
+    },
+    "without_btc": {
+      "mean_auc": 0.5402032511051273,
+      "mean_brier_skill": -0.009735209415224757,
+      "accepted": 347,
+      "accepted_expectancy_r": -0.00027271484143050504
+    }
+  },
+  "unfiltered_expectancy_r": -0.0009805754855461393,
+  "note": "Diagnostic only; no configuration derived from this analysis is a strategy candidate."
+}
