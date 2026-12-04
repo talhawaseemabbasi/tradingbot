@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-04T21:19:49+00:00",
+  "assets": {
+    "XRP": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 149222312,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "BCH": {
+      "eligible": true,
+      "first": "2019-11-28 08:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 66.1,
+      "median_daily_quote_volume_usdt": 25159263,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "EOS": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-26 00:00:00+00:00",
+      "longest_continuous_months": 76.8,
+      "median_daily_quote_volume_usdt": 20275824,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "XLM": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 8678878,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "LTC": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 43319022,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "BSV": {
+      "eligible": false,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2019-04-22 08:00:00+00:00",
+      "longest_continuous_months": 3.6,
+      "median_daily_quote_volume_usdt": 2902991,
+      "gaps_over_7d": 0,
+      "reason": "< 36 months of continuous data"
+    },
+    "TRX": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 33355179,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "ADA": {
+      "eligible": true,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 47114590,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "MIOTA": {
+      "eligible": false,
+      "first": "2019-01-01 00:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 76.9,
+      "median_daily_quote_volume_usdt": 3269372,
+      "gaps_over_7d": 0,
+      "reason": "median daily volume < 5M USDT"
+    },
+    "XMR": {
+      "eligible": true,
+      "first": "2019-03-15 04:00:00+00:00",
+      "last": "2024-02-20 00:00:00+00:00",
+      "longest_continuous_months": 59.2,
+      "median_daily_quote_volume_usdt": 10363684,
+      "gaps_over_7d": 0,
+      "reason": null
+    },
+    "DASH": {
+      "eligible": false,
+      "first": "2019-03-28 04:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "longest_continuous_months": 74.1,
+      "median_daily_quote_volume_usdt": 4193083,
+      "gaps_over_7d": 0,
+      "reason": "median daily volume < 5M USDT"
+    }
+  },
+  "eligible": [
+    "XRP",
+    "BCH",
+    "EOS",
+    "XLM",
+    "LTC",
+    "TRX",
+    "ADA",
+    "XMR"
+  ]
+}

@@ -55,3 +55,4 @@ user_data/backups/
 user_data/exports/
 *.tmbk
 user_data/restore/
+user_data/data_xmarket/
