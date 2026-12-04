@@ -153,7 +153,7 @@ def test_notifier_is_send_only_and_redacts() -> None:
                 break
             time.sleep(0.02)
     assert sent and sent[0]["url"].endswith("/sendMessage")
-    assert "topsecret1" not in sent[0]["text"] and sent[0]["text"].startswith("[PAPER]")
+    assert "topsecret1" not in sent[0]["text"] and sent[0]["text"].startswith("[PAPER - SIMULATED, no real money]")
     src = (ROOT / "backend" / "trademind" / "notify.py").read_text()
     assert "getUpdates" not in src  # never polls for commands
 

@@ -409,9 +409,13 @@ class TradeMindBaseStrategy(IStrategy):
         if j is None:
             return []
         try:
-            return j.blocking_reasons(now.astimezone(UTC))
+            reasons = j.blocking_reasons(now.astimezone(UTC))
         except Exception as exc:  # journal unreadable -> fail closed
             return [f"order_journal_unreadable:{type(exc).__name__}"]
+        ex = getattr(getattr(self, "dp", None), "_exchange", None)
+        if ex is not None and not OJ.is_installed(getattr(ex, "_api", None)):
+            reasons.append("order_journal_not_installed_on_exchange_client")  # orders would bypass the journal
+        return reasons
 
     def _known_order_ids(self) -> set[str]:
         return {o.order_id for t in Trade.get_trades_proxy() for o in t.orders if o.order_id}
@@ -432,7 +436,7 @@ class TradeMindBaseStrategy(IStrategy):
                 for ev in OJ.reconcile(exchange._api, j, self._known_order_ids(), now):
                     if ev["kind"] == "not_placed" and ev["purpose"] == "entry":
                         self.risk.on_entry_cancelled(now, ev["symbol"], "exchange lookup by client order id: never placed")
-                    elif ev["kind"] in ("orphan_fill", "orphan_open", "inconsistent", "unresolved"):
+                    elif ev["kind"] in ("orphan_fill", "orphan_open", "orphan_protective", "inconsistent", "unresolved"):
                         self.risk._event(now, SEVERITY_CRITICAL, "order_reconciliation_failed",
                                          f"{ev['symbol']} {ev['purpose']} {ev['kind']}: entries blocked", ev)
                         self._alert(f"{ev['kind']}:{ev['coid']}", "order_reconciliation_failed",

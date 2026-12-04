@@ -64,7 +64,7 @@ def alert(text: str, dry: bool) -> None:
     token, chat = env_value("TRADEMIND_TELEGRAM_BOT_TOKEN"), env_value("TRADEMIND_TELEGRAM_CHAT_ID")
     if dry or not (token and chat):
         return
-    data = urllib.parse.urlencode({"chat_id": chat, "text": f"[HOST WATCHDOG] {text}"}).encode()
+    data = urllib.parse.urlencode({"chat_id": chat, "text": f"[HOST WATCHDOG - operational alert, no trading] ACTION REQUIRED: {text}"}).encode()
     try:
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=10)  # noqa: S310
     except Exception as exc:  # noqa: BLE001

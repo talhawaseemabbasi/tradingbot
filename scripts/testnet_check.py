@@ -40,7 +40,7 @@ CHECKS = [
     ("market_buy_and_exchange_stop", "tiny market buy, then a stop-loss-limit sell on the exchange, verify it is open, cancel it"),
     ("emergency_market_exit", "market-sell the test position back to USDT; no open orders remain"),
     ("journal_client_id_roundtrip", "TradeMind order journal assigns+records the client id; exchange echoes the same id"),
-    ("journal_resolves_never_placed_order", "journaled order that never reached Binance -> NOT_PLACED after 2 lookups"),
+    ("journal_resolves_never_placed_order", "order that never reached Binance -> NOT_PLACED only after >= 3 lookups over 5 min + history check"),
     ("journal_cancels_orphan_open_order", "order accepted but response 'lost' -> found by client id, cancelled automatically"),
 ]
 
@@ -178,8 +178,9 @@ def run(execute: bool) -> dict[str, Any]:
             j.begin(coid, PAIR, "buy", "market", amt, None, "entry", now)  # journaled, request "lost" before the exchange
             j.set_state(coid, OJ.AMBIGUOUS, now)
             time.sleep(12)  # Binance receive window (10 s) has passed
-            OJ.reconcile(ex, j, set(), now + timedelta(seconds=61), settle_s=60)
-            ev = OJ.reconcile(ex, j, set(), now + timedelta(seconds=122), settle_s=60)
+            ev = []
+            for sec in (61, 122, 183, 365):  # V5 rule: >= 3 not-found lookups over >= 5 min + real order-history check
+                ev += OJ.reconcile(ex, j, set(), now + timedelta(seconds=sec), settle_s=60)
             rec("journal_resolves_never_placed_order", j.get(coid)["state"] == OJ.NOT_PLACED,
                 {"state": j.get(coid)["state"], "events": [e["kind"] for e in ev]})
         attempt("journal_resolves_never_placed_order", journal_not_placed)

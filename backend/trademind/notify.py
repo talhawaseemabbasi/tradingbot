@@ -22,6 +22,20 @@ from trademind.redact import redact_text
 logger = logging.getLogger(__name__)
 
 
+MODE_PREFIX = {"PAPER": "PAPER - SIMULATED, no real money", "LIVE": "LIVE - REAL MONEY"}
+ACTION_REQUIRED = {"order_reconciliation_failed", "unexpected_balance", "db_integrity_failed", "backup_failed",
+                   "unresolved_intent", "reconcile_failed", "bot_unresponsive", "experiment_problem", "disk_low",
+                   "scheduler_job_failed", "data_stale"}
+
+
+def tag(kind: str) -> str:
+    if kind in ACTION_REQUIRED:
+        return "ACTION REQUIRED "
+    if kind.startswith("halt:") or kind in ("cooldown", "kill_switch", "process_block", "risk_limit"):
+        return "RISK WARNING "
+    return ""
+
+
 class Notifier:
     def __init__(self, mode_label: str, token: str | None = None, chat_id: str | None = None,
                  min_interval_s: float = 1.0) -> None:
@@ -37,7 +51,7 @@ class Notifier:
             self._thread.start()
 
     def send(self, kind: str, message: str, details: dict[str, Any] | None = None) -> None:
-        text = f"[{self.mode_label}] {kind}: {message}"
+        text = f"[{MODE_PREFIX.get(self.mode_label, self.mode_label)}] {tag(kind)}{kind}: {message}"
         if details:
             text += "\n" + "\n".join(f"{k}: {v}" for k, v in list(details.items())[:12])
         text = redact_text(text)[:3500]
@@ -53,7 +67,7 @@ class Notifier:
         """Send one message now and report the outcome (used by `make telegram-test`). Never returns the token."""
         if not self.enabled:
             return False, "not configured (TRADEMIND_TELEGRAM_BOT_TOKEN / TRADEMIND_TELEGRAM_CHAT_ID missing)"
-        text = redact_text(f"[{self.mode_label}] {kind}: {message}")[:3500]
+        text = redact_text(f"[{MODE_PREFIX.get(self.mode_label, self.mode_label)}] {tag(kind)}{kind}: {message}")[:3500]
         try:
             r = requests.post(f"https://api.telegram.org/bot{self.token}/sendMessage",
                               json={"chat_id": self.chat_id, "text": text}, timeout=15)

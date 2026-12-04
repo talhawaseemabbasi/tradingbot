@@ -215,3 +215,18 @@ def test_telegram_token_is_redacted_even_inside_the_bot_url() -> None:
     tok = "123456789:AAHfakefakefakefakefakefakefakefake1234"
     out = redact_text(f"Max retries exceeded with url: /bot{tok}/sendMessage (token {tok})")
     assert tok not in out and "REDACTED" in out
+
+
+def test_every_alert_says_simulated_or_real_money_and_flags_manual_action(caplog: Any) -> None:
+    import logging
+
+    from trademind.notify import Notifier
+
+    with caplog.at_level(logging.INFO, logger="trademind.notify"):
+        Notifier("paper", token="", chat_id="").send("order_reconciliation_failed", "x")
+        Notifier("live", token="", chat_id="").send("halt:max_drawdown", "y")
+        Notifier("paper", token="", chat_id="").send("experiment_trade_closed", "z")
+    msgs = [r.getMessage() for r in caplog.records]
+    assert "SIMULATED, no real money] ACTION REQUIRED order_reconciliation_failed" in msgs[0]
+    assert "LIVE - REAL MONEY] RISK WARNING halt:max_drawdown" in msgs[1]
+    assert "SIMULATED" in msgs[2] and "ACTION REQUIRED" not in msgs[2]

@@ -33,6 +33,16 @@ class FakeExchange:
         self.cancel_error: Exception | None = None
         self.fill_on_cancel = 0.0
         self._n = 0
+        self.invisible_lookups = 0  # delayed visibility: the first N lookups of an accepted order say "not found"
+        self.history_error: Exception | None = None
+        self.history_extra: list[dict[str, Any]] = []
+        self.base_balance: float | None = None  # spot: sells may not exceed the free base balance
+
+    def fetch_orders(self, symbol: str, since: int | None = None) -> list[dict[str, Any]]:
+        self.calls.append(("history", symbol))
+        if self.history_error:
+            raise self.history_error
+        return [dict(o) for o in self.orders.values()] + list(self.history_extra)
 
     def create_order(self, symbol: str, type: str, side: str, amount: float, price: float | None = None,  # noqa: A002
                      params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -42,6 +52,12 @@ class FakeExchange:
             raise ccxt.InsufficientFunds("binance Account has insufficient balance")
         if self.mode == "timeout_before_accept":
             raise ccxt.RequestTimeout("read timeout")
+        if self.base_balance is not None and side == "sell":
+            if amount > self.base_balance + 1e-12:
+                raise ccxt.InsufficientFunds("binance Account has insufficient balance for requested action.")
+            self.base_balance -= amount
+        if self.base_balance is not None and side == "buy" and type == "market":
+            self.base_balance += amount
         self._n += 1
         oid = str(1000 + self._n)
         status, filled = ("open", amount * 0.4) if self.mode == "partial_open" else \
@@ -61,6 +77,9 @@ class FakeExchange:
         if self.lookup_error:
             raise self.lookup_error
         coid = (params or {}).get("origClientOrderId")
+        if coid and self.invisible_lookups > 0:
+            self.invisible_lookups -= 1
+            raise ccxt.OrderNotFound("binance Order does not exist.")
         key = self.by_coid.get(coid) if coid else oid
         if key not in self.orders:
             raise ccxt.OrderNotFound("binance Order does not exist.")
@@ -145,18 +164,58 @@ def test_lost_confirmation_of_a_filled_entry_becomes_orphan_fill_and_stays_block
     assert ("create", None) not in ex.calls and sum(c[0] == "create" for c in ex.calls) == 1
 
 
-def test_order_never_reached_exchange_is_resolved_automatically_after_two_lookups(env: Any) -> None:
+def _lookups(ex: Any, j: Any, secs: list[int], known: set[str] | None = None) -> list[str]:
+    kinds: list[str] = []
+    for t in secs:
+        kinds += [e["kind"] for e in OJ.reconcile(ex, j, known or set(), T0 + timedelta(seconds=t))]
+    return kinds
+
+
+def test_order_never_reached_exchange_is_resolved_only_on_converging_evidence(env: Any) -> None:
     ex, j, _ = env
     ex.mode = "timeout_before_accept"
     with pytest.raises(ccxt.RequestTimeout):
         _send(ex)
-    assert OJ.reconcile(ex, j, set(), T0 + timedelta(seconds=90)) == []
-    assert j.rows()[0]["state"] == OJ.NOT_FOUND_ONCE and j.blocking_reasons(T0 + timedelta(seconds=90))
-    assert OJ.reconcile(ex, j, set(), T0 + timedelta(seconds=100)) == []  # second lookup must be >= settle apart
-    ev = OJ.reconcile(ex, j, set(), T0 + timedelta(seconds=160))
-    assert [e["kind"] for e in ev] == ["not_placed"] and j.rows()[0]["state"] == OJ.NOT_PLACED
-    assert not j.blocking_reasons(T0 + timedelta(seconds=160))
-    assert sum(c[0] == "create" for c in ex.calls) == 1
+    assert _lookups(ex, j, [90, 160]) == []  # two "not found" answers prove nothing (delayed visibility)
+    assert j.rows()[0]["state"] == OJ.NOT_FOUND_ONCE and j.blocking_reasons(T0 + timedelta(seconds=160))
+    assert _lookups(ex, j, [230]) == []  # 3 lookups but spanning < 5 minutes: still blocked
+    assert _lookups(ex, j, [400]) == ["not_placed"]  # >= 3 lookups over >= 5 min AND absent from order history
+    row = j.rows()[0]
+    assert row["state"] == OJ.NOT_PLACED and row["not_found_count"] == 4 and not j.blocking_reasons(T0 + timedelta(seconds=400))
+    assert ("history", "BTC/USDT") in ex.calls and sum(c[0] == "create" for c in ex.calls) == 1
+
+
+def test_a_single_not_found_never_proves_failure_delayed_visibility(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_after_accept"
+    ex.invisible_lookups = 2  # the exchange accepted the order but does not show it yet
+    with pytest.raises(ccxt.RequestTimeout):
+        _send(ex)
+    assert _lookups(ex, j, [90, 160]) == []
+    assert j.rows()[0]["state"] == OJ.NOT_FOUND_ONCE
+    kinds = _lookups(ex, j, [230])  # now visible: filled entry unknown to Freqtrade
+    assert kinds == ["orphan_fill"] and j.rows()[0]["state"] == OJ.ORPHAN_FILL  # never NOT_PLACED
+
+
+def test_order_history_listing_the_order_contradicts_not_found_and_escalates(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_before_accept"
+    with pytest.raises(ccxt.RequestTimeout):
+        _send(ex)
+    coid = j.rows()[0]["coid"]
+    ex.history_extra = [{"id": "999", "clientOrderId": coid, "status": "closed", "filled": 0.001}]
+    assert _lookups(ex, j, [90, 160, 230, 400]) == ["inconsistent"]
+    assert j.rows()[0]["state"] == OJ.AMBIGUOUS and j.blocking_reasons(T0 + timedelta(seconds=400))
+
+
+def test_unavailable_order_history_keeps_entries_blocked(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_before_accept"
+    with pytest.raises(ccxt.RequestTimeout):
+        _send(ex)
+    ex.history_error = ccxt.NetworkError("down")
+    assert _lookups(ex, j, [90, 160, 230, 400, 500]) == []
+    assert j.rows()[0]["state"] == OJ.NOT_FOUND_ONCE and j.blocking_reasons(T0 + timedelta(seconds=500))
 
 
 def test_ambiguous_order_found_and_known_to_freqtrade_is_tracked(env: Any) -> None:
@@ -343,8 +402,8 @@ def test_live_reconcile_cancels_intent_when_exchange_proves_entry_never_placed(t
     s.order_journal, s.tm_runmode = j, "live"
     s._live_recon = {"last": NOW + timedelta(days=1), "pending": {}, "alerted": set()}  # skip the 15-min full check
     s.dp._exchange = SimpleNamespace(_api=ex)
-    s._live_reconcile(NOW + timedelta(seconds=90))
-    s._live_reconcile(NOW + timedelta(seconds=200))
+    for sec in (90, 160, 230, 400):
+        s._live_reconcile(NOW + timedelta(seconds=sec))
     assert j.rows()[0]["state"] == OJ.NOT_PLACED
     assert [i["status"] for i in s.risk.store.intents(pair="BTC/USDT")][-1] == INTENT_CANCELLED
 
@@ -362,3 +421,128 @@ def test_signal_audit_records_candles_without_entry_signal(tmp_path: Path) -> No
     s.record_signal(df, "BTC/USDT", "pred")
     rows = s.risk.store.query("SELECT * FROM signals")
     assert len(rows) == before + 1
+
+
+# ---------------------------------------------------------------- V5 execution safety review
+def test_orphan_resting_stop_loss_is_never_cancelled(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_after_accept"
+    with pytest.raises(ccxt.RequestTimeout):
+        ex.create_order("BTC/USDT", "limit", "sell", 0.001, 90.0, {"stopPrice": 91.0})  # exchange stop, response lost
+    kinds = _lookups(ex, j, [90])
+    assert not [c for c in ex.calls if c[0] == "cancel"]  # protection stays on the exchange
+    row = j.rows()[0]
+    assert row["purpose"] == "stoploss" and row["state"] == OJ.ORPHAN_PROTECTIVE and kinds == []
+    assert j.blocking_reasons(T0 + timedelta(seconds=90))  # new entries blocked meanwhile
+    assert _lookups(ex, j, [31 * 60]) == ["orphan_protective"]  # operator alerted once after the grace period
+    assert _lookups(ex, j, [40 * 60]) == []
+
+
+def test_orphan_resting_exit_adopted_by_freqtrade_becomes_tracked(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_after_accept"
+    with pytest.raises(ccxt.RequestTimeout):
+        _send(ex, side="sell", otype="limit")
+    _lookups(ex, j, [90])
+    assert j.rows()[0]["state"] == OJ.ORPHAN_PROTECTIVE
+    _lookups(ex, j, [200], known={next(iter(ex.orders))})  # handle_onexchange_order adopted it
+    assert j.rows()[0]["state"] == OJ.TRACKED and not j.blocking_reasons(T0 + timedelta(seconds=200))
+
+
+def test_orphan_open_entry_is_still_cancelled(env: Any) -> None:
+    ex, j, _ = env
+    ex.mode = "timeout_after_accept"
+    with pytest.raises(ccxt.RequestTimeout):
+        _send(ex, otype="limit")
+    assert _lookups(ex, j, [90]) == ["orphan_cancelled"] and [c for c in ex.calls if c[0] == "cancel"]
+
+
+def test_concurrent_submissions_get_unique_ids_and_complete_journal(env: Any) -> None:
+    import threading
+
+    ex, j, _ = env
+    errors: list[BaseException] = []
+
+    def worker() -> None:
+        try:
+            for _ in range(25):
+                _send(ex, otype="limit")
+        except BaseException as e:  # noqa: BLE001
+            errors.append(e)
+
+    ts = [threading.Thread(target=worker) for _ in range(8)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    rows = j.rows()
+    assert not errors and len(rows) == 200 and len({r["coid"] for r in rows}) == 200
+    assert all(r["state"] == OJ.ACKNOWLEDGED for r in rows)
+
+
+def test_protective_exit_during_journal_outage_cannot_oversell_on_spot(tmp_path: Path) -> None:
+    ex, clock = FakeExchange(), Clock()
+    ex.base_balance = 0.0
+    j = OJ.OrderJournal(tmp_path / "j.sqlite")
+    OJ.install(ex, j, clock=clock)
+    _send(ex)  # entry buys 0.001 BTC
+    j._c.close()  # database interruption
+    o = _send(ex, side="sell")  # protective exit still goes out
+    assert o["status"] == "closed" and ex.base_balance == pytest.approx(0.0)
+    with pytest.raises(ccxt.InsufficientFunds):  # a duplicate/retried exit is rejected by the exchange (spot)
+        _send(ex, side="sell")
+    assert ex.base_balance == pytest.approx(0.0) and j.degraded
+
+
+def test_emergency_market_exit_is_journaled_as_exit(env: Any) -> None:
+    ex, j, _ = env
+    o = _send(ex, side="sell", otype="market")
+    assert j.get(o["clientOrderId"])["purpose"] == "exit" and j.get(o["clientOrderId"])["state"] == OJ.ACKNOWLEDGED
+
+
+def test_is_installed_detects_a_replaced_client_method(env: Any) -> None:
+    ex, j, _ = env
+    assert OJ.is_installed(ex)
+    ex.create_order = lambda *a, **k: None  # e.g. a library re-initialised the client
+    assert not OJ.is_installed(ex)
+
+
+@pytest.mark.freqtrade
+def test_freqtrade_production_order_paths_go_through_the_journal(tmp_path: Path) -> None:
+    """Freqtrade's REAL Binance.create_order (entries, exits, emergency exits) and create_stoploss call the wrapped client."""
+    from freqtrade.enums import RunMode
+    from freqtrade.exchange import Binance
+
+    cfg = {"exchange": {"name": "binance", "key": "", "secret": "", "ccxt_config": {}, "ccxt_async_config": {},
+                        "enable_ws": False, "pair_whitelist": ["BTC/USDT"]},
+           "dry_run": False, "trading_mode": "spot", "margin_mode": "", "stake_currency": "USDT", "runmode": RunMode.LIVE}
+    exch = Binance(cfg, validate=False, load_leverage_tiers=False)  # no network: markets are set by hand below
+    exch._api.set_markets([{
+        "id": "BTCUSDT", "symbol": "BTC/USDT", "base": "BTC", "quote": "USDT", "baseId": "BTC", "quoteId": "USDT",
+        "active": True, "type": "spot", "spot": True, "margin": False, "swap": False, "future": False, "option": False,
+        "contract": False, "precision": {"amount": 0.00001, "price": 0.01}, "info": {}, "contractSize": None,
+        "limits": {"amount": {"min": 0.00001}, "cost": {"min": 5}, "price": {}}, "linear": None, "inverse": None}])
+    exch._markets = exch._api.markets
+    fake = FakeExchange()
+    exch._api.create_order = fake.create_order  # transport stub underneath ccxt's client object
+    j = OJ.OrderJournal(tmp_path / "j.sqlite")
+    OJ.install(exch._api, j)
+    exch.create_order(pair="BTC/USDT", ordertype="market", side="buy", amount=0.001, rate=100.0, leverage=1.0)
+    exch.create_order(pair="BTC/USDT", ordertype="market", side="sell", amount=0.001, rate=100.0, leverage=1.0)
+    exch.create_stoploss(pair="BTC/USDT", amount=0.001, stop_price=90.0, side="sell", leverage=1.0,
+                         order_types={"stoploss": "limit", "stoploss_on_exchange_limit_ratio": 0.99})
+    rows = j.rows()
+    assert [r["purpose"] for r in rows] == ["entry", "exit", "stoploss"]
+    assert all(r["state"] == OJ.ACKNOWLEDGED for r in rows)
+    assert [c[1] for c in fake.calls if c[0] == "create"] == [r["coid"] for r in rows]  # ids reached the exchange call
+    assert OJ.is_installed(exch._api)
+
+
+@pytest.mark.freqtrade
+def test_strategy_blocks_entries_if_the_journal_wrapper_is_missing(tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
+    s = make(tmp_path)
+    j = OJ.OrderJournal(tmp_path / "oj.sqlite")
+    s.order_journal = j
+    s.dp._exchange = SimpleNamespace(_api=FakeExchange())  # journal NOT installed on this client
+    assert "order_journal_not_installed_on_exchange_client" in s._journal_blocks(T0)
+    assert stake(s) == 0.0

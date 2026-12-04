@@ -9,9 +9,13 @@ timeout, a crash or a lost response nobody can tell whether the order exists. Th
 2. The outcome is recorded: ACKNOWLEDGED (exchange order id), REJECTED (explicit exchange error response) or
    AMBIGUOUS (timeout, network error, unparseable response, crash before the response).
 3. ``reconcile`` resolves AMBIGUOUS orders from the exchange's own records by client order id - never by resending:
-   * not found twice, >= settle_s apart, after Binance's receive window (10 s) -> NOT_PLACED (it can never execute);
+   * NOT_PLACED only on converging evidence (V5): >= 3 "not found" lookups, each >= settle_s apart, spanning >= 5 min,
+     all after Binance's receive window, AND the account's order history (allOrders since the submission) contains no
+     order with this client id. One "not found" alone never proves a failed submission (delayed visibility);
    * found and known to Freqtrade -> TRACKED;
-   * found, unknown to Freqtrade and still open -> cancelled automatically (risk-reducing only);
+   * found, unknown to Freqtrade and still open: an ENTRY (buy) is cancelled automatically (risk-reducing);
+     an EXIT/STOP (sell) is NEVER cancelled - it may be the position's protection - -> ORPHAN_PROTECTIVE (entries
+     blocked, operator alerted; Freqtrade usually adopts it via handle_onexchange_order -> TRACKED);
      no fill -> ORPHAN_CANCELLED; any fill -> ORPHAN_FILL (entries stay blocked, operator alerted);
    * an exit/stop that filled but Freqtrade does not know yet -> AWAIT_FREQTRADE (Freqtrade's own
      handle_onexchange_order normally adopts it); still unknown after exit_grace_s -> ORPHAN_FILL.
@@ -27,6 +31,7 @@ import json
 import logging
 import re
 import sqlite3
+import threading
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -38,9 +43,11 @@ logger = logging.getLogger(__name__)
 SENDING, ACKNOWLEDGED, REJECTED, AMBIGUOUS = "sending", "acknowledged", "rejected", "ambiguous"
 NOT_FOUND_ONCE, NOT_PLACED, TRACKED = "not_found_once", "not_placed", "tracked"
 ORPHAN_CANCELLED, AWAIT_FREQTRADE, ORPHAN_FILL, ORPHAN_OPEN = "orphan_cancelled", "await_freqtrade", "orphan_fill", "orphan_open"
+ORPHAN_PROTECTIVE = "orphan_protective"  # unknown resting SELL (exit/stop): never auto-cancelled
+NOT_PLACED_MIN_LOOKUPS, NOT_PLACED_MIN_SPAN_S = 3, 300.0
 RESOLVED_OPERATOR = "resolved_operator"
 FINAL = {REJECTED, NOT_PLACED, TRACKED, ORPHAN_CANCELLED, RESOLVED_OPERATOR}
-BLOCKING = {AMBIGUOUS, NOT_FOUND_ONCE, AWAIT_FREQTRADE, ORPHAN_FILL, ORPHAN_OPEN}
+BLOCKING = {AMBIGUOUS, NOT_FOUND_ONCE, AWAIT_FREQTRADE, ORPHAN_FILL, ORPHAN_OPEN, ORPHAN_PROTECTIVE}
 COID_RE = re.compile(r"^[.A-Z:/a-z0-9_-]{1,36}$")  # Binance spot newClientOrderId
 
 
@@ -95,6 +102,7 @@ class OrderJournal:
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.prefix = prefix[:6]
         self.degraded: str | None = None
+        self._lock = threading.RLock()  # Freqtrade's REST API thread can submit orders concurrently with the main loop
         self._c = sqlite3.connect(self.path, isolation_level=None, check_same_thread=False, timeout=10)
         self._c.row_factory = sqlite3.Row
         if self.path != ":memory:":
@@ -106,6 +114,10 @@ class OrderJournal:
             "exchange_order_id TEXT, exchange_status TEXT, filled REAL, error TEXT, note TEXT, lookups INTEGER DEFAULT 0, "
             "last_lookup_at TEXT)")
         self._c.execute("CREATE INDEX IF NOT EXISTS orders_state ON orders(state)")
+        cols = {r[1] for r in self._c.execute("PRAGMA table_info(orders)")}
+        for col, typ in (("not_found_count", "INTEGER DEFAULT 0"), ("first_not_found_at", "TEXT"), ("alerted", "INTEGER DEFAULT 0")):
+            if col not in cols:  # forward-compatible schema migration
+                self._c.execute(f"ALTER TABLE orders ADD COLUMN {col} {typ}")
 
     # ------------------------------------------------------------------ writes
     def new_coid(self) -> str:
@@ -117,13 +129,15 @@ class OrderJournal:
               now: datetime) -> None:
         if not COID_RE.match(coid):
             raise ValueError("invalid client order id")
-        self._c.execute("INSERT INTO orders (coid, created_at, updated_at, symbol, side, otype, amount, price, purpose, state) "
+        with self._lock:
+            self._c.execute("INSERT INTO orders (coid, created_at, updated_at, symbol, side, otype, amount, price, purpose, state) "
                         "VALUES (?,?,?,?,?,?,?,?,?,?)", (coid, _iso(now), _iso(now), symbol, side, otype, amount, price,
                                                          purpose, SENDING))
 
     def set_state(self, coid: str, state: str, now: datetime, **fields: Any) -> None:
         cols = ", ".join(f"{k} = ?" for k in fields)
-        self._c.execute(f"UPDATE orders SET state = ?, updated_at = ?{', ' + cols if cols else ''} WHERE coid = ?",
+        with self._lock:
+            self._c.execute(f"UPDATE orders SET state = ?, updated_at = ?{', ' + cols if cols else ''} WHERE coid = ?",
                         (state, _iso(now), *fields.values(), coid))
 
     def acknowledged(self, coid: str, order: dict[str, Any], now: datetime) -> None:
@@ -146,14 +160,16 @@ class OrderJournal:
 
     # ------------------------------------------------------------------ reads
     def get(self, coid: str) -> dict[str, Any] | None:
-        r = self._c.execute("SELECT * FROM orders WHERE coid = ?", (coid,)).fetchone()
+        with self._lock:
+            r = self._c.execute("SELECT * FROM orders WHERE coid = ?", (coid,)).fetchone()
         return dict(r) if r else None
 
     def rows(self, states: tuple[str, ...] | set[str] | None = None) -> list[dict[str, Any]]:
-        if states:
-            q = f"SELECT * FROM orders WHERE state IN ({','.join('?' * len(states))}) ORDER BY created_at"
-            return [dict(r) for r in self._c.execute(q, tuple(states))]
-        return [dict(r) for r in self._c.execute("SELECT * FROM orders ORDER BY created_at")]
+        with self._lock:
+            if states:
+                q = f"SELECT * FROM orders WHERE state IN ({','.join('?' * len(states))}) ORDER BY created_at"
+                return [dict(r) for r in self._c.execute(q, tuple(states))]
+            return [dict(r) for r in self._c.execute("SELECT * FROM orders ORDER BY created_at")]
 
     def blocking_reasons(self, now: datetime, settle_s: float = 60.0) -> list[str]:
         out = [f"order_journal_degraded:{self.degraded}"] if self.degraded else []
@@ -204,6 +220,23 @@ def install(api: Any, journal: OrderJournal, clock: Callable[[], datetime] = lam
 
     api.create_order = create_order
     api._tm_journal_installed = True
+    api._tm_journal_wrapper = create_order
+
+
+def is_installed(api: Any) -> bool:
+    """True only if the wrapper is still the function Freqtrade will call (guards against a replaced client)."""
+    return bool(getattr(api, "_tm_journal_installed", False)) and getattr(api, "create_order", None) is \
+        getattr(api, "_tm_journal_wrapper", object())
+
+
+def _seen_in_history(api: Any, symbol: str, coid: str, created: datetime) -> bool | None:
+    """Independent check via the account's order history (Binance allOrders). None = could not check."""
+    try:
+        since = int(created.timestamp() * 1000) - 60_000
+        orders = api.fetch_orders(symbol, since)
+    except Exception:  # noqa: BLE001
+        return None
+    return any((o.get("clientOrderId") or (o.get("info") or {}).get("clientOrderId")) == coid for o in orders or [])
 
 
 def reconcile(api: Any, journal: OrderJournal, known_order_ids: set[str], now: datetime, settle_s: float = 60.0,
@@ -211,7 +244,7 @@ def reconcile(api: Any, journal: OrderJournal, known_order_ids: set[str], now: d
     """Resolve uncertain journal rows from the exchange's own order records. Returns events (for alerts/intents)."""
     ccxt = _ccxt()
     events: list[dict[str, Any]] = []
-    for r in journal.rows({SENDING, ACKNOWLEDGED, AMBIGUOUS, NOT_FOUND_ONCE, AWAIT_FREQTRADE, ORPHAN_OPEN}):
+    for r in journal.rows({SENDING, ACKNOWLEDGED, AMBIGUOUS, NOT_FOUND_ONCE, AWAIT_FREQTRADE, ORPHAN_OPEN, ORPHAN_PROTECTIVE}):
         coid, sym, age = r["coid"], r["symbol"], (now - _parse(r["created_at"])).total_seconds()
         if r["state"] == ACKNOWLEDGED and r["exchange_order_id"] in known_order_ids:
             journal.set_state(coid, TRACKED, now)
@@ -225,16 +258,29 @@ def reconcile(api: Any, journal: OrderJournal, known_order_ids: set[str], now: d
             o = api.fetch_order(r["exchange_order_id"] or "", sym, {"origClientOrderId": coid})
         except ccxt.OrderNotFound:
             looked = int(r["lookups"] or 0) + 1
-            if r["state"] == NOT_FOUND_ONCE:
-                journal.set_state(coid, NOT_PLACED, now, lookups=looked, last_lookup_at=_iso(now),
-                                  note="exchange has no order with this client id after its receive window (checked twice)")
-                events.append({"kind": "not_placed", "coid": coid, "symbol": sym, "purpose": r["purpose"]})
-            elif r["state"] == ACKNOWLEDGED:
+            if r["state"] in (ACKNOWLEDGED, ORPHAN_PROTECTIVE):
                 journal.set_state(coid, AMBIGUOUS, now, lookups=looked, last_lookup_at=_iso(now),
-                                  note="acknowledged order not found by client id - needs review")
+                                  note="order known to exist is not found by client id - needs review")
                 events.append({"kind": "inconsistent", "coid": coid, "symbol": sym, "purpose": r["purpose"]})
-            else:
-                journal.set_state(coid, NOT_FOUND_ONCE, now, lookups=looked, last_lookup_at=_iso(now))
+                continue
+            nf = int(r.get("not_found_count") or 0) + 1
+            first = r.get("first_not_found_at") or _iso(now)
+            span = (now - _parse(first)).total_seconds()
+            if nf >= NOT_PLACED_MIN_LOOKUPS and span >= NOT_PLACED_MIN_SPAN_S:
+                seen = _seen_in_history(api, sym, coid, _parse(r["created_at"]))
+                if seen is False:
+                    journal.set_state(coid, NOT_PLACED, now, lookups=looked, last_lookup_at=_iso(now), not_found_count=nf,
+                                      first_not_found_at=first,
+                                      note=f"not found on {nf} lookups over {span / 60:.0f} min and absent from order history")
+                    events.append({"kind": "not_placed", "coid": coid, "symbol": sym, "purpose": r["purpose"]})
+                    continue
+                if seen is True:  # history shows it although direct lookup does not: contradictory -> human
+                    journal.set_state(coid, AMBIGUOUS, now, lookups=looked, last_lookup_at=_iso(now), not_found_count=nf,
+                                      first_not_found_at=first, note="lookup says not found but order history lists it")
+                    events.append({"kind": "inconsistent", "coid": coid, "symbol": sym, "purpose": r["purpose"]})
+                    continue
+            journal.set_state(coid, NOT_FOUND_ONCE, now, lookups=looked, last_lookup_at=_iso(now), not_found_count=nf,
+                              first_not_found_at=first)
             continue
         except Exception as exc:  # lookup itself failed: stay uncertain, never resend
             looked = int(r["lookups"] or 0) + 1
@@ -248,6 +294,15 @@ def reconcile(api: Any, journal: OrderJournal, known_order_ids: set[str], now: d
         if oid in known_order_ids:
             journal.set_state(coid, TRACKED, now, exchange_order_id=oid, exchange_status=status, filled=filled)
             events.append({"kind": "tracked", "coid": coid, "symbol": sym, "purpose": r["purpose"]})
+            continue
+        if status == "open" and r["purpose"] != "entry":
+            # A resting SELL unknown to Freqtrade may be the only protection of a position: never cancel it here.
+            journal.set_state(coid, ORPHAN_PROTECTIVE, now, exchange_order_id=oid, exchange_status=status, filled=filled,
+                              note="resting exit/stop order unknown to Freqtrade - kept (protective); review required")
+            if not int(r.get("alerted") or 0) and age >= exit_grace_s:
+                journal.set_state(coid, ORPHAN_PROTECTIVE, now, alerted=1)
+                events.append({"kind": "orphan_protective", "coid": coid, "symbol": sym, "purpose": r["purpose"],
+                               "detail": "unknown resting sell order kept on the exchange; operator must decide"})
             continue
         if status == "open":
             try:
@@ -284,4 +339,5 @@ def startup_and_install(api: Any, path: Path, now: datetime) -> OrderJournal:
     return j
 
 
-__all__ = ["OrderJournal", "install", "reconcile", "classify", "order_purpose", "startup_and_install", "BLOCKING", "FINAL"]
+__all__ = ["OrderJournal", "install", "is_installed", "reconcile", "classify", "order_purpose", "startup_and_install",
+           "BLOCKING", "FINAL"]

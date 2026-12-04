@@ -1,0 +1,30 @@
+{
+  "_comment": "V5 behaviour-equivalence check: experiment-account backtests 2024-01-01 -> 2025-06-01 (development data) with HEAD 2b8ec10 code (old) vs the V5 working tree (new: journal evidence rule, protective-order rule, lock, install check). Identical = no effect on dry-run/backtest behaviour.",
+  "results": {
+    "EXP_BO1H_v1": {
+      "old_trades": 98,
+      "new_trades": 98,
+      "identical": true
+    },
+    "EXP_BO4H_v1": {
+      "old_trades": 36,
+      "new_trades": 36,
+      "identical": true
+    },
+    "EXP_MOM4H_v1": {
+      "old_trades": 15,
+      "new_trades": 15,
+      "identical": true
+    },
+    "EXP_ADAPT4H_v1": {
+      "old_trades": 49,
+      "new_trades": 49,
+      "identical": true
+    },
+    "EXP_BO4H_V3_v1": {
+      "old_trades": 37,
+      "new_trades": 37,
+      "identical": true
+    }
+  }
+}

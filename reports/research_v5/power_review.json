@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-12-04T20:53:33+00:00",
+  "scope": "BO_V3@4h development walk-forward trades 2019-01 -> 2025-06 (read-only); r = net return as a fraction of equity per trade at 0.5% risk sizing",
+  "basic": {
+    "trades": 143,
+    "mean_r": 0.004502376344200341,
+    "sd_r": 0.01655941552712399,
+    "per_trade_sharpe": 0.27189222571446064,
+    "win_rate": 0.3986013986013986,
+    "profit_factor": 2.76865890394584,
+    "skew": 2.7379538591910317,
+    "excess_kurtosis": 8.679083144460135,
+    "lag1_autocorr": 0.24393691399996073,
+    "effective_n_ar1": 86.91519648721432,
+    "median_r": -0.0027365874155447774,
+    "p95_r": 0.03408234794622427,
+    "max_r": 0.09404491754354516,
+    "min_r": -0.005111111096710029
+  },
+  "by_year": {
+    "2019": {
+      "trades": 7,
+      "mean_r": -0.001617264028492583,
+      "net_r": -0.011320848199448081
+    },
+    "2020": {
+      "trades": 30,
+      "mean_r": 0.010029583120220956,
+      "net_r": 0.3008874936066287
+    },
+    "2021": {
+      "trades": 20,
+      "mean_r": -0.00011012920405217234,
+      "net_r": -0.0022025840810434467
+    },
+    "2022": {
+      "trades": 16,
+      "mean_r": 0.0012370150609133303,
+      "net_r": 0.019792240974613285
+    },
+    "2023": {
+      "trades": 33,
+      "mean_r": 0.005525070288805322,
+      "net_r": 0.18232731953057563
+    },
+    "2024": {
+      "trades": 25,
+      "mean_r": 0.005707379380198563,
+      "net_r": 0.14268448450496407
+    },
+    "2025": {
+      "trades": 12,
+      "mean_r": 0.0009726425736965464,
+      "net_r": 0.011671710884358557
+    }
+  },
+  "cross_pair": {
+    "btc_eth_4h_return_corr_2019_2025": 0.8330456096840096,
+    "overlapping_btc_eth_trade_pairs": 55,
+    "share_of_trades_overlapping_other_pair": 0.6853146853146853,
+    "corr_of_overlapping_trade_returns": 0.4422063710160495,
+    "independent_time_clusters": 88
+  },
+  "uncertainty": {
+    "mean_r_95ci": [
+      0.0015680115052294846,
+      0.007684960437711109
+    ],
+    "prob_mean_r_le_0": 0.0006,
+    "profit_factor_95ci": [
+      1.5564666685836972,
+      4.378210221530485
+    ],
+    "max_drawdown_143_trades_percentiles": {
+      "p50": 0.051178869490082546,
+      "p90": 0.07849538012309812,
+      "p95": 0.0894995785303693,
+      "p99": 0.11436923634306986
+    },
+    "historical_max_drawdown_note": "historical 3.6-3.7% is roughly the median of resampled paths, not a worst case",
+    "one_year_return_if_history_repeats": {
+      "trades_per_year": 26.160000000000004,
+      "p5": -0.018156856238985684,
+      "p50": 0.11038494671127774,
+      "p95": 0.322017249003527,
+      "prob_negative_year": 0.0927
+    },
+    "note": "block bootstrap (block 5) of the 143 development trades; assumes the future resembles 2019-2025, which is not known"
+  },
+  "concentration": {
+    "without_top_1": {
+      "mean_r": 0.003871795068148616,
+      "profit_factor": 2.5103129981236783
+    },
+    "without_top_3": {
+      "mean_r": 0.0030123019110839416,
+      "profit_factor": 2.1584913258665646
+    },
+    "without_top_5": {
+      "mean_r": 0.0021588092118910406,
+      "profit_factor": 1.8183886589057534
+    },
+    "without_top_10": {
+      "mean_r": 0.0008552236990675029,
+      "profit_factor": 1.3124622972649733
+    },
+    "top_trades_to_remove_for_zero_expectancy": 14,
+    "big_win_threshold_r": 0.03408234794622427,
+    "big_wins_per_year_expected": 1.4634965034965037,
+    "prob_no_big_win_in_90_days": 0.7376,
+    "share_of_net_from_top_5": 0.5372829339337587
+  },
+  "shrinkage": {
+    "trials_in_dispersion": 215,
+    "trial_sr_mean": 0.009779165373853992,
+    "true_sr_dispersion_tau": 0.18244692210596217,
+    "shrinkage_weight": 0.7431376435991923,
+    "posterior_mean_sr": 0.20456524739194532,
+    "posterior_sd_sr": 0.09246700101280332,
+    "posterior_prob_sr_gt_0": 0.9865272155228699,
+    "method": "normal-normal empirical Bayes over the 215 registered trials (>= 30 trades); prior centred on the trial mean, de-noised dispersion. It ignores that BO_V3@4h was SELECTED as the best of a family (winner's curse), so it is still optimistic."
+  },
+  "power": {
+    "alpha_one_sided": 0.01,
+    "power": 0.8,
+    "autocorr_inflation": 1.6452819044254943,
+    "by_true_sharpe": {
+      "historical 0.272": {
+        "trades_needed_80pct_power": 224,
+        "years_at_2.18_per_month": 8.6
+      },
+      "0.20": {
+        "trades_needed_80pct_power": 413,
+        "years_at_2.18_per_month": 15.8
+      },
+      "half 0.136": {
+        "trades_needed_80pct_power": 894,
+        "years_at_2.18_per_month": 34.2
+      },
+      "0.10": {
+        "trades_needed_80pct_power": 1652,
+        "years_at_2.18_per_month": 63.1
+      }
+    },
+    "min_detectable_per_trade_sharpe_at_n": {
+      "100": 0.4063507807259723,
+      "200": 0.2873333925917828,
+      "400": 0.20317539036298615,
+      "1000": 0.1284993996081722
+    }
+  },
+  "sequential": {
+    "alpha": 0.01,
+    "obf_constant": 2.368824908388433,
+    "looks": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "scenarios": {
+      "historical edge (mean as 2019-2025)": {
+        "fixed_200_trades_power": 0.946,
+        "group_sequential_obf_power": 0.941,
+        "group_sequential_expected_trades": 160.275,
+        "anytime_valid_msprt_power_within_1200_trades": 1.0,
+        "anytime_valid_median_trades_to_reject": 163.0,
+        "prob_negative_after_90_days": 0.3295,
+        "prob_negative_after_1_year": 0.0915,
+        "prob_negative_after_2_years": 0.0195,
+        "years_for_200_trades": 7.64525993883792,
+        "anytime_valid_median_years": 6.230886850152905,
+        "group_sequential_expected_years": 6.126720183486238
+      },
+      "half the historical edge": {
+        "fixed_200_trades_power": 0.2295,
+        "group_sequential_obf_power": 0.21575,
+        "group_sequential_expected_trades": 197.4625,
+        "anytime_valid_msprt_power_within_1200_trades": 0.89675,
+        "anytime_valid_median_trades_to_reject": 606.0,
+        "prob_negative_after_90_days": 0.4895,
+        "prob_negative_after_1_year": 0.29825,
+        "prob_negative_after_2_years": 0.19125,
+        "years_for_200_trades": 7.64525993883792,
+        "anytime_valid_median_years": 23.165137614678898,
+        "group_sequential_expected_years": 7.548260703363915
+      },
+      "quarter edge": {
+        "fixed_200_trades_power": 0.03825,
+        "group_sequential_obf_power": 0.03425,
+        "group_sequential_expected_trades": 199.8,
+        "anytime_valid_msprt_power_within_1200_trades": 0.12925,
+        "anytime_valid_median_trades_to_reject": 869.0,
+        "prob_negative_after_90_days": 0.54675,
+        "prob_negative_after_1_year": 0.41525,
+        "prob_negative_after_2_years": 0.35925,
+        "years_for_200_trades": 7.64525993883792,
+        "anytime_valid_median_years": 33.21865443425076,
+        "group_sequential_expected_years": 7.637614678899083
+      },
+      "no edge (type I check)": {
+        "fixed_200_trades_power": 0.0025,
+        "group_sequential_obf_power": 0.0025,
+        "group_sequential_expected_trades": 199.9625,
+        "anytime_valid_msprt_power_within_1200_trades": 0.00025,
+        "anytime_valid_median_trades_to_reject": 745.0,
+        "prob_negative_after_90_days": 0.61575,
+        "prob_negative_after_1_year": 0.541,
+        "prob_negative_after_2_years": 0.54075,
+        "years_for_200_trades": 7.64525993883792,
+        "anytime_valid_median_years": 28.478593272171253,
+        "group_sequential_expected_years": 7.643826452599388
+      }
+    }
+  }
+}
