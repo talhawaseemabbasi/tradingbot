@@ -1,0 +1,24 @@
+{
+  "_comment": "FROZEN experiment registry for EXP_MOM4H_v1. Editing any field invalidates frozen_hash and the bot refuses the entry; create a new version instead.",
+  "strategies": [
+    {
+      "id": "exp_mom4h",
+      "experiment_id": "EXP_MOM4H_v1",
+      "version": "v1",
+      "family": "D_momentum",
+      "tf": "4h",
+      "params": {
+        "roc_n": 48,
+        "z_min": 2.0,
+        "stop_atr": 3.0
+      },
+      "allowed_regimes": [],
+      "relative_momentum": false,
+      "active_from": null,
+      "active_to": null,
+      "mode": "experiment",
+      "note": "V2 latest walk-forward selection (D_momentum@4h)",
+      "frozen_hash": "d1761e5051650c75ddd4e4217eafe8420544bc58a9f0538e09e6c997a06a1c35"
+    }
+  ]
+}

@@ -335,6 +335,9 @@ def create_app(settings: ApiSettings) -> FastAPI:
     from trademind.api.v2 import register_v2
 
     register_v2(app, settings, ft, store, require_token, ft_try)
+    from trademind.api.v3 import register_v3
+
+    register_v3(app, settings, require_token)
 
     if settings.static_dir and settings.static_dir.exists():
         app.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="dashboard")

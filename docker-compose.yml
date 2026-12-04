@@ -28,6 +28,16 @@ x-common: &common
     driver: json-file
     options: {max-size: "20m", max-file: "5"}
 
+# V3 forward-research experiment accounts: separate Freqtrade DRY-RUN bots (100 USDT virtual each) with their own
+# DB, state, risk config and frozen registry (config/experiments/<ID>/). No API server, no notifications.
+# Research evidence only ("experimental paper"); never counted as approved production validation.
+x-experiment: &experiment
+  <<: *common
+  restart: unless-stopped
+  mem_limit: 1g
+  cpus: 0.75
+  stop_grace_period: 60s
+
 services:
   # Paper trading bot: V2 decision engine (Freqtrade dry-run). Holds cash unless a strategy is approved.
   tradebot:
@@ -111,6 +121,34 @@ services:
     cpus: 0.5
     depends_on:
       - tradebot
+
+  tradebot-exp-bo1h:
+    <<: *experiment
+    container_name: tradebot-exp-bo1h
+    command: >-
+      trade --config config.paper.json --config config/experiments/EXP_BO1H_v1/override.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_BO1H_v1/freqtrade.log
+
+  tradebot-exp-bo4h:
+    <<: *experiment
+    container_name: tradebot-exp-bo4h
+    command: >-
+      trade --config config.paper.json --config config/experiments/EXP_BO4H_v1/override.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_BO4H_v1/freqtrade.log
+
+  tradebot-exp-mom4h:
+    <<: *experiment
+    container_name: tradebot-exp-mom4h
+    command: >-
+      trade --config config.paper.json --config config/experiments/EXP_MOM4H_v1/override.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_MOM4H_v1/freqtrade.log
+
+  tradebot-exp-adapt4h:
+    <<: *experiment
+    container_name: tradebot-exp-adapt4h
+    command: >-
+      trade --config config.paper.json --config config/experiments/EXP_ADAPT4H_v1/override.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_ADAPT4H_v1/freqtrade.log
 
   # LIVE (real money). Never started by default. `make live` runs the interactive preflight first.
   tradebot-live:

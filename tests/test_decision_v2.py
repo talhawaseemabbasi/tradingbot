@@ -106,7 +106,8 @@ def test_merge_fires_once_per_signal_candle() -> None:
     assert list(np.flatnonzero(m["e_x"].to_numpy())) == [3, 11, 15]  # once after each closed signal hour
 
 
-def _run_v2_backtest(tmp: Path, registry: dict, gates: dict | None) -> list:  # type: ignore[type-arg]
+def _run_v2_backtest(tmp: Path, registry: dict, gates: dict | None,  # type: ignore[type-arg]
+                     extra_tm: dict | None = None) -> list:  # type: ignore[type-arg]
     from freqtrade.commands.optimize_commands import setup_optimize_configuration
     from freqtrade.enums import RunMode
     from freqtrade.optimize.backtesting import Backtesting
@@ -121,7 +122,7 @@ def _run_v2_backtest(tmp: Path, registry: dict, gates: dict | None) -> list:  # 
             e.setdefault("gates_sha256", hashlib.sha256(gp.read_bytes()).hexdigest())
         reg.write_text(json.dumps(registry))
     args = backtest_config(tmp, "TradeMindV2Strategy", "20240401-20240520", freqai=False,
-                           extra_tm={"strategy_registry": str(reg), "research_gates": str(gp)})
+                           extra_tm={"strategy_registry": str(reg), "research_gates": str(gp), **(extra_tm or {})})
     with offline_exchange():
         config = setup_optimize_configuration(args, RunMode.BACKTEST)
         bt = Backtesting(config)

@@ -1,0 +1,76 @@
+{
+  "experiment_id": "EXP_ADAPT4H_v1",
+  "config_hash": "99dea7a2a5563d7a38f29734fd60c7cd75e5976d26cec7461cb4dee95658409f",
+  "file_hashes": {
+    "registry.json": "04c62d8d9222655061213ab140c4d7dfff9319d7c7993661339a0f13fe2c96ad",
+    "risk.json": "e50308a5f8fd290c5f0479ed34d0ac3bda2993e94288b350f4b79812467b9c49",
+    "override.json": "c68fc9cd264595c4fcebce0e6f25f95f2d8c2a671fe1ff9c690dc0aed34c1cd7"
+  },
+  "entries": [
+    {
+      "id": "exp_adapt4h_a",
+      "frozen_hash": "279441c9b9d67172575ba8fc9c83ed9aa9d8babd48175b96febd9b158873c26b",
+      "family": "A_trend",
+      "tf": "4h",
+      "params": {
+        "ema": [
+          20,
+          50
+        ],
+        "adx_min": 20,
+        "stop_atr": 2.0
+      },
+      "allowed_regimes": [
+        "sideways"
+      ]
+    },
+    {
+      "id": "exp_adapt4h_c",
+      "frozen_hash": "5807f2794b42982d929a84c5cd1637d3d407f8fcd4e830c38bd00332f5a7ac9d",
+      "family": "C_breakout",
+      "tf": "4h",
+      "params": {
+        "n": 20,
+        "vz_min": 1.5,
+        "stop_atr": 3.0
+      },
+      "allowed_regimes": [
+        "bull",
+        "sideways"
+      ]
+    },
+    {
+      "id": "exp_adapt4h_d",
+      "frozen_hash": "e7dc1c220390c9cb87cf0e96a3fb662d5001b5f35e6f48582a7d7078726b794c",
+      "family": "D_momentum",
+      "tf": "4h",
+      "params": {
+        "roc_n": 48,
+        "z_min": 2.0,
+        "stop_atr": 3.0
+      },
+      "allowed_regimes": [
+        "bull"
+      ]
+    },
+    {
+      "id": "exp_adapt4h_e",
+      "frozen_hash": "161d188c62d32d164ff0dd089357b0bc07c713805f7d7d28bc0ce74fd0d31681",
+      "family": "E_pullback",
+      "tf": "4h",
+      "params": {
+        "rsi_pb": 50,
+        "tp_r": 2.5,
+        "stop_atr": 2.5
+      },
+      "allowed_regimes": [
+        "bull"
+      ]
+    }
+  ],
+  "virtual_balance_usdt": 100,
+  "min_days": 90,
+  "evidence_label": "experimental paper",
+  "counts_as_production_validation": false,
+  "frozen_at": "2026-12-04T19:08:27+00:00"
+}

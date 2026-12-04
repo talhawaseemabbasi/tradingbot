@@ -1,0 +1,381 @@
+{
+  "ft_prefix": {
+    "freqtrade_trades": 365,
+    "research_trades": 364,
+    "matched_exact_entry": 345,
+    "matched_share_of_research": 0.9478021978021978,
+    "entry_price_diff_bp": {
+      "median": 0.0,
+      "max_abs": 0.0
+    },
+    "stop_distance_diff_bp": {
+      "median": -29.537982542056085,
+      "p05": -29.798117744383266,
+      "p95": -29.024076801056495
+    },
+    "same_exit_reason_share": 0.9246376811594202,
+    "exit_time_diff_hours": {
+      "median": -0.5,
+      "share_identical": 0.32463768115942027
+    },
+    "matched_return_diff_vs_cost_matched_research_bp": {
+      "mean": -37.46356368274161,
+      "median": 29.21323696077626
+    },
+    "matched_same_sign_share": 0.9594202898550724,
+    "matched_return_corr": 0.7631190121001152,
+    "mean_return_per_trade": {
+      "freqtrade": 0.0039364206748046205,
+      "research": 0.005403273806769111,
+      "research_cost_matched": 0.005696242820053365
+    },
+    "freqtrade_vs_research_ratio": 0.7285251156203029,
+    "freqtrade_vs_cost_matched_ratio": 0.6910556307302472,
+    "fee_rate_round_trip_freqtrade": 0.002999999999999999,
+    "research_only_trades": 19,
+    "research_only_mean_ret": 0.007868817140503722,
+    "freqtrade_only_trades": 20,
+    "freqtrade_only_mean_ret": 0.04048742968808201,
+    "exit_reason_crosstab_research_to_freqtrade": {
+      "signal": {
+        "signal": 67,
+        "stop": 0,
+        "time": 0
+      },
+      "stop": {
+        "signal": 10,
+        "stop": 209,
+        "time": 13
+      },
+      "time": {
+        "signal": 3,
+        "stop": 0,
+        "time": 43
+      }
+    },
+    "freqtrade_exit_reasons": {
+      "stop_loss": 240,
+      "strategy_exit_signal": 74,
+      "time_limit": 50,
+      "trailing_stop_loss": 1
+    },
+    "worst_mismatches": [
+      {
+        "key": "ETH/USDT|2021-01-02 14:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.5422221248611534,
+        "profit_ratio": -0.027287765382721797,
+        "diff_bp": -5695.098902438752
+      },
+      {
+        "key": "BTC/USDT|2023-03-12 19:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.18186217036257313,
+        "profit_ratio": -0.01730408391823427,
+        "diff_bp": -1991.662542808074
+      },
+      {
+        "key": "ETH/USDT|2024-01-08 13:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.15336412871422156,
+        "profit_ratio": -0.016983147034701346,
+        "diff_bp": -1703.4727574892293
+      },
+      {
+        "key": "ETH/USDT|2023-10-20 09:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.13920298541890563,
+        "profit_ratio": -0.012345459760025556,
+        "diff_bp": -1515.4844517893118
+      },
+      {
+        "key": "ETH/USDT|2022-03-15 20:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.10625611839251103,
+        "profit_ratio": -0.02213384840124951,
+        "diff_bp": -1283.8996679376055
+      },
+      {
+        "key": "ETH/USDT|2021-05-03 08:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.09077572887399876,
+        "profit_ratio": -0.021861907010018587,
+        "diff_bp": -1126.3763588401735
+      },
+      {
+        "key": "ETH/USDT|2022-02-04 09:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.07845628127535931,
+        "profit_ratio": -0.026426216690993085,
+        "diff_bp": -1048.824979663524
+      },
+      {
+        "key": "BTC/USDT|2023-12-03 23:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "stop",
+        "ret_nostopx": 0.0825343154199556,
+        "profit_ratio": -0.009580198954341503,
+        "diff_bp": -921.1451437429711
+      }
+    ]
+  },
+  "ft_A": {
+    "freqtrade_trades": 363,
+    "research_trades": 364,
+    "matched_exact_entry": 361,
+    "matched_share_of_research": 0.9917582417582418,
+    "entry_price_diff_bp": {
+      "median": 0.0,
+      "max_abs": 0.0
+    },
+    "stop_distance_diff_bp": {
+      "median": -0.0033893310887392336,
+      "p05": -0.04291116395393341,
+      "p95": -0.0002315181003853528
+    },
+    "same_exit_reason_share": 0.9916897506925207,
+    "exit_time_diff_hours": {
+      "median": -0.25,
+      "share_identical": 0.3988919667590028
+    },
+    "matched_return_diff_vs_cost_matched_research_bp": {
+      "mean": -0.12509379741048615,
+      "median": 0.0006151074069538076
+    },
+    "matched_same_sign_share": 1.0,
+    "matched_return_corr": 0.9999904181013823,
+    "mean_return_per_trade": {
+      "freqtrade": 0.005645852876763963,
+      "research": 0.005403273806769111,
+      "research_cost_matched": 0.005696242820053365
+    },
+    "freqtrade_vs_research_ratio": 1.0448948320351552,
+    "freqtrade_vs_cost_matched_ratio": 0.9911538280790969,
+    "fee_rate_round_trip_freqtrade": 0.002999999999999999,
+    "research_only_trades": 3,
+    "research_only_mean_ret": -0.009265205484940068,
+    "freqtrade_only_trades": 2,
+    "freqtrade_only_mean_ret": -0.023158309417362417,
+    "exit_reason_crosstab_research_to_freqtrade": {
+      "signal": {
+        "signal": 84,
+        "stop": 0,
+        "time": 0
+      },
+      "stop": {
+        "signal": 0,
+        "stop": 216,
+        "time": 0
+      },
+      "time": {
+        "signal": 3,
+        "stop": 0,
+        "time": 58
+      }
+    },
+    "freqtrade_exit_reasons": {
+      "stop_loss": 217,
+      "strategy_exit_signal": 85,
+      "time_limit": 61
+    },
+    "worst_mismatches": [
+      {
+        "key": "ETH/USDT|2021-02-08 16:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.06241556471421328,
+        "profit_ratio": 0.057634154145840166,
+        "diff_bp": -47.81410568373112
+      },
+      {
+        "key": "ETH/USDT|2021-01-02 14:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.5422221248611534,
+        "profit_ratio": 0.5422221246155684,
+        "diff_bp": -2.455849967830659e-06
+      },
+      {
+        "key": "BTC/USDT|2022-07-18 06:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": 0.03485892330655971,
+        "profit_ratio": 0.03485892310835628,
+        "diff_bp": -1.9820342589405016e-06
+      },
+      {
+        "key": "BTC/USDT|2021-10-04 18:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.09541313163757947,
+        "profit_ratio": 0.09541313144423569,
+        "diff_bp": -1.9334378542623654e-06
+      },
+      {
+        "key": "BTC/USDT|2021-03-17 19:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": -0.01503928360104767,
+        "profit_ratio": -0.015039283789422845,
+        "diff_bp": -1.8837517483383248e-06
+      },
+      {
+        "key": "ETH/USDT|2025-05-22 04:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": -0.026680259995213396,
+        "profit_ratio": -0.026680260180466427,
+        "diff_bp": -1.8525303166483376e-06
+      },
+      {
+        "key": "BTC/USDT|2024-04-19 07:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.021478511621496388,
+        "profit_ratio": 0.021478511444265942,
+        "diff_bp": -1.7723044559714296e-06
+      },
+      {
+        "key": "BTC/USDT|2021-02-17 08:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.11730813694638531,
+        "profit_ratio": 0.11730813678360395,
+        "diff_bp": -1.627813578375381e-06
+      }
+    ]
+  },
+  "ft_B": {
+    "freqtrade_trades": 354,
+    "research_trades": 364,
+    "matched_exact_entry": 344,
+    "matched_share_of_research": 0.945054945054945,
+    "entry_price_diff_bp": {
+      "median": 0.0,
+      "max_abs": 0.0
+    },
+    "stop_distance_diff_bp": {
+      "median": -0.003105103201081136,
+      "p05": -0.04362424579037669,
+      "p95": -0.00023191154690550838
+    },
+    "same_exit_reason_share": 0.9912790697674418,
+    "exit_time_diff_hours": {
+      "median": -0.25,
+      "share_identical": 0.38953488372093026
+    },
+    "matched_return_diff_vs_cost_matched_research_bp": {
+      "mean": -0.13147140846830963,
+      "median": 0.0006608741938939067
+    },
+    "matched_same_sign_share": 1.0,
+    "matched_return_corr": 0.9999902280592466,
+    "mean_return_per_trade": {
+      "freqtrade": 0.0052687404552657175,
+      "research": 0.005403273806769111,
+      "research_cost_matched": 0.005696242820053365
+    },
+    "freqtrade_vs_research_ratio": 0.975101511358752,
+    "freqtrade_vs_cost_matched_ratio": 0.9249501156652513,
+    "fee_rate_round_trip_freqtrade": 0.0029999999999999996,
+    "research_only_trades": 20,
+    "research_only_mean_ret": 0.007452525663464776,
+    "freqtrade_only_trades": 10,
+    "freqtrade_only_mean_ret": -0.005033926885227061,
+    "exit_reason_crosstab_research_to_freqtrade": {
+      "signal": {
+        "signal": 77,
+        "stop": 0,
+        "time": 0
+      },
+      "stop": {
+        "signal": 0,
+        "stop": 209,
+        "time": 0
+      },
+      "time": {
+        "signal": 3,
+        "stop": 0,
+        "time": 55
+      }
+    },
+    "freqtrade_exit_reasons": {
+      "stop_loss": 215,
+      "strategy_exit_signal": 80,
+      "time_limit": 59
+    },
+    "worst_mismatches": [
+      {
+        "key": "ETH/USDT|2021-02-08 16:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.06241556471421328,
+        "profit_ratio": 0.057634154145840166,
+        "diff_bp": -47.81410568373112
+      },
+      {
+        "key": "ETH/USDT|2022-07-27 19:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.062399411635235325,
+        "profit_ratio": 0.06239941130283336,
+        "diff_bp": -3.3240196706252334e-06
+      },
+      {
+        "key": "ETH/USDT|2021-01-02 14:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.5422221248611534,
+        "profit_ratio": 0.5422221246155684,
+        "diff_bp": -2.455849967830659e-06
+      },
+      {
+        "key": "BTC/USDT|2021-08-20 01:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.046479470079243246,
+        "profit_ratio": 0.046479469867428756,
+        "diff_bp": -2.1181448955909232e-06
+      },
+      {
+        "key": "BTC/USDT|2021-04-13 09:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": -0.010330491387133156,
+        "profit_ratio": -0.010330491581056677,
+        "diff_bp": -1.939235213382906e-06
+      },
+      {
+        "key": "BTC/USDT|2021-03-17 19:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": -0.01503928360104767,
+        "profit_ratio": -0.015039283789422845,
+        "diff_bp": -1.8837517483383248e-06
+      },
+      {
+        "key": "BTC/USDT|2022-02-04 16:00:00+00:00",
+        "reason_n_rs": "time",
+        "reason_n_ft": "time",
+        "ret_nostopx": 0.0856106934706482,
+        "profit_ratio": 0.08561069328230538,
+        "diff_bp": -1.8834282744517594e-06
+      },
+      {
+        "key": "BTC/USDT|2022-07-07 19:00:00+00:00",
+        "reason_n_rs": "signal",
+        "reason_n_ft": "signal",
+        "ret_nostopx": -0.00522173635654255,
+        "profit_ratio": -0.005221736534540882,
+        "diff_bp": -1.7799833221948669e-06
+      }
+    ]
+  }
+}

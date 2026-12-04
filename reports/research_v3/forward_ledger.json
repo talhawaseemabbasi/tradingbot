@@ -1,0 +1,53 @@
+{
+  "_comment": "Append-only start ledger of V3 forward experiments. Never edit by hand.",
+  "experiments": {
+    "EXP_BO1H_v1": {
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "container": "tradebot-exp-bo1h",
+      "config_hash": "befbe78e6d6b00a68b216ddcf57de5b9d8c2d720e8ae875eef9f3a976e6e7b04",
+      "code_fingerprint": "a22a4242cf4079f396a0826df3c1f73602eaa36c399f04b54477316f36a4fcda",
+      "min_days": 90,
+      "virtual_balance_usdt": 100,
+      "evidence_label": "experimental paper",
+      "counts_as_production_validation": false,
+      "note": "first start; experiment-account code committed together with this ledger",
+      "events": []
+    },
+    "EXP_BO4H_v1": {
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "container": "tradebot-exp-bo4h",
+      "config_hash": "f6c83f43acfe922899f1e45b2b068165a2668876c629f8bfbf6613fbb55e8248",
+      "code_fingerprint": "a22a4242cf4079f396a0826df3c1f73602eaa36c399f04b54477316f36a4fcda",
+      "min_days": 90,
+      "virtual_balance_usdt": 100,
+      "evidence_label": "experimental paper",
+      "counts_as_production_validation": false,
+      "note": "first start; experiment-account code committed together with this ledger",
+      "events": []
+    },
+    "EXP_MOM4H_v1": {
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "container": "tradebot-exp-mom4h",
+      "config_hash": "4c90ae6173be9884600803484178a1fa1c1c0fd958e733653c41e7e0a1493f88",
+      "code_fingerprint": "a22a4242cf4079f396a0826df3c1f73602eaa36c399f04b54477316f36a4fcda",
+      "min_days": 90,
+      "virtual_balance_usdt": 100,
+      "evidence_label": "experimental paper",
+      "counts_as_production_validation": false,
+      "note": "first start; experiment-account code committed together with this ledger",
+      "events": []
+    },
+    "EXP_ADAPT4H_v1": {
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "container": "tradebot-exp-adapt4h",
+      "config_hash": "99dea7a2a5563d7a38f29734fd60c7cd75e5976d26cec7461cb4dee95658409f",
+      "code_fingerprint": "a22a4242cf4079f396a0826df3c1f73602eaa36c399f04b54477316f36a4fcda",
+      "min_days": 90,
+      "virtual_balance_usdt": 100,
+      "evidence_label": "experimental paper",
+      "counts_as_production_validation": false,
+      "note": "first start; experiment-account code committed together with this ledger",
+      "events": []
+    }
+  }
+}

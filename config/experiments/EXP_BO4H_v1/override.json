@@ -1,0 +1,26 @@
+{
+  "_comment": "Experiment account EXP_BO4H_v1: separate Freqtrade dry-run bot, own DB/state/risk/registry. Research only.",
+  "bot_name": "trademind-exp_bo4h_v1",
+  "dry_run": true,
+  "dry_run_wallet": 100,
+  "stoploss": -0.08,
+  "db_url": "sqlite:///user_data/state/experiments/EXP_BO4H_v1/tradesv3.sqlite",
+  "api_server": {
+    "enabled": false
+  },
+  "telegram": {
+    "enabled": false
+  },
+  "freqai": {
+    "enabled": false
+  },
+  "trademind": {
+    "state_dir": "user_data/state/experiments/EXP_BO4H_v1",
+    "experiment_account": true,
+    "experiment_id": "EXP_BO4H_v1",
+    "risk_config": "config/experiments/EXP_BO4H_v1/risk.json",
+    "strategy_registry": "config/experiments/EXP_BO4H_v1/registry.json",
+    "research_gates": "reports/research_v2/gates.json",
+    "notifications": false
+  }
+}

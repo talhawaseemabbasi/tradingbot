@@ -5,7 +5,9 @@ Jobs (UTC):
 * hourly :05    - incremental market-data sync + data-quality manifest
 * hourly :15    - strategy degradation monitor (can only SUSPEND approved strategies, never add or loosen)
 * daily 00:05   - daily summary (+ weekly on Mondays, monthly on the 1st), paper-evidence report
-* daily 00:20   - consistent backup of state databases (14 kept)
+* daily 00:20   - consistent backup of state databases (14 kept): paper, AI shadow and every experiment account
+* every 5 min   - V3 experiment accounts watchdog (stale heartbeat / halt / config change alerts)
+* hourly :25    - V3 forward experiment status report (reports/research_v3/forward_status.json + daily log)
 It never places orders, never changes risk limits and never edits the approved-strategy registry.
 """
 
@@ -179,6 +181,39 @@ class Scheduler:
         status_path.write_text(json.dumps(status, indent=2))
         return {"strategies": len(status)}
 
+    def experiments_watch(self, now: datetime) -> dict[str, Any]:
+        from trademind import experiments as X
+
+        out = {}
+        for e in X.summary(self.root, now)["experiments"]:
+            eid, st = e["experiment_id"], e["status"]
+            bad = st in ("stale", "halted") or not e["config_intact"]
+            key = f"exp_{eid}"
+            was = self.state["alerts"].get(key, False)
+            if bad and not was:
+                self.notifier.send("experiment_problem", f"{eid}: {st}{'' if e['config_intact'] else ' (config changed)'}",
+                                   {"heartbeat_age_s": e["heartbeat_age_s"], "halts": e["halts"]})
+            if not bad and was:
+                self.notifier.send("experiment_recovered", f"{eid}: running again")
+            self.state["alerts"][key] = bad
+            out[eid] = st
+        return out
+
+    def experiments_report(self, now: datetime) -> dict[str, Any]:
+        from trademind import experiments as X
+
+        s = X.write_report(self.root, now)
+        return {e["experiment_id"]: e["closed_trades"] for e in s["experiments"]}
+
+    def backups(self, now: datetime) -> list[str]:
+        out = [str(backup(self.root, self.mode, now=now))]
+        if self.mode == "paper":
+            extra = ["ai_shadow"] + [f"experiments/{d.name}" for d in sorted((self.root / "user_data" / "state" / "experiments").glob("EXP_*"))]
+            for m in extra:
+                if (self.root / "user_data" / "state" / m).exists():
+                    out.append(str(backup(self.root, m, now=now)))
+        return out
+
     def paper_report(self, now: datetime) -> dict[str, Any]:
         r = subprocess.run([sys.executable, str(self.root / "scripts" / "tm.py"), "paper-report"], cwd=self.root,
                            capture_output=True, text=True, timeout=300)
@@ -195,7 +230,9 @@ class Scheduler:
             ("weekly_summary", timedelta(days=7), 6, 0, lambda n: self.summary(n, "weekly", 7) if n.weekday() == 0 else None),
             ("monthly_summary", timedelta(days=28), 7, 0, lambda n: self.summary(n, "monthly", 30) if n.day == 1 else None),
             ("paper_report", timedelta(days=1), 10, 0, self.paper_report),
-            ("backup", timedelta(days=1), 20, 0, lambda n: str(backup(self.root, self.mode, now=n))),
+            ("backup", timedelta(days=1), 20, 0, self.backups),
+            ("experiments_watch", timedelta(minutes=5), 0, None, self.experiments_watch),
+            ("experiments_report", timedelta(hours=1), 25, None, self.experiments_report),
         ]
         for name, period, minute, hour, fn in jobs:
             if not self._due(name, now, period, minute, hour):
@@ -210,7 +247,7 @@ class Scheduler:
                 self._ran(name, now, {"error": repr(exc)})
         self.state["heartbeat"] = now.isoformat()
         self.state["next_runs"] = {"data_sync": "hourly at :05", "strategy_monitor": "hourly at :15",
-                                   "summaries": "daily 00:05 UTC (weekly Mon, monthly 1st)", "backup": "daily 00:20 UTC",
+                                   "summaries": "daily 00:05 UTC (weekly Mon, monthly 1st)", "backup": "daily 00:20 UTC", "experiments_report": "hourly at :25",
                                    "freqai_retrain": "inside the bot every 24h (live_retrain_hours)"}
         self._save()
 

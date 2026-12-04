@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP_BO1H_v1",
+  "config_hash": "befbe78e6d6b00a68b216ddcf57de5b9d8c2d720e8ae875eef9f3a976e6e7b04",
+  "file_hashes": {
+    "registry.json": "19ca9769c989a0e5cf23c4a31032b89b55e98999e468963b684bd84dc627982b",
+    "risk.json": "7e88358c770c2e3b35cd9b1ac3248676b71e38deef104194a22c7a401214c91a",
+    "override.json": "e066783f46fc28dc03ddf50e0b9557482eb9d8ca8b3bb450c2b3144303902f48"
+  },
+  "entries": [
+    {
+      "id": "exp_bo1h",
+      "frozen_hash": "be479bc0b3796e36dea2b300f01fb9a431ee7157f0a533bcf42eb850158c7184",
+      "family": "C_breakout",
+      "tf": "1h",
+      "params": {
+        "n": 55,
+        "vz_min": 1.5,
+        "stop_atr": 2.0
+      },
+      "allowed_regimes": []
+    }
+  ],
+  "virtual_balance_usdt": 100,
+  "min_days": 90,
+  "evidence_label": "experimental paper",
+  "counts_as_production_validation": false,
+  "frozen_at": "2026-12-04T19:08:27+00:00"
+}

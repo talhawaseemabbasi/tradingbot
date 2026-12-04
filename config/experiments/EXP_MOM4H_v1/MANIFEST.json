@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP_MOM4H_v1",
+  "config_hash": "4c90ae6173be9884600803484178a1fa1c1c0fd958e733653c41e7e0a1493f88",
+  "file_hashes": {
+    "registry.json": "fa23a3f5000a66746a04ee4f545ffc99e27ca913b1a30ac69a6d8ca0bb953eee",
+    "risk.json": "2dc10103808d272d6333c27b31b100cdf0ace5b56bfad5f079016666dde93e92",
+    "override.json": "958263d296f5f0fe20732489ff7e0cb0cd8251fa981fca6b587c81a2301bad2f"
+  },
+  "entries": [
+    {
+      "id": "exp_mom4h",
+      "frozen_hash": "d1761e5051650c75ddd4e4217eafe8420544bc58a9f0538e09e6c997a06a1c35",
+      "family": "D_momentum",
+      "tf": "4h",
+      "params": {
+        "roc_n": 48,
+        "z_min": 2.0,
+        "stop_atr": 3.0
+      },
+      "allowed_regimes": []
+    }
+  ],
+  "virtual_balance_usdt": 100,
+  "min_days": 90,
+  "evidence_label": "experimental paper",
+  "counts_as_production_validation": false,
+  "frozen_at": "2026-12-04T19:08:27+00:00"
+}

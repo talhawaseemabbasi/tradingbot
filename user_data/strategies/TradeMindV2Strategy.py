@@ -4,6 +4,9 @@
   research gate status is passing and the approval references the current gate report.
 * Shadow strategies (mode "shadow") are evaluated and logged every candle but never trade.
 * With no approved strategy the decision is always HOLD ("no validated strategy: remain in cash").
+* Experiment accounts (trademind.experiment_account = true, V3): trade ONLY the frozen "experiment" entries of
+  their own registry (frozen_hash verified), in dry-run/backtest only - a live process refuses to start them.
+  They are research instruments and never count as approved production evidence.
 * Every entry still passes the independent TradeMind risk engine (custom_stake_amount + confirm_trade_entry).
 """
 
@@ -22,16 +25,44 @@ from pandas import DataFrame
 from trademind.decision import decide, load_registry
 from trademind.ft.base_strategy import TradeMindBaseStrategy
 from trademind.ft.v2_frames import build_frame, merge_onto_base, strategy_columns
-from trademind.research.features_v2 import HIGHER_TF, TF_MINUTES, resample_weekly
+from trademind.research.features_v2 import HIGHER_TF, TF_MINUTES, causal_merge, resample_weekly
+from trademind.research.features_v2 import indicators as fv_indicators
 
 logger = logging.getLogger(__name__)
 
 
+def active_mask(dates: Any, base_tf: str, active_from: str | None, active_to: str | None) -> np.ndarray:
+    """Entries allowed only when the ENTRY time (candle close = next open) lies in [active_from, active_to)."""
+    import pandas as pd
+
+    t = pd.to_datetime(dates, utc=True) + pd.Timedelta(minutes=TF_MINUTES[base_tf])
+    ok = np.ones(len(t), dtype=bool)
+    if active_from:
+        ok &= (t >= pd.Timestamp(active_from)).to_numpy()
+    if active_to:
+        ok &= (t < pd.Timestamp(active_to)).to_numpy()
+    return ok
+
+
 def exit_rules(family: str, params: dict[str, Any]) -> tuple[float | None, int]:
-    """Take-profit R multiple and max hold (bars) per family - must equal strategies_v2.signals (tested)."""
+    """Take-profit R multiple and max hold (bars) per family - must equal strategies_v2/v3 signals (tested)."""
     tp = {"B_mean_reversion": 2.0}.get(family, params.get("tp_r"))
-    hold = {"A_trend": 100, "B_mean_reversion": 24, "C_breakout": 100, "E_pullback": 48}.get(family)
+    hold = {"A_trend": 100, "B_mean_reversion": 24, "C_breakout": 100, "E_pullback": 48, "C3_breakout": 100}.get(family)
     return (float(tp) if tp else None), int(hold if hold is not None else params.get("roc_n", 100))
+
+
+def relative_momentum_columns(frame: DataFrame, other_raw: DataFrame | None, sid: str, n: int = 30) -> DataFrame:
+    """rm = this pair's n-bar return >= the other pair's (same timeframe, same candle). Missing -> False."""
+    import pandas as pd
+
+    own = pd.DataFrame({"date": frame["date"], "own": frame["close"] / frame["close"].shift(n) - 1})
+    if other_raw is None or other_raw.empty:
+        own[f"rm_{sid}"] = False
+        return own[["date", f"rm_{sid}"]]
+    oth = pd.DataFrame({"date": other_raw["date"], "oth": other_raw["close"] / other_raw["close"].shift(n) - 1})
+    m = own.merge(oth, on="date", how="left")
+    m[f"rm_{sid}"] = (m["own"] >= m["oth"]).fillna(False) & m["own"].notna() & m["oth"].notna()
+    return m[["date", f"rm_{sid}"]]
 
 
 class TradeMindV2Strategy(TradeMindBaseStrategy):
@@ -44,13 +75,23 @@ class TradeMindV2Strategy(TradeMindBaseStrategy):
         tm = self.tm_cfg
         reg = Path(tm.get("strategy_registry", "config/approved_strategies.json"))
         gates = Path(tm.get("research_gates", "reports/research_v2/gates.json"))
-        self.v2_approved, p1 = load_registry(reg, gates, "paper")
-        self.v2_shadow, p2 = load_registry(reg, gates, "shadow")
+        self.v2_experiment_account = bool(tm.get("experiment_account", False))
+        if self.v2_experiment_account:
+            # Research account: only frozen experiment entries; never approved/paper entries, never live.
+            self.v2_approved, p1 = load_registry(reg, gates, "experiment")
+            self.v2_shadow, p2 = [], []
+            if self.tm_runmode == "live":
+                self._block("config:experiment accounts are dry-run/backtest only")
+                self.v2_approved = []
+        else:
+            self.v2_approved, p1 = load_registry(reg, gates, "paper")
+            self.v2_shadow, p2 = load_registry(reg, gates, "shadow")
         for p in p1 + p2:
             self.risk._event(datetime.now(UTC), "warning", "strategy_registry", p)
         self.v2_specs = {s.id: s for s in [*self.v2_approved, *self.v2_shadow]}
         self.v2_last_decision: dict[str, str] = {}
-        logger.info("V2 decision engine: %d approved (paper), %d shadow strategies", len(self.v2_approved), len(self.v2_shadow))
+        logger.info("V2 decision engine: %d %s, %d shadow strategies", len(self.v2_approved),
+                    "experiment (research account)" if self.v2_experiment_account else "approved (paper)", len(self.v2_shadow))
 
     def bot_loop_start(self, current_time: datetime, **kwargs: Any) -> None:
         super().bot_loop_start(current_time, **kwargs)
@@ -89,6 +130,10 @@ class TradeMindV2Strategy(TradeMindBaseStrategy):
         df = self.dp.get_pair_dataframe(pair, tf)
         return df[["date", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
 
+    def _other_pair_raw(self, pair: str, tf: str, base: DataFrame) -> DataFrame | None:
+        others = [p for p in self.dp.current_whitelist() if p != pair] if self.dp else []
+        return self._raw(others[0], tf, base, pair) if len(others) == 1 else None
+
     def populate_indicators(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
         pair = metadata["pair"]
         dataframe = self.add_risk_columns(dataframe)
@@ -106,13 +151,16 @@ class TradeMindV2Strategy(TradeMindBaseStrategy):
                 m = merge_onto_base(dataframe, self.timeframe, cols, tf, sid)
                 for c in m.columns:
                     dataframe[c] = m[c].to_numpy()
+                if spec.relative_momentum:
+                    rel = relative_momentum_columns(frames[tf], self._other_pair_raw(pair, tf, dataframe), sid)
+                    dataframe[f"rm_{sid}"] = causal_merge(dataframe, self.timeframe, rel, tf, [f"rm_{sid}"], "")[f"rm_{sid}"]
+                    dataframe[f"rm_{sid}"] = dataframe[f"rm_{sid}"].astype("boolean").fillna(False).astype(bool)
             except Exception:
                 logger.exception("V2 signal computation failed for %s on %s -> no signal (fail closed)", sid, pair)
                 dataframe[f"e_{sid}"] = False
                 dataframe[f"x_{sid}"] = False
         if frames:
             any_frame = next(iter(frames.items()))
-            from trademind.research.features_v2 import causal_merge
             reg = causal_merge(dataframe, self.timeframe, any_frame[1][["date", "reg_gate"]], any_frame[0], ["reg_gate"], "v2_")
             dataframe["v2_regime"] = reg["v2_reg_gate"].fillna("unknown").to_numpy()
         return dataframe
@@ -128,6 +176,10 @@ class TradeMindV2Strategy(TradeMindBaseStrategy):
             ok = dataframe[col].to_numpy(bool) & ~taken
             if spec.allowed_regimes:
                 ok &= dataframe["v2_regime"].isin(spec.allowed_regimes).to_numpy()
+            ok &= active_mask(dataframe["date"], self.timeframe, spec.active_from, spec.active_to)
+            if spec.relative_momentum:  # fail closed when the comparison is unavailable
+                rm = f"rm_{spec.id}"
+                ok &= dataframe[rm].fillna(False).to_numpy(bool) if rm in dataframe else np.zeros(len(dataframe), dtype=bool)
             dataframe.loc[ok, "enter_long"] = 1
             dataframe.loc[ok, "enter_tag"] = f"v2:{spec.id}"
             dataframe.loc[ok, "tm_stop_frac"] = dataframe.loc[ok, f"s_{spec.id}"]
@@ -169,9 +221,38 @@ class TradeMindV2Strategy(TradeMindBaseStrategy):
             row = self._last_row(pair)
             if bool(row.get(f"x_{sid}", False)):
                 return "strategy_exit_signal"
+            if spec.family == "C3_breakout" and spec.params.get("exit") == "trailing_3atr" and self._trail_hit(pair, trade, spec, current_time):
+                return "trailing_exit"
         except Exception:
             logger.exception("V2 custom_exit failed for %s", pair)
         return None
+
+    def _trail_hit(self, pair: str, trade: Trade, spec: Any, now: datetime) -> bool:
+        """V3 trailing exit on CLOSED strategy-timeframe bars (same definition as research_v3.simulator_v3):
+        latest close < max(closes of bars e .. latest-1) - 3 x ATR14 at the signal bar (bar e-1)."""
+        import pandas as pd
+
+        mins = TF_MINUTES[spec.tf]
+        df = self.dp.get_pair_dataframe(pair, spec.tf)
+        if df is None or df.empty:
+            return False
+        closed = df[df["date"] + pd.Timedelta(minutes=mins) <= pd.Timestamp(now)]
+        e_start = pd.Timestamp(trade.open_date_utc).floor(f"{mins}min")
+        since = closed[closed["date"] >= e_start]
+        if len(since) < 2:
+            return False
+        key = (trade.id, str(e_start))
+        cache = self.__dict__.setdefault("_trail_cache", {})
+        if key not in cache:
+            hist = closed[closed["date"] < e_start].tail(600)
+            if len(hist) < 60:
+                return False
+            atr = float(fv_indicators(hist.reset_index(drop=True))["atr14"].iloc[-1])
+            cache[key] = 3.0 * atr if np.isfinite(atr) and atr > 0 else float("nan")
+        trail = cache[key]
+        if not np.isfinite(trail):
+            return False
+        return float(since["close"].iloc[-1]) < float(since["close"].iloc[:-1].max()) - trail
 
     # ------------------------------------------------------------------ audit
     def _log_decision(self, df: DataFrame, pair: str) -> None:

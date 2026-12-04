@@ -18,12 +18,13 @@ HOSTPY := PYTHONPATH=backend python3
 BOT_UP = docker ps --format '{{.Names}}' 2>/dev/null | grep -qx tradebot
 TM_EXEC = docker compose exec -T tradebot python scripts/tm.py
 TM_TTY = docker compose exec tradebot python scripts/tm.py
+EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-exp-adapt4h
 
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \
         train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
-        compose-check frontend
+        compose-check frontend experiments experiments-verify daily
 
 help:  ## list commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -69,7 +70,7 @@ research-holdout:  ## open the LOCKED V2 holdout once (refuses unless a candidat
 
 paper:  ## start paper stack: tradebot (V2 decision engine), AI shadow, scheduler/watchdog, read-only API/dashboard
 	@test -f .env || python3 scripts/setup.py
-	docker compose up -d tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api
+	docker compose up -d tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api $(EXP_SERVICES)
 	@echo "Paper bot: container 'tradebot'. Dashboard/API: http://127.0.0.1:8090 (token in .env)"
 
 dashboard: frontend  ## build the dashboard and (re)start the API that serves it
@@ -107,15 +108,15 @@ status:  ## risk / kill switch / heartbeat / last decisions
 logs:  ## follow paper bot + scheduler logs
 	docker compose logs -f --tail 200 tradebot tradebot-scheduler
 
-stop:  ## graceful stop of paper services (positions are NOT liquidated)
-	docker compose stop tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api
+stop:  ## graceful stop of paper services incl. experiment accounts (positions are NOT liquidated)
+	docker compose stop tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api $(EXP_SERVICES)
 
 kill:  ## ENGAGE persistent kill switch (blocks entries; exits/stops stay managed)
 	@if $(BOT_UP); then $(TM_EXEC) kill --reason "$${REASON:-manual kill switch}"; \
 	else $(HOSTPY) scripts/tm.py kill --reason "$${REASON:-manual kill switch}"; fi
 
-emergency-stop: kill  ## kill switch, then stop the bot process (no liquidation; see docs/RUNBOOK.md)
-	docker compose stop tradebot
+emergency-stop: kill  ## kill switch, then stop every trading process incl. experiment bots (no liquidation; docs/RUNBOOK.md)
+	docker compose stop tradebot tradebot-ai-shadow $(EXP_SERVICES)
 
 unkill:  ## disengage kill switch (interactive, human review)
 	@if $(BOT_UP); then $(TM_TTY) unkill; else $(HOSTPY) scripts/tm.py unkill; fi
@@ -133,6 +134,17 @@ live:  ## GATED: preflight + interactive confirmation + single-use activation, t
 	@echo "LIVE TRADING USES REAL MONEY. See docs/LIVE_CHECKLIST.md."
 	docker compose --profile live run --rm --no-deps --entrypoint "" tradebot-live python scripts/tm.py --mode live live-activate
 	docker compose --profile live up -d tradebot-live
+
+experiments:  ## V3 forward experiment accounts: status table (experimental paper evidence, never production validation)
+	docker compose exec -T tradebot-scheduler python scripts/experiments.py status
+
+experiments-verify:  ## verify frozen experiment configs (hashes) - refuses edited experiments
+	$(HOSTPY) scripts/v3_experiments.py verify
+
+daily:  ## ONE daily monitoring command: containers, heartbeats, halts, data freshness, backups, experiments
+	@docker ps -a --filter name=tradebot --format 'table {{.Names}}\t{{.Status}}'
+	@docker compose exec -T tradebot-scheduler python scripts/daily_check.py; rc=$$?; \
+	docker compose exec -T tradebot-scheduler python scripts/experiments.py status; exit $$rc
 
 compose-check:  ## validate docker compose config
 	docker compose config --quiet && echo OK

@@ -28,8 +28,15 @@ def build_frame(tf: str, raw: pd.DataFrame, raw_htf: pd.DataFrame, raw_btc: pd.D
     return pd.concat([ind, h, b, reg], axis=1)
 
 
+def strategy_signals(cfg: StrategyConfig, frame: pd.DataFrame, tf: str):  # type: ignore[no-untyped-def]
+    """V2 families from research.strategies_v2; V3 families (C3_breakout) from research_v3.strategies_v3."""
+    from trademind.research_v3.strategies_v3 import GRIDS_V3, signals_v3
+
+    return signals_v3(cfg, frame, tf) if cfg.family in GRIDS_V3 else signals(cfg, frame, tf)
+
+
 def strategy_columns(cfg: StrategyConfig, frame: pd.DataFrame, tf: str, sid: str) -> pd.DataFrame:
-    s = signals(cfg, frame, tf)
+    s = strategy_signals(cfg, frame, tf)
     lo, hi = STOP_BOUNDS[tf]
     return pd.DataFrame({
         "date": frame["date"],

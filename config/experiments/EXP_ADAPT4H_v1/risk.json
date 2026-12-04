@@ -1,0 +1,41 @@
+{
+  "_comment": "EXPERIMENT ACCOUNT EXP_ADAPT4H_v1 (V3 forward research, 100 USDT virtual). Identical to the production paper limits (risk per trade 0.5%, daily loss 2%, drawdown 10%, 3-loss cooldown) except max_stop_frac=0.08: the stop distance the strategy was researched with (4h stop bounds). Position size shrinks accordingly, so the money at risk per trade is unchanged. Never used by the production bot.",
+  "mode": "paper",
+  "risk_per_trade_frac": 0.005,
+  "max_open_risk_frac": 0.01,
+  "daily_loss_limit_frac": 0.02,
+  "max_drawdown_frac": 0.1,
+  "max_open_trades": 2,
+  "consecutive_loss_limit": 3,
+  "cooldown_minutes": 1440,
+  "max_trade_exposure_frac": 0.5,
+  "max_portfolio_exposure_frac": 1.0,
+  "fee_reserve_frac": 0.01,
+  "min_stop_frac": 0.004,
+  "max_stop_frac": 0.08,
+  "correlation_groups": {
+    "crypto_majors": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ]
+  },
+  "max_group_open_risk_frac": {
+    "crypto_majors": 0.01
+  },
+  "costs": {
+    "fee_frac_per_side": 0.001,
+    "spread_frac_half": 0.0002,
+    "slippage_frac_per_side": 0.0003
+  },
+  "max_candle_delay_seconds": 600,
+  "max_model_age_hours": 72,
+  "max_spread_frac": 0.002,
+  "max_entry_order_age_minutes": 30,
+  "approval_ttl_seconds": 900,
+  "stake_tolerance_frac": 0.02,
+  "balance_tolerance_frac": 0.01,
+  "allow_force_entry": false,
+  "daily_loss_requires_human_reset": false,
+  "live_max_capital": null,
+  "live_max_loss_tolerance": null
+}

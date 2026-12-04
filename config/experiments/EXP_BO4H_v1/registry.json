@@ -1,0 +1,24 @@
+{
+  "_comment": "FROZEN experiment registry for EXP_BO4H_v1. Editing any field invalidates frozen_hash and the bot refuses the entry; create a new version instead.",
+  "strategies": [
+    {
+      "id": "exp_bo4h",
+      "experiment_id": "EXP_BO4H_v1",
+      "version": "v1",
+      "family": "C_breakout",
+      "tf": "4h",
+      "params": {
+        "n": 20,
+        "vz_min": 1.5,
+        "stop_atr": 3.0
+      },
+      "allowed_regimes": [],
+      "relative_momentum": false,
+      "active_from": null,
+      "active_to": null,
+      "mode": "experiment",
+      "note": "V2 latest walk-forward selection (C_breakout@4h)",
+      "frozen_hash": "9e623145ffc0f1e3784c18f762840bd97c90f6adba194b3971aa65589c9a88c9"
+    }
+  ]
+}

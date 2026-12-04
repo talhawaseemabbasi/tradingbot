@@ -18,7 +18,8 @@ def backup(root: Path, mode: str, keep: int = 14, now: datetime | None = None) -
     dst = root / "user_data" / "backups" / mode / now.strftime("%Y%m%dT%H%MZ")
     dst.mkdir(parents=True, exist_ok=True)
     done = []
-    for name in STATE_FILES:
+    names = sorted({*STATE_FILES, *(q.name for q in src.glob("*.sqlite"))}) if src.exists() else []
+    for name in names:
         p = src / name
         if p.exists():
             with sqlite3.connect(f"file:{p}?mode=ro", uri=True) as s, sqlite3.connect(dst / name) as d:

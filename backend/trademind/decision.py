@@ -35,7 +35,10 @@ class StrategySpec:
     tf: str
     params: dict[str, Any]
     allowed_regimes: tuple[str, ...] = ()
-    mode: str = "shadow"  # "paper" (may trade on paper), "shadow" (log only)
+    mode: str = "shadow"  # "paper" (approved, may trade on paper), "experiment" (research account), "shadow" (log only)
+    active_from: str | None = None  # optional ISO UTC window: entries only inside [active_from, active_to)
+    active_to: str | None = None
+    relative_momentum: bool = False  # only enter if this pair's 30-bar return >= the other pair's
 
     @property
     def config(self) -> StrategyConfig:
@@ -60,11 +63,30 @@ class Decision:
         return asdict(self)
 
 
+def _all_grids() -> dict[str, dict[str, list[Any]]]:
+    grids = dict(GRIDS)
+    try:
+        from trademind.research_v3.strategies_v3 import GRIDS_V3
+
+        grids.update(GRIDS_V3)
+    except ImportError:  # pragma: no cover
+        pass
+    return grids
+
+
+def frozen_hash(entry: dict[str, Any]) -> str:
+    """Hash of everything that defines an experiment's behaviour; any edit changes it (versioned experiments)."""
+    core = {k: entry.get(k) for k in ("experiment_id", "version", "family", "tf", "params", "allowed_regimes",
+                                      "relative_momentum", "active_from", "active_to")}
+    return hashlib.sha256(json.dumps(core, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def _validate_params(family: str, params: dict[str, Any]) -> list[str]:
     errs = []
-    if family not in GRIDS:
+    grids = _all_grids()
+    if family not in grids:
         return [f"unknown family {family}"]
-    g = GRIDS[family]
+    g = grids[family]
     if set(params) != set(g):
         errs.append(f"params {sorted(params)} != pre-registered {sorted(g)}")
     for k, v in params.items():
@@ -78,7 +100,7 @@ def sha256_file(p: Path) -> str:
 
 
 def load_registry(path: Path, gates_path: Path, mode_filter: str) -> tuple[list[StrategySpec], list[str]]:
-    """Load strategies of a given mode ('paper' or 'shadow'). Returns (valid specs, problems)."""
+    """Load strategies of a given mode ('paper', 'experiment' or 'shadow'). Returns (valid specs, problems)."""
     problems: list[str] = []
     if not path.exists():
         return [], []
@@ -105,10 +127,16 @@ def load_registry(path: Path, gates_path: Path, mode_filter: str) -> tuple[list[
                 errs.append("approval references a different gate report (stale approval)")
             if not e.get("approved_by") or not e.get("approved_at"):
                 errs.append("missing owner approval (approved_by/approved_at)")
+        if mode_filter == "experiment":
+            if not e.get("experiment_id") or not e.get("version"):
+                errs.append("experiment entries need experiment_id and version")
+            if e.get("frozen_hash") != frozen_hash(e):
+                errs.append("frozen_hash mismatch: configuration changed after freezing (start a new versioned experiment)")
         if errs:
             problems.append(f"{sid}: " + "; ".join(errs))
             continue
-        out.append(StrategySpec(sid, e["family"], e["tf"], e["params"], tuple(e.get("allowed_regimes", [])), mode_filter))
+        out.append(StrategySpec(sid, e["family"], e["tf"], e["params"], tuple(e.get("allowed_regimes", [])), mode_filter,
+                                e.get("active_from"), e.get("active_to"), bool(e.get("relative_momentum", False))))
     return out, problems
 
 
