@@ -1,0 +1,17 @@
+{
+  "buy_and_hold": {
+    "net_return": 21.82536902127201,
+    "max_drawdown": 0.7685339026161307,
+    "sharpe_daily_ann": 1.0485997834534773,
+    "trades": 2
+  },
+  "cash": {
+    "net_return": 0.0,
+    "max_drawdown": 0.0
+  },
+  "period": [
+    "2019-01-01",
+    "2025-06-01"
+  ],
+  "code": "d9753774b8e8"
+}

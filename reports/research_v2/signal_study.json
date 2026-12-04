@@ -1,0 +1,3266 @@
+{
+  "ridge|5m|h1": {
+    "mean_ic": -0.0013232349749660226,
+    "ic_t": -0.2481621668047861,
+    "p_value": 0.5958976308481309,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.006951868885364604,
+        "n_above_hurdle": 30,
+        "mean_ret_above_hurdle_net": 0.001696051288339536
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.01050677259145499,
+        "n_above_hurdle": 10,
+        "mean_ret_above_hurdle_net": 0.013377159969947601
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.041186253733601866,
+        "n_above_hurdle": 113,
+        "mean_ret_above_hurdle_net": -0.003550916015439153
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": -0.012958696945313973,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.02996976458036885,
+        "n_above_hurdle": 24,
+        "mean_ret_above_hurdle_net": -0.009651260488214283
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.01143435586299746,
+        "n_above_hurdle": 30,
+        "mean_ret_above_hurdle_net": 0.006997651361396513
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.014776621263081754,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.016632448432517294,
+        "n_above_hurdle": 38,
+        "mean_ret_above_hurdle_net": -0.003306994499422124
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": -0.010145146565225659,
+        "n_above_hurdle": 8,
+        "mean_ret_above_hurdle_net": -0.0029677209001624473
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": 0.023089593754645716,
+        "n_above_hurdle": 2,
+        "mean_ret_above_hurdle_net": 0.025092787044858428
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": 0.010365475441427728,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": -0.012351728066367288,
+        "n_above_hurdle": 4,
+        "mean_ret_above_hurdle_net": 0.0007305674594192319
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86972,
+        "ic": 0.00389504964276587,
+        "n_above_hurdle": 1,
+        "mean_ret_above_hurdle_net": 0.017621034625069334
+      }
+    ],
+    "share_positive_ic": 0.46153846153846156,
+    "rows_above_cost_hurdle": 260,
+    "net_mean_above_hurdle": -0.0012191529303734107,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|5m|h1": {
+    "mean_ic": 0.001966578246646846,
+    "ic_t": 0.22784649434754864,
+    "p_value": 0.41180079870605746,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.015267142835267675,
+        "n_above_hurdle": 116,
+        "mean_ret_above_hurdle_net": -0.00192351733277531
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.034605160332670505,
+        "n_above_hurdle": 86,
+        "mean_ret_above_hurdle_net": -0.0021379145238340337
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.04919075079496138,
+        "n_above_hurdle": 246,
+        "mean_ret_above_hurdle_net": -0.003357882763804925
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": -0.044044862502045076,
+        "n_above_hurdle": 7,
+        "mean_ret_above_hurdle_net": -0.0004660554847288412
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.025517434280510117,
+        "n_above_hurdle": 211,
+        "mean_ret_above_hurdle_net": -0.0011186266529012742
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.03510571424129985,
+        "n_above_hurdle": 50,
+        "mean_ret_above_hurdle_net": 0.003486407035647548
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.02230812617289007,
+        "n_above_hurdle": 34,
+        "mean_ret_above_hurdle_net": 0.0005088527823503219
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.0010183511689624786,
+        "n_above_hurdle": 73,
+        "mean_ret_above_hurdle_net": -0.002804061616107962
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": 0.050638883834497966,
+        "n_above_hurdle": 15,
+        "mean_ret_above_hurdle_net": -0.0009504879313726317
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": 0.029344282868685203,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": 0.0047546148304609594,
+        "n_above_hurdle": 6,
+        "mean_ret_above_hurdle_net": -0.002345683851595488
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": 0.005972352640635703,
+        "n_above_hurdle": 31,
+        "mean_ret_above_hurdle_net": -0.0015627120680653667
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86972,
+        "ic": -0.003949624028663757,
+        "n_above_hurdle": 41,
+        "mean_ret_above_hurdle_net": -0.002537973519120365
+      }
+    ],
+    "share_positive_ic": 0.5384615384615384,
+    "rows_above_cost_hurdle": 916,
+    "net_mean_above_hurdle": -0.001819026194072775,
+    "code": "d9753774b8e8"
+  },
+  "ridge|5m|h4": {
+    "mean_ic": -0.008589494842420746,
+    "ic_t": -1.4317400650043821,
+    "p_value": 0.9111271024437806,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.03150790634315358,
+        "n_above_hurdle": 243,
+        "mean_ret_above_hurdle_net": -0.0007192753289034463
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.02909092556047611,
+        "n_above_hurdle": 158,
+        "mean_ret_above_hurdle_net": -4.113912838543763e-05
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.03298201716170635,
+        "n_above_hurdle": 286,
+        "mean_ret_above_hurdle_net": -0.0003379976444105254
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": -0.004917112060653403,
+        "n_above_hurdle": 1,
+        "mean_ret_above_hurdle_net": -0.020636575051813454
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.0484509463399563,
+        "n_above_hurdle": 154,
+        "mean_ret_above_hurdle_net": 0.003945153910972996
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.008995204394709315,
+        "n_above_hurdle": 104,
+        "mean_ret_above_hurdle_net": 0.0006484892401168157
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": -0.008597628564540716,
+        "n_above_hurdle": 63,
+        "mean_ret_above_hurdle_net": 0.00221778573452001
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.018787913377476855,
+        "n_above_hurdle": 135,
+        "mean_ret_above_hurdle_net": -0.0017918590277159847
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": -0.019847697895917695,
+        "n_above_hurdle": 14,
+        "mean_ret_above_hurdle_net": 0.0019383946266100759
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": -0.013688951786766605,
+        "n_above_hurdle": 1,
+        "mean_ret_above_hurdle_net": 0.035585281054133694
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": 0.004258920992180618,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": -0.012925087489986985,
+        "n_above_hurdle": 17,
+        "mean_ret_above_hurdle_net": -0.001480063934967903
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86966,
+        "ic": -0.001023264437637624,
+        "n_above_hurdle": 13,
+        "mean_ret_above_hurdle_net": 0.0059731544509473615
+      }
+    ],
+    "share_positive_ic": 0.23076923076923078,
+    "rows_above_cost_hurdle": 1189,
+    "net_mean_above_hurdle": 0.0003275366308056927,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|5m|h4": {
+    "mean_ic": 0.006551816766845029,
+    "ic_t": 0.7884170724547017,
+    "p_value": 0.22287457374169062,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.031942145817937695,
+        "n_above_hurdle": 271,
+        "mean_ret_above_hurdle_net": -0.0005921275391251994
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.01752245942113646,
+        "n_above_hurdle": 198,
+        "mean_ret_above_hurdle_net": -0.0017195016475088378
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.03148420529726084,
+        "n_above_hurdle": 652,
+        "mean_ret_above_hurdle_net": -0.0016295118027223302
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": -0.03859043184570414,
+        "n_above_hurdle": 106,
+        "mean_ret_above_hurdle_net": 0.0017505309396929
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.040564238220486756,
+        "n_above_hurdle": 1361,
+        "mean_ret_above_hurdle_net": 0.0029425921598014854
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.040140026648058116,
+        "n_above_hurdle": 156,
+        "mean_ret_above_hurdle_net": 0.002790002418951495
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.01526947117936042,
+        "n_above_hurdle": 283,
+        "mean_ret_above_hurdle_net": -0.0006549091718072242
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": 0.006617038149210188,
+        "n_above_hurdle": 170,
+        "mean_ret_above_hurdle_net": -0.00319442672044958
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": 0.055563055696137204,
+        "n_above_hurdle": 24,
+        "mean_ret_above_hurdle_net": 0.00043651106292581007
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": 0.023873164033992443,
+        "n_above_hurdle": 7,
+        "mean_ret_above_hurdle_net": -0.006839155758056896
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": 0.01740293415829576,
+        "n_above_hurdle": 57,
+        "mean_ret_above_hurdle_net": 0.00139876588517547
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": 0.0054337565970623775,
+        "n_above_hurdle": 127,
+        "mean_ret_above_hurdle_net": -0.001551488342969637
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86966,
+        "ic": -0.00015082433157876334,
+        "n_above_hurdle": 154,
+        "mean_ret_above_hurdle_net": -0.0024409897852634838
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 3566,
+    "net_mean_above_hurdle": 0.0005056880392154497,
+    "code": "d9753774b8e8"
+  },
+  "ridge|5m|h8": {
+    "mean_ic": -0.008433560240951692,
+    "ic_t": -1.5524512406326794,
+    "p_value": 0.9267411307264486,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.032835707097651386,
+        "n_above_hurdle": 640,
+        "mean_ret_above_hurdle_net": -0.00043680225485877603
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.027794790230933487,
+        "n_above_hurdle": 458,
+        "mean_ret_above_hurdle_net": -0.0032066340659586976
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.014450295796419238,
+        "n_above_hurdle": 509,
+        "mean_ret_above_hurdle_net": 0.0010249469353869403
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": -0.0012680356325358703,
+        "n_above_hurdle": 10,
+        "mean_ret_above_hurdle_net": -0.010626546800939586
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.015797278962380777,
+        "n_above_hurdle": 502,
+        "mean_ret_above_hurdle_net": 0.003149828362115307
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.009101895008819368,
+        "n_above_hurdle": 148,
+        "mean_ret_above_hurdle_net": 0.0031573247247520374
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.0006232888388273839,
+        "n_above_hurdle": 349,
+        "mean_ret_above_hurdle_net": 0.0004223457408419483
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.016390461059043286,
+        "n_above_hurdle": 286,
+        "mean_ret_above_hurdle_net": -0.0038203855996257587
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": -0.03134153954269301,
+        "n_above_hurdle": 19,
+        "mean_ret_above_hurdle_net": 0.0063128605449169475
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": -0.0323891507107494,
+        "n_above_hurdle": 2,
+        "mean_ret_above_hurdle_net": 0.04634328185170056
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": -0.0034457266675389955,
+        "n_above_hurdle": 4,
+        "mean_ret_above_hurdle_net": 0.017541201450088053
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": -0.0036854362995404387,
+        "n_above_hurdle": 27,
+        "mean_ret_above_hurdle_net": -0.0021742303730664368
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86958,
+        "ic": 0.02844239709470558,
+        "n_above_hurdle": 30,
+        "mean_ret_above_hurdle_net": 0.005977247639144304
+      }
+    ],
+    "share_positive_ic": 0.3076923076923077,
+    "rows_above_cost_hurdle": 2984,
+    "net_mean_above_hurdle": 5.8282803233453724e-05,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|5m|h8": {
+    "mean_ic": 0.00674071964721525,
+    "ic_t": 2.2484279787492785,
+    "p_value": 0.022061013830472986,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": 0.004465129858290434,
+        "n_above_hurdle": 448,
+        "mean_ret_above_hurdle_net": -2.0312718420436183e-05
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": 0.024626047533277916,
+        "n_above_hurdle": 283,
+        "mean_ret_above_hurdle_net": 0.0005468283560556065
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": -0.004429652089470194,
+        "n_above_hurdle": 980,
+        "mean_ret_above_hurdle_net": -0.0018854625199878554
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": 0.014869546299607593,
+        "n_above_hurdle": 244,
+        "mean_ret_above_hurdle_net": 0.0020994483735932478
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.01587224120499732,
+        "n_above_hurdle": 2277,
+        "mean_ret_above_hurdle_net": 0.0009979976146657727
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": -0.007804873306558095,
+        "n_above_hurdle": 248,
+        "mean_ret_above_hurdle_net": 0.001955842597389881
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.015583290400416802,
+        "n_above_hurdle": 664,
+        "mean_ret_above_hurdle_net": -0.0018346389540326601
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": 0.001567805693878887,
+        "n_above_hurdle": 234,
+        "mean_ret_above_hurdle_net": -0.0036348221580885394
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": 0.014599488344816473,
+        "n_above_hurdle": 8,
+        "mean_ret_above_hurdle_net": 0.0037586122720333678
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": -0.01282703926264483,
+        "n_above_hurdle": 15,
+        "mean_ret_above_hurdle_net": -0.006772962262138934
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": 0.006174284418098407,
+        "n_above_hurdle": 100,
+        "mean_ret_above_hurdle_net": 0.003950522048134441
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": 0.01195214801752673,
+        "n_above_hurdle": 359,
+        "mean_ret_above_hurdle_net": 0.0011286442480657596
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86958,
+        "ic": 0.002980938301560815,
+        "n_above_hurdle": 646,
+        "mean_ret_above_hurdle_net": -0.0013377693536819465
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 6506,
+    "net_mean_above_hurdle": -9.784563566077727e-05,
+    "code": "d9753774b8e8"
+  },
+  "ridge|5m|h16": {
+    "mean_ic": -0.000304477228172058,
+    "ic_t": -0.05031502270017854,
+    "p_value": 0.5196504209713539,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": -0.00360370081087968,
+        "n_above_hurdle": 1322,
+        "mean_ret_above_hurdle_net": -0.0005431017864369514
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": -0.010235114567557909,
+        "n_above_hurdle": 936,
+        "mean_ret_above_hurdle_net": -0.000668878132055364
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": 0.01985745078554783,
+        "n_above_hurdle": 1452,
+        "mean_ret_above_hurdle_net": -0.000503491824701924
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": 0.016738697952961037,
+        "n_above_hurdle": 131,
+        "mean_ret_above_hurdle_net": 0.004588495066969669
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.01619059084004712,
+        "n_above_hurdle": 2031,
+        "mean_ret_above_hurdle_net": 0.005149707663100608
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": 0.023726086847341923,
+        "n_above_hurdle": 414,
+        "mean_ret_above_hurdle_net": 0.0037102044567948484
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.009541253124485227,
+        "n_above_hurdle": 599,
+        "mean_ret_above_hurdle_net": 0.0009393664260266017
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.0061171817082338684,
+        "n_above_hurdle": 510,
+        "mean_ret_above_hurdle_net": -0.002688280073802641
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": -0.04164564862695085,
+        "n_above_hurdle": 46,
+        "mean_ret_above_hurdle_net": 0.004954252101939353
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": -0.03922234990840335,
+        "n_above_hurdle": 7,
+        "mean_ret_above_hurdle_net": 0.021087430703755638
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": -0.0058636633738111815,
+        "n_above_hurdle": 12,
+        "mean_ret_above_hurdle_net": 0.012477897285252178
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": -0.007816847953094957,
+        "n_above_hurdle": 102,
+        "mean_ret_above_hurdle_net": 0.004458242690864885
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86942,
+        "ic": 0.024492223432311905,
+        "n_above_hurdle": 331,
+        "mean_ret_above_hurdle_net": -0.0016019235481009792
+      }
+    ],
+    "share_positive_ic": 0.46153846153846156,
+    "rows_above_cost_hurdle": 7893,
+    "net_mean_above_hurdle": 0.0012875278386594035,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|5m|h16": {
+    "mean_ic": 0.011341347801154459,
+    "ic_t": 1.3493205078409742,
+    "p_value": 0.101071173877187,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 103848,
+        "ic": 0.0463837301320935,
+        "n_above_hurdle": 688,
+        "mean_ret_above_hurdle_net": 0.0006719969636098375
+      },
+      {
+        "block": "2019-07-01",
+        "n": 105688,
+        "ic": 0.05267870959230394,
+        "n_above_hurdle": 408,
+        "mean_ret_above_hurdle_net": 0.003896097245964741
+      },
+      {
+        "block": "2020-01-01",
+        "n": 104474,
+        "ic": 0.04762309659598742,
+        "n_above_hurdle": 1304,
+        "mean_ret_above_hurdle_net": -0.001892443215209858
+      },
+      {
+        "block": "2020-07-01",
+        "n": 105836,
+        "ic": 0.0446806440308659,
+        "n_above_hurdle": 427,
+        "mean_ret_above_hurdle_net": 0.0014909287737845849
+      },
+      {
+        "block": "2021-01-01",
+        "n": 104018,
+        "ic": 0.014018282829381345,
+        "n_above_hurdle": 3589,
+        "mean_ret_above_hurdle_net": 0.0013062604845158867
+      },
+      {
+        "block": "2021-07-01",
+        "n": 105828,
+        "ic": -0.01685147121401554,
+        "n_above_hurdle": 278,
+        "mean_ret_above_hurdle_net": 0.002535928220942496
+      },
+      {
+        "block": "2022-01-01",
+        "n": 104256,
+        "ic": 0.003079443818339431,
+        "n_above_hurdle": 938,
+        "mean_ret_above_hurdle_net": -0.0005227868946520685
+      },
+      {
+        "block": "2022-07-01",
+        "n": 105984,
+        "ic": -0.022502418734434988,
+        "n_above_hurdle": 438,
+        "mean_ret_above_hurdle_net": -0.002907615855980356
+      },
+      {
+        "block": "2023-01-01",
+        "n": 104224,
+        "ic": -0.0034701418700265937,
+        "n_above_hurdle": 28,
+        "mean_ret_above_hurdle_net": -0.0011122377220445586
+      },
+      {
+        "block": "2023-07-01",
+        "n": 105984,
+        "ic": -0.04195649122649983,
+        "n_above_hurdle": 15,
+        "mean_ret_above_hurdle_net": 0.014733118237996768
+      },
+      {
+        "block": "2024-01-01",
+        "n": 104832,
+        "ic": -0.010998932107872146,
+        "n_above_hurdle": 201,
+        "mean_ret_above_hurdle_net": 0.005628193522423036
+      },
+      {
+        "block": "2024-07-01",
+        "n": 105984,
+        "ic": 0.015277398847143329,
+        "n_above_hurdle": 796,
+        "mean_ret_above_hurdle_net": -0.0012554934388717888
+      },
+      {
+        "block": "2025-01-01",
+        "n": 86942,
+        "ic": 0.01947567072174219,
+        "n_above_hurdle": 1067,
+        "mean_ret_above_hurdle_net": -0.0012342436643325045
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 10177,
+    "net_mean_above_hurdle": 0.0002805227023200402,
+    "code": "d9753774b8e8"
+  },
+  "ridge|15m|h1": {
+    "mean_ic": -0.0076552111986822385,
+    "ic_t": -1.0570315053394612,
+    "p_value": 0.8443435420910886,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": -0.038504272574286694,
+        "n_above_hurdle": 43,
+        "mean_ret_above_hurdle_net": 0.0024127433589760097
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.026913026869035798,
+        "n_above_hurdle": 31,
+        "mean_ret_above_hurdle_net": 0.00035919875878899195
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": -0.02409308289339665,
+        "n_above_hurdle": 76,
+        "mean_ret_above_hurdle_net": -0.0010782495080593182
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": -0.0010579077124463709,
+        "n_above_hurdle": 1,
+        "mean_ret_above_hurdle_net": -0.015903404835907842
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.03977762847939181,
+        "n_above_hurdle": 74,
+        "mean_ret_above_hurdle_net": 0.010905719819576862
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": -0.0005065711876964151,
+        "n_above_hurdle": 9,
+        "mean_ret_above_hurdle_net": 0.01546806613666871
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.018777059805334395,
+        "n_above_hurdle": 12,
+        "mean_ret_above_hurdle_net": 0.0035522948720356946
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.012155605439994254,
+        "n_above_hurdle": 8,
+        "mean_ret_above_hurdle_net": 0.0032223961296988296
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.0346658045540133,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.03321908782515277,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.022055946207223658,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": -0.0006838112516006717,
+        "n_above_hurdle": 8,
+        "mean_ret_above_hurdle_net": -0.0009239568762660017
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28988,
+        "ic": 0.035782682647251235,
+        "n_above_hurdle": 4,
+        "mean_ret_above_hurdle_net": -0.0037258239630711737
+      }
+    ],
+    "share_positive_ic": 0.23076923076923078,
+    "rows_above_cost_hurdle": 266,
+    "net_mean_above_hurdle": 0.003794663071535051,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|15m|h1": {
+    "mean_ic": -0.004482454941170315,
+    "ic_t": -0.6573500711366124,
+    "p_value": 0.7383177274197873,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": -0.052655060688128266,
+        "n_above_hurdle": 93,
+        "mean_ret_above_hurdle_net": -0.00036780000392313194
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.02943684020605047,
+        "n_above_hurdle": 58,
+        "mean_ret_above_hurdle_net": 0.00045656589858920644
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": -0.026107000783578218,
+        "n_above_hurdle": 147,
+        "mean_ret_above_hurdle_net": 7.406806357385977e-06
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.017294070924094202,
+        "n_above_hurdle": 20,
+        "mean_ret_above_hurdle_net": 0.006606656411394554
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.029167238650237393,
+        "n_above_hurdle": 349,
+        "mean_ret_above_hurdle_net": 0.0008618728220723829
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": 0.00956638199039144,
+        "n_above_hurdle": 31,
+        "mean_ret_above_hurdle_net": -0.0015554668676084308
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.011845104168199814,
+        "n_above_hurdle": 108,
+        "mean_ret_above_hurdle_net": -0.0019890041661168333
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.005224909622105055,
+        "n_above_hurdle": 37,
+        "mean_ret_above_hurdle_net": -0.0004612279556233238
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.023487837915653426,
+        "n_above_hurdle": 6,
+        "mean_ret_above_hurdle_net": -0.003556786442076097
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": 0.005418740383069429,
+        "n_above_hurdle": 1,
+        "mean_ret_above_hurdle_net": -0.005748586656088513
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.02630293438446328,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.018232121574267242,
+        "n_above_hurdle": 54,
+        "mean_ret_above_hurdle_net": -0.004063168099402406
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28988,
+        "ic": 0.01341901167450511,
+        "n_above_hurdle": 61,
+        "mean_ret_above_hurdle_net": -0.0017886196075269328
+      }
+    ],
+    "share_positive_ic": 0.5384615384615384,
+    "rows_above_cost_hurdle": 965,
+    "net_mean_above_hurdle": -0.00021700784508906643,
+    "code": "d9753774b8e8"
+  },
+  "ridge|15m|h4": {
+    "mean_ic": -0.0065556000132665155,
+    "ic_t": -0.8570365552896306,
+    "p_value": 0.7958926681588026,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": -0.02756580473194185,
+        "n_above_hurdle": 316,
+        "mean_ret_above_hurdle_net": -0.0005965811861313691
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.019113254891542735,
+        "n_above_hurdle": 201,
+        "mean_ret_above_hurdle_net": -0.0016059834719603487
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": -0.0102384074658827,
+        "n_above_hurdle": 307,
+        "mean_ret_above_hurdle_net": -0.0010289904151481238
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.009768962742834522,
+        "n_above_hurdle": 50,
+        "mean_ret_above_hurdle_net": 0.004702583849717361
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.009025365358793485,
+        "n_above_hurdle": 563,
+        "mean_ret_above_hurdle_net": 0.0043650075164720515
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": -0.004222025333771618,
+        "n_above_hurdle": 71,
+        "mean_ret_above_hurdle_net": 0.005521248803616719
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.024813259788993243,
+        "n_above_hurdle": 210,
+        "mean_ret_above_hurdle_net": -0.001194553718586725
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.01078501714118997,
+        "n_above_hurdle": 131,
+        "mean_ret_above_hurdle_net": -0.0019938972070587466
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.04516364741582935,
+        "n_above_hurdle": 5,
+        "mean_ret_above_hurdle_net": 0.00010294561471717398
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.047734985640134064,
+        "n_above_hurdle": 6,
+        "mean_ret_above_hurdle_net": -0.010328559093423763
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.019863655498794704,
+        "n_above_hurdle": 5,
+        "mean_ret_above_hurdle_net": 0.005702348110600527
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.002863271067781264,
+        "n_above_hurdle": 42,
+        "mean_ret_above_hurdle_net": 0.00513316034272895
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28982,
+        "ic": 0.052993138988219786,
+        "n_above_hurdle": 84,
+        "mean_ret_above_hurdle_net": 0.0019632067202792454
+      }
+    ],
+    "share_positive_ic": 0.38461538461538464,
+    "rows_above_cost_hurdle": 1991,
+    "net_mean_above_hurdle": 0.0010511878940836835,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|15m|h4": {
+    "mean_ic": 0.002966962418036502,
+    "ic_t": 0.712535850704951,
+    "p_value": 0.24487821773151652,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": 0.004081013511233926,
+        "n_above_hurdle": 189,
+        "mean_ret_above_hurdle_net": 0.0013648351306275366
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.0064119349114260425,
+        "n_above_hurdle": 155,
+        "mean_ret_above_hurdle_net": 0.0036783488475164872
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": 0.03117610211805413,
+        "n_above_hurdle": 371,
+        "mean_ret_above_hurdle_net": -8.184920319794344e-05
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.02435436657934178,
+        "n_above_hurdle": 111,
+        "mean_ret_above_hurdle_net": 0.004044413377974951
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.013801970692292368,
+        "n_above_hurdle": 1121,
+        "mean_ret_above_hurdle_net": 0.0013621522976833183
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": -0.00011288514800880496,
+        "n_above_hurdle": 108,
+        "mean_ret_above_hurdle_net": -0.0006494608148127673
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.011607123228075378,
+        "n_above_hurdle": 419,
+        "mean_ret_above_hurdle_net": -0.0018000545646813225
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.014847369645573996,
+        "n_above_hurdle": 149,
+        "mean_ret_above_hurdle_net": -0.0013946276502660505
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.01350261367750183,
+        "n_above_hurdle": 12,
+        "mean_ret_above_hurdle_net": 0.01121835937302236
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.008046523325887216,
+        "n_above_hurdle": 20,
+        "mean_ret_above_hurdle_net": 0.01231774042005344
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.008013212718114239,
+        "n_above_hurdle": 62,
+        "mean_ret_above_hurdle_net": -0.0004810478662034827
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": -0.01059082428137982,
+        "n_above_hurdle": 216,
+        "mean_ret_above_hurdle_net": -0.001709053427676526
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28982,
+        "ic": 0.0150752990133689,
+        "n_above_hurdle": 567,
+        "mean_ret_above_hurdle_net": -0.0002674581446038917
+      }
+    ],
+    "share_positive_ic": 0.46153846153846156,
+    "rows_above_cost_hurdle": 3500,
+    "net_mean_above_hurdle": 0.00044909033189678075,
+    "code": "d9753774b8e8"
+  },
+  "ridge|15m|h8": {
+    "mean_ic": -0.001929968486844918,
+    "ic_t": -0.20389629618020827,
+    "p_value": 0.5790742613128109,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": -0.02326987482076096,
+        "n_above_hurdle": 621,
+        "mean_ret_above_hurdle_net": -3.9917818796759985e-05
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.027943023507652903,
+        "n_above_hurdle": 377,
+        "mean_ret_above_hurdle_net": 0.002016035722923564
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": 0.011925766887432784,
+        "n_above_hurdle": 568,
+        "mean_ret_above_hurdle_net": -0.0020662830358393752
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.021794588214336223,
+        "n_above_hurdle": 167,
+        "mean_ret_above_hurdle_net": 0.0020210529080911628
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.021917890495520197,
+        "n_above_hurdle": 1513,
+        "mean_ret_above_hurdle_net": 0.0017286920884786632
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": 0.010492808318108957,
+        "n_above_hurdle": 309,
+        "mean_ret_above_hurdle_net": -0.00035413083783012063
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.0364125105221605,
+        "n_above_hurdle": 564,
+        "mean_ret_above_hurdle_net": 0.001741916945014567
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.0042029334215083125,
+        "n_above_hurdle": 431,
+        "mean_ret_above_hurdle_net": -0.0018104322741479665
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.04351753121514906,
+        "n_above_hurdle": 55,
+        "mean_ret_above_hurdle_net": -0.0012424218232234955
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.05419075002085025,
+        "n_above_hurdle": 12,
+        "mean_ret_above_hurdle_net": -0.0035218172830939806
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.03742932388351448,
+        "n_above_hurdle": 19,
+        "mean_ret_above_hurdle_net": 0.0168705188254625
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.000309113189662069,
+        "n_above_hurdle": 133,
+        "mean_ret_above_hurdle_net": -0.0032933682993669658
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28974,
+        "ic": 0.0626111689132313,
+        "n_above_hurdle": 239,
+        "mean_ret_above_hurdle_net": -0.001692320974768409
+      }
+    ],
+    "share_positive_ic": 0.5384615384615384,
+    "rows_above_cost_hurdle": 5008,
+    "net_mean_above_hurdle": 0.0003943321234818128,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|15m|h8": {
+    "mean_ic": 0.010490444740269087,
+    "ic_t": 2.0588112749926393,
+    "p_value": 0.03095038703279518,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": 0.028556060571314854,
+        "n_above_hurdle": 289,
+        "mean_ret_above_hurdle_net": 0.0009031238462298653
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": 0.010663293618399043,
+        "n_above_hurdle": 294,
+        "mean_ret_above_hurdle_net": 0.004711131554881965
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": 0.046161610402519294,
+        "n_above_hurdle": 460,
+        "mean_ret_above_hurdle_net": -0.0006316735421190729
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.030591464472086785,
+        "n_above_hurdle": 180,
+        "mean_ret_above_hurdle_net": 0.005422254815591274
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.006647832860371606,
+        "n_above_hurdle": 1903,
+        "mean_ret_above_hurdle_net": 0.0014827605029842771
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": 0.009069472334591471,
+        "n_above_hurdle": 195,
+        "mean_ret_above_hurdle_net": -6.645734877061505e-05
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.013518020379991223,
+        "n_above_hurdle": 521,
+        "mean_ret_above_hurdle_net": 0.0017528638492756874
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": 0.00022610299968856405,
+        "n_above_hurdle": 214,
+        "mean_ret_above_hurdle_net": 0.0024288421997121267
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.01473723071646622,
+        "n_above_hurdle": 17,
+        "mean_ret_above_hurdle_net": 0.010975731157755977
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.01088595553856746,
+        "n_above_hurdle": 51,
+        "mean_ret_above_hurdle_net": -0.002228137435646702
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.0121989329122542,
+        "n_above_hurdle": 134,
+        "mean_ret_above_hurdle_net": 0.003097546725043994
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.0026015980199907006,
+        "n_above_hurdle": 514,
+        "mean_ret_above_hurdle_net": -0.0010284517705470737
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28974,
+        "ic": 0.026162445131832458,
+        "n_above_hurdle": 1214,
+        "mean_ret_above_hurdle_net": -0.001216064021955253
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 5986,
+    "net_mean_above_hurdle": 0.0008446972277668083,
+    "code": "d9753774b8e8"
+  },
+  "ridge|15m|h16": {
+    "mean_ic": 0.012461632537363616,
+    "ic_t": 1.0132433055153036,
+    "p_value": 0.16546938208703565,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": -0.004525232136863916,
+        "n_above_hurdle": 1193,
+        "mean_ret_above_hurdle_net": -0.00020671689601286895
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.028722039679680424,
+        "n_above_hurdle": 920,
+        "mean_ret_above_hurdle_net": 0.0023517120011474655
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": 0.04851013434801469,
+        "n_above_hurdle": 1173,
+        "mean_ret_above_hurdle_net": -0.002375470141550127
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.02484815511959831,
+        "n_above_hurdle": 895,
+        "mean_ret_above_hurdle_net": 0.0003815089494560407
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.0804447745606299,
+        "n_above_hurdle": 4469,
+        "mean_ret_above_hurdle_net": 0.001631158621763923
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": 0.010798528101824412,
+        "n_above_hurdle": 3086,
+        "mean_ret_above_hurdle_net": -0.0024020469879798157
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.03215301237585119,
+        "n_above_hurdle": 2545,
+        "mean_ret_above_hurdle_net": -0.001057556753039932
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": 0.010021415687276776,
+        "n_above_hurdle": 2272,
+        "mean_ret_above_hurdle_net": -0.002493633105495662
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.026581358881613254,
+        "n_above_hurdle": 595,
+        "mean_ret_above_hurdle_net": -0.00103320053434856
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.069016231977857,
+        "n_above_hurdle": 43,
+        "mean_ret_above_hurdle_net": -0.003040437900251323
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": -0.02480887080159747,
+        "n_above_hurdle": 82,
+        "mean_ret_above_hurdle_net": 0.01016197170657986
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.022311950535271925,
+        "n_above_hurdle": 206,
+        "mean_ret_above_hurdle_net": -0.002353153611048762
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28958,
+        "ic": 0.08656698573487187,
+        "n_above_hurdle": 937,
+        "mean_ret_above_hurdle_net": -0.003055273204366174
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 18416,
+    "net_mean_above_hurdle": -0.0006661518116124097,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|15m|h16": {
+    "mean_ic": 0.012538573062849027,
+    "ic_t": 1.53873698153124,
+    "p_value": 0.07490534730424558,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 34616,
+        "ic": 0.0045844835156391255,
+        "n_above_hurdle": 604,
+        "mean_ret_above_hurdle_net": -0.0012364135735562901
+      },
+      {
+        "block": "2019-07-01",
+        "n": 35230,
+        "ic": -0.008912584202271649,
+        "n_above_hurdle": 412,
+        "mean_ret_above_hurdle_net": 0.003670926021735533
+      },
+      {
+        "block": "2020-01-01",
+        "n": 34826,
+        "ic": 0.06987022112539117,
+        "n_above_hurdle": 1124,
+        "mean_ret_above_hurdle_net": -0.003695695032006655
+      },
+      {
+        "block": "2020-07-01",
+        "n": 35280,
+        "ic": 0.013369965191080219,
+        "n_above_hurdle": 754,
+        "mean_ret_above_hurdle_net": 0.0024961651979177463
+      },
+      {
+        "block": "2021-01-01",
+        "n": 34674,
+        "ic": 0.051232305017819404,
+        "n_above_hurdle": 3210,
+        "mean_ret_above_hurdle_net": 0.00391204251972587
+      },
+      {
+        "block": "2021-07-01",
+        "n": 35276,
+        "ic": -0.010487604703002825,
+        "n_above_hurdle": 795,
+        "mean_ret_above_hurdle_net": 0.0010714256350213315
+      },
+      {
+        "block": "2022-01-01",
+        "n": 34752,
+        "ic": 0.013357125874483549,
+        "n_above_hurdle": 1074,
+        "mean_ret_above_hurdle_net": 0.0006099070187396416
+      },
+      {
+        "block": "2022-07-01",
+        "n": 35328,
+        "ic": -0.002416734473423821,
+        "n_above_hurdle": 556,
+        "mean_ret_above_hurdle_net": 0.003107177730548574
+      },
+      {
+        "block": "2023-01-01",
+        "n": 34742,
+        "ic": -0.009611826142561451,
+        "n_above_hurdle": 84,
+        "mean_ret_above_hurdle_net": 0.0009440512803987481
+      },
+      {
+        "block": "2023-07-01",
+        "n": 35328,
+        "ic": -0.04029440259556633,
+        "n_above_hurdle": 219,
+        "mean_ret_above_hurdle_net": -0.00313647355862887
+      },
+      {
+        "block": "2024-01-01",
+        "n": 34944,
+        "ic": 0.012526655465825204,
+        "n_above_hurdle": 362,
+        "mean_ret_above_hurdle_net": 0.001584354583244611
+      },
+      {
+        "block": "2024-07-01",
+        "n": 35328,
+        "ic": 0.03221732084365929,
+        "n_above_hurdle": 990,
+        "mean_ret_above_hurdle_net": -0.0019087773940911377
+      },
+      {
+        "block": "2025-01-01",
+        "n": 28958,
+        "ic": 0.037566524899965426,
+        "n_above_hurdle": 2072,
+        "mean_ret_above_hurdle_net": -0.0005363185868825847
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 12256,
+    "net_mean_above_hurdle": 0.0009179873625515915,
+    "code": "d9753774b8e8"
+  },
+  "ridge|1h|h1": {
+    "mean_ic": 0.007957994149585031,
+    "ic_t": 1.141023738576178,
+    "p_value": 0.1380600020135605,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.013902926739077918,
+        "n_above_hurdle": 98,
+        "mean_ret_above_hurdle_net": -0.0029130421893771115
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.01845696020310833,
+        "n_above_hurdle": 30,
+        "mean_ret_above_hurdle_net": -0.0029595435910600818
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.03748660799164607,
+        "n_above_hurdle": 65,
+        "mean_ret_above_hurdle_net": 0.00870867050508203
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.03050351591982685,
+        "n_above_hurdle": 17,
+        "mean_ret_above_hurdle_net": 0.003785866692163498
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.004433200214502569,
+        "n_above_hurdle": 194,
+        "mean_ret_above_hurdle_net": 0.0018345047129339452
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.005531663920053694,
+        "n_above_hurdle": 3,
+        "mean_ret_above_hurdle_net": -0.005986634562469261
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.015879072925635843,
+        "n_above_hurdle": 43,
+        "mean_ret_above_hurdle_net": 0.0011557080717862255
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": -0.007895011153544252,
+        "n_above_hurdle": 19,
+        "mean_ret_above_hurdle_net": -0.0005284096295304417
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.030263689949728344,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": -0.041809333696262885,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.00718734893468712,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.018298653018567746,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7244,
+        "ic": 0.04611670674640901,
+        "n_above_hurdle": 6,
+        "mean_ret_above_hurdle_net": 0.008090659656448087
+      }
+    ],
+    "share_positive_ic": 0.6923076923076923,
+    "rows_above_cost_hurdle": 475,
+    "net_mean_above_hurdle": 0.0014364052778790474,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|1h|h1": {
+    "mean_ic": 0.01202712357118362,
+    "ic_t": 1.7104939803647727,
+    "p_value": 0.056439256717429775,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.0052703178283792585,
+        "n_above_hurdle": 81,
+        "mean_ret_above_hurdle_net": -0.002130856781335877
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.009779489121487626,
+        "n_above_hurdle": 52,
+        "mean_ret_above_hurdle_net": -0.0014612674688685894
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.055062605920505096,
+        "n_above_hurdle": 237,
+        "mean_ret_above_hurdle_net": -0.004380092594063401
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.05052867043524225,
+        "n_above_hurdle": 55,
+        "mean_ret_above_hurdle_net": 0.0002497782861011896
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.030421094905614794,
+        "n_above_hurdle": 396,
+        "mean_ret_above_hurdle_net": -0.0017835490304121701
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.005943567100805482,
+        "n_above_hurdle": 47,
+        "mean_ret_above_hurdle_net": -0.003224666563973906
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.02360110165182336,
+        "n_above_hurdle": 161,
+        "mean_ret_above_hurdle_net": -0.0029335940505214927
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.00714636535907084,
+        "n_above_hurdle": 46,
+        "mean_ret_above_hurdle_net": 0.0004067012368676511
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.025651105770419336,
+        "n_above_hurdle": 2,
+        "mean_ret_above_hurdle_net": 0.002435283791659126
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": -0.0365316630109059,
+        "n_above_hurdle": 3,
+        "mean_ret_above_hurdle_net": 0.015210488194320172
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": 0.00951866187343872,
+        "n_above_hurdle": 11,
+        "mean_ret_above_hurdle_net": -0.003366251748469652
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.008811139094294816,
+        "n_above_hurdle": 57,
+        "mean_ret_above_hurdle_net": -0.001798651985726246
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7244,
+        "ic": 0.012452361916050054,
+        "n_above_hurdle": 176,
+        "mean_ret_above_hurdle_net": 5.4558082268873695e-05
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 1324,
+    "net_mean_above_hurdle": -0.0020119503431184566,
+    "code": "d9753774b8e8"
+  },
+  "ridge|1h|h4": {
+    "mean_ic": 0.020903761524434405,
+    "ic_t": 2.356262743375119,
+    "p_value": 0.01814856643306395,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.048650752409881745,
+        "n_above_hurdle": 939,
+        "mean_ret_above_hurdle_net": -0.0006475034918487299
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.011266016584829397,
+        "n_above_hurdle": 566,
+        "mean_ret_above_hurdle_net": -0.0010652692724081422
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.07798005520977642,
+        "n_above_hurdle": 613,
+        "mean_ret_above_hurdle_net": 0.004115657651143302
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.045093854980761364,
+        "n_above_hurdle": 793,
+        "mean_ret_above_hurdle_net": 0.0002159917106068351
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.017960821826217433,
+        "n_above_hurdle": 1507,
+        "mean_ret_above_hurdle_net": -0.0007718852294369034
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": -0.002875318724861521,
+        "n_above_hurdle": 799,
+        "mean_ret_above_hurdle_net": -0.0015942098208232933
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.029499265289996364,
+        "n_above_hurdle": 846,
+        "mean_ret_above_hurdle_net": -0.00319593767130425
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.006796703211715077,
+        "n_above_hurdle": 538,
+        "mean_ret_above_hurdle_net": -0.0023189816774766567
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.017452665828850612,
+        "n_above_hurdle": 86,
+        "mean_ret_above_hurdle_net": -0.000771145440161344
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": -0.04268339978819422,
+        "n_above_hurdle": 27,
+        "mean_ret_above_hurdle_net": -0.005803348828782296
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": 0.011476794632786502,
+        "n_above_hurdle": 21,
+        "mean_ret_above_hurdle_net": 0.0007840610964511248
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.051498051185639,
+        "n_above_hurdle": 45,
+        "mean_ret_above_hurdle_net": -0.0012627882110843405
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7238,
+        "ic": 0.034537968827950294,
+        "n_above_hurdle": 229,
+        "mean_ret_above_hurdle_net": -0.0017816809290449455
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 7009,
+    "net_mean_above_hurdle": -0.0007956231653342239,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|1h|h4": {
+    "mean_ic": 0.01674574621808553,
+    "ic_t": 2.7823439052030134,
+    "p_value": 0.008289101518806463,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.016934150223313054,
+        "n_above_hurdle": 285,
+        "mean_ret_above_hurdle_net": 0.0010616356417738997
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.0016195197161796289,
+        "n_above_hurdle": 233,
+        "mean_ret_above_hurdle_net": 0.0006005517282817968
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.06709171121024873,
+        "n_above_hurdle": 458,
+        "mean_ret_above_hurdle_net": -0.0001925957194723986
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.03306778466699906,
+        "n_above_hurdle": 290,
+        "mean_ret_above_hurdle_net": 0.00042929442548389875
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.020078891019215523,
+        "n_above_hurdle": 1138,
+        "mean_ret_above_hurdle_net": -1.4885117499925226e-05
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": -4.790649312174649e-05,
+        "n_above_hurdle": 253,
+        "mean_ret_above_hurdle_net": 0.0008712129987682839
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.03680541464432756,
+        "n_above_hurdle": 450,
+        "mean_ret_above_hurdle_net": 9.497118248354749e-05
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.03414103016577234,
+        "n_above_hurdle": 261,
+        "mean_ret_above_hurdle_net": -3.428426110485506e-05
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.009670279423230316,
+        "n_above_hurdle": 52,
+        "mean_ret_above_hurdle_net": -0.0031104465734092144
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": 0.0003792505083706728,
+        "n_above_hurdle": 130,
+        "mean_ret_above_hurdle_net": -0.004401372546288532
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.00631451428024959,
+        "n_above_hurdle": 153,
+        "mean_ret_above_hurdle_net": -0.001910513739087109
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.01798830753197482,
+        "n_above_hurdle": 391,
+        "mean_ret_above_hurdle_net": -0.001763937930725316
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7238,
+        "ic": 0.0056213413453121905,
+        "n_above_hurdle": 542,
+        "mean_ret_above_hurdle_net": -0.0033706601142516183
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 4636,
+    "net_mean_above_hurdle": -0.000609745480660744,
+    "code": "d9753774b8e8"
+  },
+  "ridge|1h|h8": {
+    "mean_ic": 0.03601257956108144,
+    "ic_t": 3.3454154938601235,
+    "p_value": 0.0029146921950327087,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.07420634685952489,
+        "n_above_hurdle": 1996,
+        "mean_ret_above_hurdle_net": 0.0012413552255681071
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.03814042484225488,
+        "n_above_hurdle": 1566,
+        "mean_ret_above_hurdle_net": -0.0009471660457463149
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.10683731586544265,
+        "n_above_hurdle": 1769,
+        "mean_ret_above_hurdle_net": 0.002623660276090764
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.06370019135490967,
+        "n_above_hurdle": 2303,
+        "mean_ret_above_hurdle_net": 0.0013920440312765294
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.030821909211773364,
+        "n_above_hurdle": 2477,
+        "mean_ret_above_hurdle_net": 0.0007258320742247436
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.012537126796514236,
+        "n_above_hurdle": 2267,
+        "mean_ret_above_hurdle_net": -0.002170192309877064
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.07028449177820952,
+        "n_above_hurdle": 2234,
+        "mean_ret_above_hurdle_net": -0.002793847404534242
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.0016343370745412313,
+        "n_above_hurdle": 1458,
+        "mean_ret_above_hurdle_net": -0.002641776674187099
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.00955988433740787,
+        "n_above_hurdle": 315,
+        "mean_ret_above_hurdle_net": -0.00065315885336661
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": -0.021094292811858012,
+        "n_above_hurdle": 303,
+        "mean_ret_above_hurdle_net": -0.004606582182344071
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.007461071064703534,
+        "n_above_hurdle": 343,
+        "mean_ret_above_hurdle_net": -0.001957283380160233
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.05110303782081354,
+        "n_above_hurdle": 510,
+        "mean_ret_above_hurdle_net": 0.0017300616844007936
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7230,
+        "ic": 0.05701360090404415,
+        "n_above_hurdle": 911,
+        "mean_ret_above_hurdle_net": 0.00036029212039682913
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 18452,
+    "net_mean_above_hurdle": -0.00029459245800081613,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|1h|h8": {
+    "mean_ic": 0.028260174830039078,
+    "ic_t": 3.3652259961690882,
+    "p_value": 0.002809803377569864,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.013178144755079894,
+        "n_above_hurdle": 852,
+        "mean_ret_above_hurdle_net": -0.0018069200359502437
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.02035917337933232,
+        "n_above_hurdle": 614,
+        "mean_ret_above_hurdle_net": 0.0006204413754689257
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.06559289879156278,
+        "n_above_hurdle": 1107,
+        "mean_ret_above_hurdle_net": 0.00031160187197124684
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.043953024002394585,
+        "n_above_hurdle": 787,
+        "mean_ret_above_hurdle_net": 0.002378445065557941
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.04955446038175054,
+        "n_above_hurdle": 1928,
+        "mean_ret_above_hurdle_net": 0.002190399950331893
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.024303569111792885,
+        "n_above_hurdle": 803,
+        "mean_ret_above_hurdle_net": -0.0001766120227571057
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.08445622910184834,
+        "n_above_hurdle": 1461,
+        "mean_ret_above_hurdle_net": -0.00046752559228374494
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.0342109921055161,
+        "n_above_hurdle": 638,
+        "mean_ret_above_hurdle_net": 0.0010554891285918019
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.02519494703693966,
+        "n_above_hurdle": 140,
+        "mean_ret_above_hurdle_net": 0.001947665631028171
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": 0.027697523023711864,
+        "n_above_hurdle": 454,
+        "mean_ret_above_hurdle_net": -0.0016992966324239163
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.018762636363668622,
+        "n_above_hurdle": 440,
+        "mean_ret_above_hurdle_net": -0.0034876097845194173
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.01168763271826475,
+        "n_above_hurdle": 638,
+        "mean_ret_above_hurdle_net": -0.0016101136677463563
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7230,
+        "ic": 0.036346208819862294,
+        "n_above_hurdle": 863,
+        "mean_ret_above_hurdle_net": -0.0031958001718058724
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 10725,
+    "net_mean_above_hurdle": -6.421728296505048e-05,
+    "code": "d9753774b8e8"
+  },
+  "ridge|1h|h16": {
+    "mean_ic": 0.0376273995143698,
+    "ic_t": 2.762372380019189,
+    "p_value": 0.008601684877390547,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": 0.03972057488092065,
+        "n_above_hurdle": 2420,
+        "mean_ret_above_hurdle_net": 0.0033775727152034413
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": -0.005059524459555337,
+        "n_above_hurdle": 1849,
+        "mean_ret_above_hurdle_net": -0.0033711227510234867
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.08164504912031383,
+        "n_above_hurdle": 2211,
+        "mean_ret_above_hurdle_net": 0.004897812725715171
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.05448709642766466,
+        "n_above_hurdle": 2836,
+        "mean_ret_above_hurdle_net": 0.0030370224245646997
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.058230744866377124,
+        "n_above_hurdle": 2717,
+        "mean_ret_above_hurdle_net": 0.00309811499572148
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.041670579341483965,
+        "n_above_hurdle": 3598,
+        "mean_ret_above_hurdle_net": -0.0002745507713658689
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.11973565763256122,
+        "n_above_hurdle": 3528,
+        "mean_ret_above_hurdle_net": -0.003564806081236
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.004676019811383355,
+        "n_above_hurdle": 2604,
+        "mean_ret_above_hurdle_net": -0.003432707663783076
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": -0.03481004720321615,
+        "n_above_hurdle": 632,
+        "mean_ret_above_hurdle_net": 0.0015327615447740164
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": -0.02055583878243305,
+        "n_above_hurdle": 646,
+        "mean_ret_above_hurdle_net": -0.00402044119409989
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.007865883423666908,
+        "n_above_hurdle": 935,
+        "mean_ret_above_hurdle_net": -0.0011813747074041407
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.04285274486454517,
+        "n_above_hurdle": 1692,
+        "mean_ret_above_hurdle_net": 0.000750954573059957
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7214,
+        "ic": 0.11442902061042898,
+        "n_above_hurdle": 2124,
+        "mean_ret_above_hurdle_net": 0.0015027289811583178
+      }
+    ],
+    "share_positive_ic": 0.6923076923076923,
+    "rows_above_cost_hurdle": 27792,
+    "net_mean_above_hurdle": 0.00032477850175461465,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|1h|h16": {
+    "mean_ic": 0.04537976996957131,
+    "ic_t": 4.491627054093459,
+    "p_value": 0.0003686633552604235,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 8656,
+        "ic": -0.003059591156990397,
+        "n_above_hurdle": 2270,
+        "mean_ret_above_hurdle_net": 0.001606566071203866
+      },
+      {
+        "block": "2019-07-01",
+        "n": 8808,
+        "ic": 0.031358772298493286,
+        "n_above_hurdle": 1418,
+        "mean_ret_above_hurdle_net": -0.001473745196369233
+      },
+      {
+        "block": "2020-01-01",
+        "n": 8712,
+        "ic": 0.06087480885316962,
+        "n_above_hurdle": 2302,
+        "mean_ret_above_hurdle_net": 0.00028048475320493864
+      },
+      {
+        "block": "2020-07-01",
+        "n": 8820,
+        "ic": 0.0405336515546804,
+        "n_above_hurdle": 1981,
+        "mean_ret_above_hurdle_net": 0.0038059118415843807
+      },
+      {
+        "block": "2021-01-01",
+        "n": 8674,
+        "ic": 0.07865613273864115,
+        "n_above_hurdle": 3280,
+        "mean_ret_above_hurdle_net": 0.0026324970496463436
+      },
+      {
+        "block": "2021-07-01",
+        "n": 8820,
+        "ic": 0.059718744218575856,
+        "n_above_hurdle": 3087,
+        "mean_ret_above_hurdle_net": 0.0009643894460467147
+      },
+      {
+        "block": "2022-01-01",
+        "n": 8688,
+        "ic": 0.11385690138061169,
+        "n_above_hurdle": 4539,
+        "mean_ret_above_hurdle_net": -0.004952265146922124
+      },
+      {
+        "block": "2022-07-01",
+        "n": 8832,
+        "ic": 0.05466784417545182,
+        "n_above_hurdle": 1998,
+        "mean_ret_above_hurdle_net": 0.00047887605080464265
+      },
+      {
+        "block": "2023-01-01",
+        "n": 8686,
+        "ic": 0.01501489423025499,
+        "n_above_hurdle": 476,
+        "mean_ret_above_hurdle_net": 0.003751937763170574
+      },
+      {
+        "block": "2023-07-01",
+        "n": 8832,
+        "ic": 0.029832195894413844,
+        "n_above_hurdle": 986,
+        "mean_ret_above_hurdle_net": 0.00013889408996622596
+      },
+      {
+        "block": "2024-01-01",
+        "n": 8736,
+        "ic": -0.023002654580717333,
+        "n_above_hurdle": 1042,
+        "mean_ret_above_hurdle_net": -0.0010655113155558253
+      },
+      {
+        "block": "2024-07-01",
+        "n": 8832,
+        "ic": 0.05233431042516512,
+        "n_above_hurdle": 1366,
+        "mean_ret_above_hurdle_net": 0.0002949786183154687
+      },
+      {
+        "block": "2025-01-01",
+        "n": 7214,
+        "ic": 0.07915099957267704,
+        "n_above_hurdle": 1624,
+        "mean_ret_above_hurdle_net": 0.00019769085953638688
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 26369,
+    "net_mean_above_hurdle": 5.1918724613172504e-05,
+    "code": "d9753774b8e8"
+  },
+  "ridge|4h|h1": {
+    "mean_ic": 0.031545949376257994,
+    "ic_t": 3.9258628751890186,
+    "p_value": 0.001006835303222764,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.025468708700085437,
+        "n_above_hurdle": 403,
+        "mean_ret_above_hurdle_net": -0.001118844063074231
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": 0.0241655758518452,
+        "n_above_hurdle": 223,
+        "mean_ret_above_hurdle_net": -0.0009394181993798495
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.07429934415174763,
+        "n_above_hurdle": 138,
+        "mean_ret_above_hurdle_net": 0.00482487780542295
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.0426957245029808,
+        "n_above_hurdle": 230,
+        "mean_ret_above_hurdle_net": -0.0007370074446737956
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": 0.048485816122038145,
+        "n_above_hurdle": 254,
+        "mean_ret_above_hurdle_net": 0.0017547212767599785
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.057149566798398534,
+        "n_above_hurdle": 156,
+        "mean_ret_above_hurdle_net": 0.00017813209728881688
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.037017868557546296,
+        "n_above_hurdle": 336,
+        "mean_ret_above_hurdle_net": -0.0039424023019898015
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": 0.010424088692865078,
+        "n_above_hurdle": 127,
+        "mean_ret_above_hurdle_net": 4.090206794440552e-05
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": -0.034279457901494025,
+        "n_above_hurdle": 30,
+        "mean_ret_above_hurdle_net": -0.0024033835589506816
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.0024740326383640627,
+        "n_above_hurdle": 0,
+        "mean_ret_above_hurdle_net": null
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.013010217637297495,
+        "n_above_hurdle": 2,
+        "mean_ret_above_hurdle_net": 0.016830292008410762
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.058225179896426366,
+        "n_above_hurdle": 64,
+        "mean_ret_above_hurdle_net": 0.0023117519858244827
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1808,
+        "ic": 0.050960676243252984,
+        "n_above_hurdle": 131,
+        "mean_ret_above_hurdle_net": -0.0011058172935938728
+      }
+    ],
+    "share_positive_ic": 0.9230769230769231,
+    "rows_above_cost_hurdle": 2094,
+    "net_mean_above_hurdle": -0.0004992257170451293,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|4h|h1": {
+    "mean_ic": 0.03373974897908009,
+    "ic_t": 5.3970448840396505,
+    "p_value": 8.042550513698288e-05,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.04377854790364533,
+        "n_above_hurdle": 188,
+        "mean_ret_above_hurdle_net": -0.00026464683882323646
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": 0.018638031424551782,
+        "n_above_hurdle": 115,
+        "mean_ret_above_hurdle_net": -0.0012434588126521429
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.06580295173952791,
+        "n_above_hurdle": 261,
+        "mean_ret_above_hurdle_net": -0.0005307888966103354
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.035492660516764876,
+        "n_above_hurdle": 148,
+        "mean_ret_above_hurdle_net": -0.0013071920935342444
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": 0.02681443569023604,
+        "n_above_hurdle": 358,
+        "mean_ret_above_hurdle_net": 8.989035740130259e-05
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": -0.004093561769709042,
+        "n_above_hurdle": 157,
+        "mean_ret_above_hurdle_net": -0.0015989800771951434
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.029381180477317945,
+        "n_above_hurdle": 275,
+        "mean_ret_above_hurdle_net": -0.003055987495771779
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": 0.05669915642114115,
+        "n_above_hurdle": 196,
+        "mean_ret_above_hurdle_net": 0.001043184354350627
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": 0.062359831712492875,
+        "n_above_hurdle": 32,
+        "mean_ret_above_hurdle_net": -0.0017249602357202426
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.02833380315980886,
+        "n_above_hurdle": 71,
+        "mean_ret_above_hurdle_net": -0.0024678065472907964
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.021059982023620135,
+        "n_above_hurdle": 73,
+        "mean_ret_above_hurdle_net": -0.0006636799055119613
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": -0.0012505033284759513,
+        "n_above_hurdle": 160,
+        "mean_ret_above_hurdle_net": -0.002916752481711659
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1808,
+        "ic": 0.05560022075711915,
+        "n_above_hurdle": 275,
+        "mean_ret_above_hurdle_net": -0.0023112508825911754
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 2309,
+    "net_mean_above_hurdle": -0.0011956168334153851,
+    "code": "d9753774b8e8"
+  },
+  "ridge|4h|h4": {
+    "mean_ic": 0.025459783872883536,
+    "ic_t": 1.818361387470952,
+    "p_value": 0.047020328799606936,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.026670782547214382,
+        "n_above_hurdle": 754,
+        "mean_ret_above_hurdle_net": 0.0024685940656833444
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": 0.040449160491293684,
+        "n_above_hurdle": 490,
+        "mean_ret_above_hurdle_net": -0.0026500000208153
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.07018175444449998,
+        "n_above_hurdle": 682,
+        "mean_ret_above_hurdle_net": 0.004016459987037236
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.06877408905717095,
+        "n_above_hurdle": 815,
+        "mean_ret_above_hurdle_net": 0.0017409014140454641
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": -0.008602335569760805,
+        "n_above_hurdle": 559,
+        "mean_ret_above_hurdle_net": 0.0015382607058022938
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.011379216652115685,
+        "n_above_hurdle": 729,
+        "mean_ret_above_hurdle_net": -0.0017329184802209157
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.03767264364069904,
+        "n_above_hurdle": 1007,
+        "mean_ret_above_hurdle_net": -0.006338918902832992
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": -0.05679557028847557,
+        "n_above_hurdle": 633,
+        "mean_ret_above_hurdle_net": -0.005223673050484759
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": -0.06990544763732096,
+        "n_above_hurdle": 144,
+        "mean_ret_above_hurdle_net": -0.001003410659854878
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.016814193230280043,
+        "n_above_hurdle": 147,
+        "mean_ret_above_hurdle_net": 0.0006162250487587351
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.013765943607311948,
+        "n_above_hurdle": 242,
+        "mean_ret_above_hurdle_net": 0.0025563188173024247
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.07454422258191841,
+        "n_above_hurdle": 747,
+        "mean_ret_above_hurdle_net": -0.0007456811960600807
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1802,
+        "ic": 0.10602853759053917,
+        "n_above_hurdle": 623,
+        "mean_ret_above_hurdle_net": 0.0004577248015981577
+      }
+    ],
+    "share_positive_ic": 0.7692307692307693,
+    "rows_above_cost_hurdle": 7572,
+    "net_mean_above_hurdle": -0.0006708325588801714,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|4h|h4": {
+    "mean_ic": 0.042733221995478084,
+    "ic_t": 3.240251831615143,
+    "p_value": 0.003541664357801233,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.040067554246376744,
+        "n_above_hurdle": 631,
+        "mean_ret_above_hurdle_net": 0.0007690969137386502
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": 0.02388301072277051,
+        "n_above_hurdle": 601,
+        "mean_ret_above_hurdle_net": -0.002460269223364917
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.07819621998190843,
+        "n_above_hurdle": 591,
+        "mean_ret_above_hurdle_net": 0.00270041499113395
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.019108402678569607,
+        "n_above_hurdle": 587,
+        "mean_ret_above_hurdle_net": 0.0026777222390512324
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": 0.018055241897150073,
+        "n_above_hurdle": 923,
+        "mean_ret_above_hurdle_net": 0.0007111927359366469
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.054255562000051834,
+        "n_above_hurdle": 781,
+        "mean_ret_above_hurdle_net": 0.0012298597891283293
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.06076415099640604,
+        "n_above_hurdle": 796,
+        "mean_ret_above_hurdle_net": -0.004806744560330111
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": -0.02130915175826688,
+        "n_above_hurdle": 556,
+        "mean_ret_above_hurdle_net": -0.003212999041286315
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": 0.07921946986874091,
+        "n_above_hurdle": 132,
+        "mean_ret_above_hurdle_net": 0.003604896417398539
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.024533247975767496,
+        "n_above_hurdle": 538,
+        "mean_ret_above_hurdle_net": 0.0002593950151704035
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": -0.02064083759875816,
+        "n_above_hurdle": 361,
+        "mean_ret_above_hurdle_net": -0.001875361774608139
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.037984592415924806,
+        "n_above_hurdle": 652,
+        "mean_ret_above_hurdle_net": -0.000987612125344013
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1802,
+        "ic": 0.16141442251457377,
+        "n_above_hurdle": 662,
+        "mean_ret_above_hurdle_net": 0.0021923461066341073
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 7811,
+    "net_mean_above_hurdle": -0.00013767672788336568,
+    "code": "d9753774b8e8"
+  },
+  "ridge|4h|h8": {
+    "mean_ic": 0.01786500413971198,
+    "ic_t": 1.0027476072314683,
+    "p_value": 0.1678873276813767,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.011588933547539046,
+        "n_above_hurdle": 895,
+        "mean_ret_above_hurdle_net": 0.00676485485460323
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": -0.012043732758670227,
+        "n_above_hurdle": 615,
+        "mean_ret_above_hurdle_net": -0.006085847313578401
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.05300391533747391,
+        "n_above_hurdle": 755,
+        "mean_ret_above_hurdle_net": 0.003437508166155453
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.038887079349449405,
+        "n_above_hurdle": 910,
+        "mean_ret_above_hurdle_net": 0.007189322431981626
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": -0.002732270467140127,
+        "n_above_hurdle": 815,
+        "mean_ret_above_hurdle_net": 0.0015638241245368393
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": -0.00517630602920695,
+        "n_above_hurdle": 978,
+        "mean_ret_above_hurdle_net": -0.0018368447385454067
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.04032834151355502,
+        "n_above_hurdle": 1349,
+        "mean_ret_above_hurdle_net": -0.008948394873380151
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": -0.10999242390927778,
+        "n_above_hurdle": 810,
+        "mean_ret_above_hurdle_net": -0.009108179622290786
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": -0.09419278862556132,
+        "n_above_hurdle": 179,
+        "mean_ret_above_hurdle_net": 0.002443369045032071
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.07671066200406276,
+        "n_above_hurdle": 350,
+        "mean_ret_above_hurdle_net": 0.00032777860844063677
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.047707104833893794,
+        "n_above_hurdle": 357,
+        "mean_ret_above_hurdle_net": 0.002292861535699202
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.07717960660476832,
+        "n_above_hurdle": 1109,
+        "mean_ret_above_hurdle_net": -0.0003319952292800319
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1794,
+        "ic": 0.11097693241536988,
+        "n_above_hurdle": 844,
+        "mean_ret_above_hurdle_net": -0.0018255638132157917
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 9966,
+    "net_mean_above_hurdle": -0.0009090806765845403,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|4h|h8": {
+    "mean_ic": 0.024468340937173903,
+    "ic_t": 1.678615960752491,
+    "p_value": 0.05952786891869821,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": -0.024622642109454987,
+        "n_above_hurdle": 945,
+        "mean_ret_above_hurdle_net": 0.0034398592970166595
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": -0.06278062240146776,
+        "n_above_hurdle": 821,
+        "mean_ret_above_hurdle_net": -0.010409702795463858
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.006870362177779464,
+        "n_above_hurdle": 718,
+        "mean_ret_above_hurdle_net": -0.0009448801735972147
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.024892046340270646,
+        "n_above_hurdle": 775,
+        "mean_ret_above_hurdle_net": 0.006539670097214188
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": 0.0417554764049849,
+        "n_above_hurdle": 1025,
+        "mean_ret_above_hurdle_net": 0.004201604176984165
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.004678912035267235,
+        "n_above_hurdle": 1082,
+        "mean_ret_above_hurdle_net": 0.0007344031011103738
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.08513695193555752,
+        "n_above_hurdle": 1074,
+        "mean_ret_above_hurdle_net": -0.009025251080640655
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": 0.022341215803931287,
+        "n_above_hurdle": 915,
+        "mean_ret_above_hurdle_net": -0.0028490004409296877
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": 0.012519543782084424,
+        "n_above_hurdle": 310,
+        "mean_ret_above_hurdle_net": -0.0009984818251133213
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.008004316277760876,
+        "n_above_hurdle": 940,
+        "mean_ret_above_hurdle_net": -0.0010857431473597296
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.0237679883675616,
+        "n_above_hurdle": 546,
+        "mean_ret_above_hurdle_net": 0.00010110464596296484
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.017011026549789823,
+        "n_above_hurdle": 891,
+        "mean_ret_above_hurdle_net": -0.0002878995715210799
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1794,
+        "ic": 0.15851385701919568,
+        "n_above_hurdle": 798,
+        "mean_ret_above_hurdle_net": 0.0037015695731622755
+      }
+    ],
+    "share_positive_ic": 0.8461538461538461,
+    "rows_above_cost_hurdle": 10840,
+    "net_mean_above_hurdle": -0.0006164350564939766,
+    "code": "d9753774b8e8"
+  },
+  "ridge|4h|h16": {
+    "mean_ic": -0.002350530243240337,
+    "ic_t": -0.08368415617339035,
+    "p_value": 0.5326563113006393,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.02198197456051986,
+        "n_above_hurdle": 1008,
+        "mean_ret_above_hurdle_net": 0.014745660319493068
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": -0.10214922745349093,
+        "n_above_hurdle": 675,
+        "mean_ret_above_hurdle_net": -0.014774302756719575
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.048656541170761805,
+        "n_above_hurdle": 821,
+        "mean_ret_above_hurdle_net": 0.00953578336746063
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.06801443327262549,
+        "n_above_hurdle": 1035,
+        "mean_ret_above_hurdle_net": 0.019993563683362144
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": -0.06788815491425629,
+        "n_above_hurdle": 1009,
+        "mean_ret_above_hurdle_net": 0.003078040943593357
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.0011024667217730212,
+        "n_above_hurdle": 1241,
+        "mean_ret_above_hurdle_net": 0.0028909366107054794
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.11977695788955739,
+        "n_above_hurdle": 1416,
+        "mean_ret_above_hurdle_net": -0.014290664455802026
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": -0.19670211838471252,
+        "n_above_hurdle": 940,
+        "mean_ret_above_hurdle_net": -0.015453407805394313
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": -0.16529605911608522,
+        "n_above_hurdle": 273,
+        "mean_ret_above_hurdle_net": -0.0024364810407687264
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": 0.07866695949627958,
+        "n_above_hurdle": 426,
+        "mean_ret_above_hurdle_net": 0.003123914744286918
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.08564358874640844,
+        "n_above_hurdle": 564,
+        "mean_ret_above_hurdle_net": 0.012004826207670814
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": 0.08199021664374155,
+        "n_above_hurdle": 1346,
+        "mean_ret_above_hurdle_net": 0.0024023728306704255
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1778,
+        "ic": -0.004354471795246571,
+        "n_above_hurdle": 1007,
+        "mean_ret_above_hurdle_net": -0.004809312039763617
+      }
+    ],
+    "share_positive_ic": 0.6153846153846154,
+    "rows_above_cost_hurdle": 11761,
+    "net_mean_above_hurdle": 0.0009498993437476661,
+    "code": "d9753774b8e8"
+  },
+  "lightgbm|4h|h16": {
+    "mean_ic": 0.0010589704428248014,
+    "ic_t": 0.04512401004535581,
+    "p_value": 0.4823753417675818,
+    "blocks": [
+      {
+        "block": "2019-01-01",
+        "n": 2166,
+        "ic": 0.005202291556081812,
+        "n_above_hurdle": 956,
+        "mean_ret_above_hurdle_net": 0.011668795314042954
+      },
+      {
+        "block": "2019-07-01",
+        "n": 2206,
+        "ic": -0.12387364291939688,
+        "n_above_hurdle": 935,
+        "mean_ret_above_hurdle_net": -0.02001590074856205
+      },
+      {
+        "block": "2020-01-01",
+        "n": 2182,
+        "ic": 0.05810290086470024,
+        "n_above_hurdle": 821,
+        "mean_ret_above_hurdle_net": 0.007087690214961571
+      },
+      {
+        "block": "2020-07-01",
+        "n": 2208,
+        "ic": 0.01407278558045709,
+        "n_above_hurdle": 1066,
+        "mean_ret_above_hurdle_net": 0.014877322746477826
+      },
+      {
+        "block": "2021-01-01",
+        "n": 2172,
+        "ic": -0.039184115680484743,
+        "n_above_hurdle": 1016,
+        "mean_ret_above_hurdle_net": 8.861863883974233e-05
+      },
+      {
+        "block": "2021-07-01",
+        "n": 2208,
+        "ic": 0.10938861945329574,
+        "n_above_hurdle": 1356,
+        "mean_ret_above_hurdle_net": 0.010492868417241001
+      },
+      {
+        "block": "2022-01-01",
+        "n": 2172,
+        "ic": 0.07576851029979798,
+        "n_above_hurdle": 1392,
+        "mean_ret_above_hurdle_net": -0.018267533656927584
+      },
+      {
+        "block": "2022-07-01",
+        "n": 2208,
+        "ic": -0.10219097868453679,
+        "n_above_hurdle": 1043,
+        "mean_ret_above_hurdle_net": -0.011940790737366935
+      },
+      {
+        "block": "2023-01-01",
+        "n": 2172,
+        "ic": -0.07644299272187584,
+        "n_above_hurdle": 368,
+        "mean_ret_above_hurdle_net": -0.008780296780574303
+      },
+      {
+        "block": "2023-07-01",
+        "n": 2208,
+        "ic": -0.08744651408374546,
+        "n_above_hurdle": 1192,
+        "mean_ret_above_hurdle_net": -0.000659799366128277
+      },
+      {
+        "block": "2024-01-01",
+        "n": 2184,
+        "ic": 0.0338361732487325,
+        "n_above_hurdle": 555,
+        "mean_ret_above_hurdle_net": 0.007170781333422144
+      },
+      {
+        "block": "2024-07-01",
+        "n": 2208,
+        "ic": -0.003963144058513546,
+        "n_above_hurdle": 999,
+        "mean_ret_above_hurdle_net": 0.0017439275045986226
+      },
+      {
+        "block": "2025-01-01",
+        "n": 1778,
+        "ic": 0.1504967229022103,
+        "n_above_hurdle": 981,
+        "mean_ret_above_hurdle_net": 0.0018625045884240682
+      }
+    ],
+    "share_positive_ic": 0.5384615384615384,
+    "rows_above_cost_hurdle": 12680,
+    "net_mean_above_hurdle": -0.0004664124988499605,
+    "code": "d9753774b8e8"
+  }
+}

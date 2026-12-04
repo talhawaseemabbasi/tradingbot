@@ -106,9 +106,11 @@ def stage_families(force: bool) -> None:
     for tf in PROTO["data"]["strategy_timeframes"]:
         m = market(tf)
         adaptive_parts = []
+        all_cfgs: dict[str, Any] = {}
         for fam in FAMILIES:
             cid, gid = f"{fam}@{tf}", f"{fam}@{tf}+gated"
             cfgs = {c.key: c for c in grid(fam)}
+            all_cfgs.update(cfgs)
             cfg_trades = {}
             for key, cfg in cfgs.items():
                 p = CACHE / "configs" / f"{safe(key)}@{tf}.parquet"
@@ -141,7 +143,8 @@ def stage_families(force: bool) -> None:
         if force or not done(aid):
             parts = [p for p in adaptive_parts if len(p)]
             union = E.dedupe_overlaps(pd.concat(parts, ignore_index=True)) if parts else pd.DataFrame()
-            store(aid, "adaptive_regime_portfolio", tf, union, {"members": FAMILIES})
+            rnd_a = E.random_benchmark(m, union, all_cfgs, COST, RB["draws"], RB["seed"] + 2) if len(union) else np.array([])
+            store(aid, "adaptive_regime_portfolio", tf, union, {"members": FAMILIES, "random_means": rnd_a.tolist()})
 
 
 def stage_ml(force: bool) -> None:
@@ -227,6 +230,23 @@ def all_results() -> list[dict[str, Any]]:
     return rs
 
 
+def meta_random_means(r: dict[str, Any], draws: int = 200, seed: int = 5) -> list[float]:
+    """Benchmark for meta-labelling: accept the same NUMBER of candidates per block at random."""
+    acc_p = CACHE / "trades" / f"{safe(r['id'])}.parquet"
+    unf_p = CACHE / "trades" / f"{safe('F2_unfiltered@' + r['tf'])}.parquet"
+    if not acc_p.exists() or not unf_p.exists():
+        return []
+    acc, unf = pd.read_parquet(acc_p), pd.read_parquet(unf_p)
+    rng = np.random.default_rng(seed)
+    counts = acc.groupby("block").size()
+    pools = {b: unf.loc[unf["block"] == b, "r"].to_numpy() for b in counts.index}
+    out = []
+    for _ in range(draws):
+        parts = [rng.choice(pools[b], size=min(n, len(pools[b])), replace=False) for b, n in counts.items() if len(pools[b])]
+        out.append(float(np.concatenate(parts).mean()) if parts else float("nan"))
+    return out
+
+
 def classify(r: dict[str, Any], adj_p: float | None, dsr: dict[str, Any], g: dict[str, Any], improves: bool | None) -> dict[str, Any]:
     m = r["metrics"]
     n = m.get("trades", 0)
@@ -241,7 +261,7 @@ def classify(r: dict[str, Any], adj_p: float | None, dsr: dict[str, Any], g: dic
     rnd = np.array(r.get("random_means") or [], dtype=float)
     from trademind.research.stats_v2 import random_benchmark_p
     rp = random_benchmark_p(m.get("expectancy_r") or -1, rnd) if len(rnd) else None
-    checks["beats_random_entries"] = rp is not None and rp < g["random_benchmark_p"]
+    checks["beats_random_entries"] = None if rp is None else bool(rp < g["random_benchmark_p"])
     blocks = [b for b in (m.get("by_block") or {}).values() if b["trades"] > 0]
     share = np.mean([b["net"] > 0 for b in blocks]) if blocks else 0.0
     checks["block_stability"] = share >= g["min_positive_block_share"]
@@ -252,12 +272,15 @@ def classify(r: dict[str, Any], adj_p: float | None, dsr: dict[str, Any], g: dic
     checks["deflated_sharpe"] = (dsr.get("dsr_prob") or 0) >= g["min_deflated_sharpe_prob"]
     if improves is not None:
         checks["ml_improves_on_same_candidates"] = improves
-    if all(checks.values()):
+    clear_loss = boot.get("ci_hi") is not None and boot["ci_hi"] < 0
+    if all(v is True for v in checks.values()):
         status = "DEV_PASS"
     elif not enough:
-        status = "FAIL" if (boot.get("ci_hi") is not None and boot["ci_hi"] < 0) else "INCONCLUSIVE"
-    else:
+        status = "FAIL" if clear_loss else "INCONCLUSIVE"
+    elif any(v is False for v in checks.values()):
         status = "FAIL"
+    else:
+        status = "INCONCLUSIVE"  # only un-evaluable checks remain
     return {"status": status, "checks": checks, "holm_p": adj_p, "random_p": rp, "positive_block_share": float(share),
             "dsr": dsr}
 
@@ -267,8 +290,12 @@ def stage_gates(force: bool) -> None:
     rs = [r for r in all_results() if r["kind"] != "benchmark_fixed_rule"]
     raw_p = {r["id"]: (r["metrics"].get("bootstrap") or {}).get("p_value") for r in rs}
     adj = holm(raw_p)
-    trial_sr = [json.loads(p.read_text()).get("trade_sharpe") for p in (CACHE / "config_stats").glob("*.json")]
-    trial_sr = [s for s in trial_sr if s is not None] + [r["metrics"].get("trade_sharpe") for r in rs if r["metrics"].get("trade_sharpe") is not None]
+    # Dispersion of Sharpe estimates across trials, using only trials with >= 30 trades: Sharpe ratios of
+    # 1-5-trade configurations are noise and would inflate SR0 (correction #7 in reports/PROTOCOL_CHANGES.md).
+    cfg_stats = [json.loads(p.read_text()) for p in (CACHE / "config_stats").glob("*.json")]
+    trial_sr = [c["trade_sharpe"] for c in cfg_stats if c.get("trade_sharpe") is not None and (c.get("trades") or 0) >= 30]
+    trial_sr += [r["metrics"]["trade_sharpe"] for r in rs
+                 if r["metrics"].get("trade_sharpe") is not None and (r["metrics"].get("trades") or 0) >= 30]
     n_trials = len(list((CACHE / "config_stats").glob("*.json"))) + len(rs)
     by_id = {r["id"]: r for r in rs}
     out = {"generated_at": E.now(), "code": CODE, "protocol": "config/research_v2.json", "n_candidates_tested": len(rs),
@@ -277,6 +304,8 @@ def stage_gates(force: bool) -> None:
         trades_p = CACHE / "trades" / f"{safe(r['id'])}.parquet"
         x = pd.read_parquet(trades_p)["r"].to_numpy() if trades_p.exists() else np.array([])
         dsr = deflated_sharpe(x, trial_sr, n_trials) if len(x) > 2 else {"dsr_prob": None}
+        if r["kind"] == "ml_meta_labelling" and not r.get("random_means"):
+            r["random_means"] = meta_random_means(r)
         improves = None
         if r["kind"] == "ml_meta_labelling":
             base = by_id.get(f"F2_unfiltered@{r['tf']}")
@@ -329,6 +358,50 @@ def stage_stress(force: bool) -> None:
     print(f"  stress: {list(out['candidates'])}", flush=True)
 
 
+def stage_features(force: bool) -> None:
+    """DIAGNOSTIC (not a strategy candidate): feature importance, stability, correlation and group ablation for the
+    LightGBM meta-labelling model on 15m (the timeframe with the most candidate trades)."""
+    from trademind.research.features_v2 import FEATURE_GROUPS
+
+    out_p = OUT / "feature_analysis.json"
+    if out_p.exists() and not force and json.loads(out_p.read_text()).get("code") == CODE:
+        return
+    m = market("15m")
+    cands = ML.meta_candidates(m, COST)
+    X = ML.meta_features(cands, m)
+    full = ML.run_meta(cands, X, "lightgbm", BLOCKS, EMB, WIN)
+    folds = [f for f in full["folds"] if f.get("status") == "ok"]
+    imp = pd.DataFrame([f["importances"] for f in folds]).fillna(0.0)
+    mean_imp = imp.mean().sort_values(ascending=False)
+    ranks = imp.rank(axis=1)
+    stab = ranks.T.corr(method="spearman").to_numpy()
+    stability = float(np.nanmean(stab[np.triu_indices_from(stab, k=1)])) if len(folds) > 1 else None
+    sample = X.iloc[: max(1, int(len(X) * 0.3))]  # earliest 30% only (training-era data) for correlation analysis
+    corr = sample[[c for c in X.columns if c.startswith("f_")]].rank().corr().abs()
+    pairs = [(a, b, float(corr.loc[a, b])) for i, a in enumerate(corr.columns) for b in corr.columns[i + 1:]
+             if corr.loc[a, b] > 0.9]
+
+    def summary(res: dict[str, Any]) -> dict[str, Any]:
+        ok = [f for f in res["folds"] if f.get("status") == "ok"]
+        acc = res["accepted"]
+        return {"mean_auc": float(np.nanmean([f["auc"] for f in ok if f.get("auc") is not None])) if ok else None,
+                "mean_brier_skill": float(np.mean([1 - f["brier"] / f["brier_climatology"] for f in ok])) if ok else None,
+                "accepted": int(len(acc)), "accepted_expectancy_r": float(acc["r"].mean()) if len(acc) else None}
+
+    ablation = {"full": summary(full)}
+    for grp, feats in FEATURE_GROUPS.items():
+        cols = [c for c in X.columns if c not in {f"f_{f}" for f in feats}]
+        ablation[f"without_{grp}"] = summary(ML.run_meta(cands, X[cols], "lightgbm", BLOCKS, EMB, WIN))
+    unf = full["unfiltered"]
+    E.save_json(out_p, {"code": CODE, "model": "lightgbm meta-labelling @15m", "folds": len(folds),
+                        "mean_importance": mean_imp.head(40).to_dict(), "importance_rank_stability_spearman": stability,
+                        "high_correlation_pairs_gt_0.9": pairs, "ablation": ablation,
+                        "unfiltered_expectancy_r": float(unf["r"].mean()) if len(unf) else None,
+                        "note": "Diagnostic only; no configuration derived from this analysis is a strategy candidate."})
+    log_experiment({"id": "FEATURES_diagnostic@15m", "kind": "feature_analysis", "status": "ok"})
+    print(f"  feature analysis: stability={stability}, {len(pairs)} highly correlated pairs", flush=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -353,7 +426,7 @@ def main() -> int:
         t0 = time.time()
         print(f"[{E.now()[11:19]}] stage {stage}", flush=True)
         {"families": stage_families, "ml": stage_ml, "signal": stage_signal, "benchmarks": stage_benchmarks,
-         "gates": stage_gates, "stress": stage_stress}[stage](a.force)
+         "gates": stage_gates, "stress": stage_stress, "features": stage_features}[stage](a.force)
         print(f"[{E.now()[11:19]}] stage {stage} done in {time.time() - t0:.0f}s", flush=True)
     return 0
 

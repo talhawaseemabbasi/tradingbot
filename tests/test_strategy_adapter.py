@@ -338,3 +338,24 @@ def test_analysis_wrappers_refuse_trading_runmodes(tmp_path: Path, runmode: RunM
         s.bot_start()
     # And production strategy paths never contain the wrappers.
     assert not list((ROOT / "user_data" / "strategies").glob("AnalysisWrappers*"))
+
+
+def test_shadow_only_bot_never_enters(tmp_path: Path) -> None:
+    cfg_extra = {"shadow_only": True}
+    s = make(tmp_path)
+    s.tm_cfg.update(cfg_extra)
+    s._process_blocks = []
+    s._self_check()
+    assert any("shadow_only" in b for b in s._process_blocks)
+    assert stake(s) == 0.0 and confirm(s, 0.0005) is False
+
+
+def test_exchange_connectivity_loss_is_recorded_once(tmp_path: Path) -> None:
+    s = make(tmp_path)
+    s.dp.orderbook_ok = False
+    stake(s)
+    stake(s)
+    s.dp.orderbook_ok = True
+    stake(s)
+    kinds = [r["kind"] for r in s.risk.store.query("SELECT kind FROM events ORDER BY id")]
+    assert kinds.count("exchange_connectivity") == 1 and "exchange_connectivity_restored" in kinds

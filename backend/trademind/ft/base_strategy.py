@@ -121,8 +121,12 @@ class TradeMindBaseStrategy(IStrategy):
         )
         self._process_blocks: list[str] = []
         self._last_summary_day: str | None = None
+        self._api_ok_last = True
         self._self_check()
         logger.info("TradeMind %s started in %s mode (state: %s)", type(self).__name__, self.tm_runmode, state_dir)
+        if self.notifier is not None:
+            self.notifier.send("bot_started", f"{type(self).__name__} started ({self.tm_runmode})",
+                               {"entry_blocks": "; ".join(self._process_blocks) or "none"})
 
     def _self_check(self) -> None:
         """Configuration consistency; any problem blocks entries for this process (fail closed)."""
@@ -146,10 +150,12 @@ class TradeMindBaseStrategy(IStrategy):
         mot = self.config.get("max_open_trades", 0)
         if mot is None or mot < 0 or mot > self.risk_cfg.max_open_trades:
             problems.append("max_open_trades must be within risk.max_open_trades")
+        if self.tm_cfg.get("shadow_only"):
+            problems.append("shadow_only: this bot evaluates/retrains but never opens positions by design")
         if self.tm_runmode == "live":
             from trademind.live_guard import verify_and_consume_activation
 
-            ok, msg = verify_and_consume_activation(self.tm_state_dir, self.config)
+            ok, msg = verify_and_consume_activation(self.tm_state_dir, self.config, root=Path.cwd())
             if not ok:
                 problems.append(f"live activation: {msg}")
         for p in problems:
@@ -233,9 +239,16 @@ class TradeMindBaseStrategy(IStrategy):
             mid = (bid + ask) / 2
             if not (bid > 0 and ask >= bid):
                 return None, False
+            if not getattr(self, "_api_ok_last", True):
+                self._api_ok_last = True
+                self.risk._event(datetime.now(UTC), "info", "exchange_connectivity_restored", pair)
             return (ask - bid) / mid, True
         except Exception as exc:
             logger.warning("orderbook fetch failed for %s: %s", pair, type(exc).__name__)
+            if getattr(self, "_api_ok_last", True):
+                self._api_ok_last = False
+                self.risk._event(datetime.now(UTC), "warning", "exchange_connectivity",
+                                 f"orderbook fetch failed for {pair}: {type(exc).__name__}; entries blocked")
             return None, False
 
     def _market_context(self, pair: str, now: datetime, rate: float, entry_tag: str | None) -> MarketContext:

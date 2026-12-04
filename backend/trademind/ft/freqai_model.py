@@ -178,6 +178,7 @@ class TradeMindPurgedRegressor(BaseRegressionModel):
         }
         if not decision.promote:
             registry.record(pair, "rejected", payload)
+            self._notify("model_candidate_rejected", f"{pair}: {decision.reasons}")
             return None, f"{pair}: candidate rejected: {decision.reasons}"
 
         # Out-of-distribution bounds on the *transformed* fitting features.
@@ -192,6 +193,7 @@ class TradeMindPurgedRegressor(BaseRegressionModel):
         model.tm_approved = True
         model.tm_window_end = window_end.isoformat()
         registry.record(pair, "promoted", payload)
+        self._notify("model_promoted", f"{pair}: candidate promoted (eval IC {decision.candidate.get('ic') if decision.candidate else None})")
         self._store_incumbent(key, dk, {
             "model": model, "feature_pipeline": dk.feature_pipeline, "label_pipeline": dk.label_pipeline,
             "features": list(raw_eval_X.columns), "labels": list(dk.label_list), "window_end": window_end.isoformat(),
@@ -209,6 +211,19 @@ class TradeMindPurgedRegressor(BaseRegressionModel):
         p = pred_df.to_numpy()[:, 0].astype(float)
         mask = np.asarray(outliers).astype(bool)
         return evaluate_predictions(p[mask], y[mask], rules.entry_threshold)
+
+    def _notify(self, kind: str, msg: str) -> None:
+        if not self.live:
+            return
+        try:
+            from trademind.notify import Notifier
+
+            if not hasattr(self, "_tm_notifier"):
+                mode = (self.config.get("trademind") or {}).get("mode", "paper")
+                self._tm_notifier = Notifier(mode)
+            self._tm_notifier.send(kind, msg)
+        except Exception:
+            logger.exception("model notification failed")
 
     # ------------------------------------------------------------------ incumbents
     def _incumbent_path(self, key: tuple[str, str], dk: FreqaiDataKitchen) -> Path:

@@ -70,6 +70,7 @@ def write_data(datadir: Path, days: int = 200, start: str = "2023-11-01") -> Non
         df.to_feather(ex_dir / f"{stem}-15m.feather")
         resample(df, "1h").to_feather(ex_dir / f"{stem}-1h.feather")
         resample(df, "4h").to_feather(ex_dir / f"{stem}-4h.feather")
+        resample(df, "1D").to_feather(ex_dir / f"{stem}-1d.feather")
 
 
 def _fake_reload(self: Any, force: bool = False, *, load_leverage_tiers: bool = True) -> None:

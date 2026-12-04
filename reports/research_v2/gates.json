@@ -1,0 +1,1919 @@
+{
+  "generated_at": "2026-12-04T10:40:10.458440+00:00",
+  "code": "d9753774b8e8",
+  "protocol": "config/research_v2.json",
+  "n_candidates_tested": 71,
+  "n_trials_for_dsr": 263,
+  "period": [
+    "2019-01-01",
+    "2025-06-01"
+  ],
+  "candidates": {
+    "ADAPTIVE@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.38461538461538464,
+      "dsr": {
+        "sr": -0.020432170001248966,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.7667461260934558e-121
+      },
+      "kind": "adaptive_regime_portfolio",
+      "tf": "15m",
+      "trades": 1687,
+      "expectancy_r": -0.00016383686985347928
+    },
+    "ADAPTIVE@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.7611940298507462,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": -0.03805892666663688,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.0021675681062230437
+      },
+      "kind": "adaptive_regime_portfolio",
+      "tf": "1d",
+      "trades": 24,
+      "expectancy_r": -0.00018088821569211297
+    },
+    "ADAPTIVE@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.5747126436781609,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.5833333333333334,
+      "dsr": {
+        "sr": 0.11646471510551158,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 7.476456977344775e-40
+      },
+      "kind": "adaptive_regime_portfolio",
+      "tf": "1h",
+      "trades": 612,
+      "expectancy_r": 0.0013296254464604655
+    },
+    "ADAPTIVE@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.6121939030484758,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.9166666666666666,
+      "dsr": {
+        "sr": 0.1477185312540841,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.393958529581286e-21
+      },
+      "kind": "adaptive_regime_portfolio",
+      "tf": "4h",
+      "trades": 292,
+      "expectancy_r": 0.0013841995795335236
+    },
+    "A_trend@15m+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.2885572139303483,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.09058954719471904,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.7120237218019423e-13
+      },
+      "kind": "rules_regime_gated",
+      "tf": "15m",
+      "trades": 149,
+      "expectancy_r": -0.0005427209958916406
+    },
+    "A_trend@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.42786069651741293,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.10651006085809599,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.874700650147181e-21
+      },
+      "kind": "rules_walk_forward",
+      "tf": "15m",
+      "trades": 244,
+      "expectancy_r": -0.0006299481735551349
+    },
+    "A_trend@1d+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "A_trend@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "A_trend@1h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.3482587064676617,
+      "positive_block_share": 0.4,
+      "dsr": {
+        "sr": 0.03574512026432432,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 5.294132457897078e-12
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1h",
+      "trades": 145,
+      "expectancy_r": 0.00032687783541148646
+    },
+    "A_trend@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": true,
+        "beats_random_entries": false,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.06965174129353234,
+      "positive_block_share": 0.6666666666666666,
+      "dsr": {
+        "sr": 0.08386640787570418,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.457554871833204e-15
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1h",
+      "trades": 206,
+      "expectancy_r": 0.0007416452487576597
+    },
+    "A_trend@4h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.6666666666666666,
+      "dsr": {
+        "sr": 0.376483084263421,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.24669649528541254
+      },
+      "kind": "rules_regime_gated",
+      "tf": "4h",
+      "trades": 8,
+      "expectancy_r": 0.011249449081888867
+    },
+    "A_trend@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": 0.024875621890547265,
+      "positive_block_share": 0.6666666666666666,
+      "dsr": {
+        "sr": 0.2724205445756866,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.10410579003636755
+      },
+      "kind": "rules_walk_forward",
+      "tf": "4h",
+      "trades": 11,
+      "expectancy_r": 0.00708551698170403
+    },
+    "B_mean_reversion@15m+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": 0.9104477611940298,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.5676265883634708,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.09046440020283286
+      },
+      "kind": "rules_regime_gated",
+      "tf": "15m",
+      "trades": 3,
+      "expectancy_r": -0.002539646493074837
+    },
+    "B_mean_reversion@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.6318407960199005,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.36547870522033193,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.4331112147282814e-07
+      },
+      "kind": "rules_walk_forward",
+      "tf": "15m",
+      "trades": 29,
+      "expectancy_r": -0.0013059336256193706
+    },
+    "B_mean_reversion@1d+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "B_mean_reversion@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "B_mean_reversion@1h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1h",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "B_mean_reversion@1h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1h",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "B_mean_reversion@4h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "4h",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "B_mean_reversion@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "4h",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "C_breakout@15m+gated": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.4166666666666667,
+      "dsr": {
+        "sr": -0.008330821019438623,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.722484545255643e-107
+      },
+      "kind": "rules_regime_gated",
+      "tf": "15m",
+      "trades": 1491,
+      "expectancy_r": -6.924353822150986e-05
+    },
+    "C_breakout@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.4166666666666667,
+      "dsr": {
+        "sr": 0.001992727439173541,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.7468217467212736e-127
+      },
+      "kind": "rules_walk_forward",
+      "tf": "15m",
+      "trades": 1781,
+      "expectancy_r": 1.711264954196786e-05
+    },
+    "C_breakout@1d+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "C_breakout@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "C_breakout@1h+gated": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": false,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.10794602698650674,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.75,
+      "dsr": {
+        "sr": 0.15680271429333356,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.352911796842843e-28
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1h",
+      "trades": 460,
+      "expectancy_r": 0.0020817555838989073
+    },
+    "C_breakout@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": false,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.08245877061469264,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.7692307692307693,
+      "dsr": {
+        "sr": 0.15584786927879984,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.3409428748676667e-33
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1h",
+      "trades": 541,
+      "expectancy_r": 0.0020086632180148227
+    },
+    "C_breakout@4h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.671664167916042,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.7777777777777778,
+      "dsr": {
+        "sr": 0.23014438611186824,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.3918509589273348e-06
+      },
+      "kind": "rules_regime_gated",
+      "tf": "4h",
+      "trades": 92,
+      "expectancy_r": 0.0025739900671564796
+    },
+    "C_breakout@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.10794602698650674,
+      "random_p": 0.029850746268656716,
+      "positive_block_share": 0.75,
+      "dsr": {
+        "sr": 0.23944072700153626,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.5854267901330277e-08
+      },
+      "kind": "rules_walk_forward",
+      "tf": "4h",
+      "trades": 149,
+      "expectancy_r": 0.002804865371460661
+    },
+    "D_momentum@15m+gated": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.6666666666666666,
+      "dsr": {
+        "sr": 0.019913179674029557,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 7.680624931953672e-33
+      },
+      "kind": "rules_regime_gated",
+      "tf": "15m",
+      "trades": 456,
+      "expectancy_r": 0.00011630087737662707
+    },
+    "D_momentum@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": 0.042662201629456074,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.677080663396323e-51
+      },
+      "kind": "rules_walk_forward",
+      "tf": "15m",
+      "trades": 707,
+      "expectancy_r": 0.0002774457741574124
+    },
+    "D_momentum@1d+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.7860696517412935,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": -0.03805892666663688,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.0021675681062230437
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1d",
+      "trades": 24,
+      "expectancy_r": -0.00018088821569211297
+    },
+    "D_momentum@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.5771144278606966,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": 0.03925359126358932,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.004193243379649675
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1d",
+      "trades": 25,
+      "expectancy_r": 0.00019713281375803866
+    },
+    "D_momentum@1h+gated": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.03980099502487562,
+      "positive_block_share": 0.4166666666666667,
+      "dsr": {
+        "sr": 0.007178545847029881,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.333322526090985e-23
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1h",
+      "trades": 305,
+      "expectancy_r": 5.056065051852165e-05
+    },
+    "D_momentum@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.009950248756218905,
+      "positive_block_share": 0.4166666666666667,
+      "dsr": {
+        "sr": 0.023421767524512544,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.544642410116241e-27
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1h",
+      "trades": 369,
+      "expectancy_r": 0.00017238888461648024
+    },
+    "D_momentum@4h+gated": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.7986006996501749,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.75,
+      "dsr": {
+        "sr": 0.1477949545655631,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.0953183193304057e-13
+      },
+      "kind": "rules_regime_gated",
+      "tf": "4h",
+      "trades": 227,
+      "expectancy_r": 0.0009481734961042021
+    },
+    "D_momentum@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": true,
+        "block_stability": "True",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.4417791104447776,
+      "random_p": 0.004975124378109453,
+      "positive_block_share": 0.6666666666666666,
+      "dsr": {
+        "sr": 0.17155087002288946,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.1482593656770924e-13
+      },
+      "kind": "rules_walk_forward",
+      "tf": "4h",
+      "trades": 255,
+      "expectancy_r": 0.0011450745587431278
+    },
+    "E_pullback@15m+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "15m",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "E_pullback@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.7512437810945274,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.47124900616201015,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.6242491959154485e-06
+      },
+      "kind": "rules_walk_forward",
+      "tf": "15m",
+      "trades": 36,
+      "expectancy_r": -0.002042535111855918
+    },
+    "E_pullback@1d+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "E_pullback@1d": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": false,
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": null,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "dsr_prob": null
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1d",
+      "trades": 0,
+      "expectancy_r": null
+    },
+    "E_pullback@1h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.21890547263681592,
+      "positive_block_share": 0.4,
+      "dsr": {
+        "sr": 0.009508123723975614,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 8.502549725513642e-05
+      },
+      "kind": "rules_regime_gated",
+      "tf": "1h",
+      "trades": 46,
+      "expectancy_r": 5.799923500923658e-05
+    },
+    "E_pullback@1h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.12437810945273632,
+      "positive_block_share": 0.4,
+      "dsr": {
+        "sr": 0.043674579997397794,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 6.029177154462809e-06
+      },
+      "kind": "rules_walk_forward",
+      "tf": "1h",
+      "trades": 69,
+      "expectancy_r": 0.0002666569448237515
+    },
+    "E_pullback@4h+gated": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.5621890547263682,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": 0.0013418082069210598,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.9560780486177274e-07
+      },
+      "kind": "rules_regime_gated",
+      "tf": "4h",
+      "trades": 81,
+      "expectancy_r": 9.167298746127466e-06
+    },
+    "E_pullback@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.5572139303482587,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": -0.003121340535872199,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.637711156775567e-08
+      },
+      "kind": "rules_walk_forward",
+      "tf": "4h",
+      "trades": 90,
+      "expectancy_r": -2.1325747642171937e-05
+    },
+    "F1_lightgbm_reg_h16@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.38461538461538464,
+      "dsr": {
+        "sr": -0.03471410902194592,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.3971800960299794e-134
+      },
+      "kind": "ml_direct",
+      "tf": "15m",
+      "trades": 1795,
+      "expectancy_r": -0.00020163135865446303
+    },
+    "F1_lightgbm_reg_h16@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.38461538461538464,
+      "dsr": {
+        "sr": -0.024322963384641832,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.517161229045789e-231
+      },
+      "kind": "ml_direct",
+      "tf": "1h",
+      "trades": 3136,
+      "expectancy_r": -0.0001402694622970949
+    },
+    "F1_lightgbm_reg_h16@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.5384615384615384,
+      "dsr": {
+        "sr": 0.007801866137873402,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.451285110584794e-104
+      },
+      "kind": "ml_direct",
+      "tf": "4h",
+      "trades": 1478,
+      "expectancy_r": 4.6704808902280416e-05
+    },
+    "F1_lightgbm_reg_h4@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.5384615384615384,
+      "dsr": {
+        "sr": 0.007709665947526894,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.8386831815681445e-79
+      },
+      "kind": "ml_direct",
+      "tf": "15m",
+      "trades": 1110,
+      "expectancy_r": 3.494647443901679e-05
+    },
+    "F1_lightgbm_reg_h4@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.23076923076923078,
+      "dsr": {
+        "sr": -0.058712795199471327,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.0234482881528309e-104
+      },
+      "kind": "ml_direct",
+      "tf": "1h",
+      "trades": 1252,
+      "expectancy_r": -0.00019696626089250153
+    },
+    "F1_lightgbm_reg_h4@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.3076923076923077,
+      "dsr": {
+        "sr": -0.026806296497120633,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.2212889319016205e-161
+      },
+      "kind": "ml_direct",
+      "tf": "4h",
+      "trades": 2120,
+      "expectancy_r": -9.320407627484122e-05
+    },
+    "F1_logistic_h16@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.008907815108861456,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.3875141226113784e-61
+      },
+      "kind": "ml_direct",
+      "tf": "15m",
+      "trades": 833,
+      "expectancy_r": -5.873774208724291e-05
+    },
+    "F1_logistic_h16@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.3,
+      "dsr": {
+        "sr": -0.05674521275060042,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.5229248456535134e-100
+      },
+      "kind": "ml_direct",
+      "tf": "1h",
+      "trades": 1233,
+      "expectancy_r": -0.00030123143392727026
+    },
+    "F1_logistic_h16@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.029154871602077453,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.5097303537509134e-54
+      },
+      "kind": "ml_direct",
+      "tf": "4h",
+      "trades": 704,
+      "expectancy_r": -0.0001700075279304736
+    },
+    "F1_logistic_h4@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.45454545454545453,
+      "dsr": {
+        "sr": -0.00898681399411816,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.569642531508359e-45
+      },
+      "kind": "ml_direct",
+      "tf": "15m",
+      "trades": 606,
+      "expectancy_r": -4.913267891840808e-05
+    },
+    "F1_logistic_h4@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.3,
+      "dsr": {
+        "sr": -0.08132387624295989,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 6.299063088526445e-51
+      },
+      "kind": "ml_direct",
+      "tf": "1h",
+      "trades": 552,
+      "expectancy_r": -0.0003005271613790875
+    },
+    "F1_logistic_h4@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.4,
+      "dsr": {
+        "sr": -0.006281501898781675,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.915129453445791e-41
+      },
+      "kind": "ml_direct",
+      "tf": "4h",
+      "trades": 549,
+      "expectancy_r": -2.206024628645475e-05
+    },
+    "F2_lightgbm@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.05970149253731343,
+      "positive_block_share": 0.4,
+      "dsr": {
+        "sr": -0.057944492468815625,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 5.1256463517888034e-17
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "15m",
+      "trades": 235,
+      "expectancy_r": -0.00042795644909898874
+    },
+    "F2_lightgbm@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.4527363184079602,
+      "positive_block_share": 0.38461538461538464,
+      "dsr": {
+        "sr": 0.007115504004620959,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 7.316156183467339e-62
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "1h",
+      "trades": 848,
+      "expectancy_r": 5.5364446824574554e-05
+    },
+    "F2_lightgbm@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.39800995024875624,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.07394682258637036,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.0343050849517974e-05
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "4h",
+      "trades": 51,
+      "expectancy_r": -0.0004371638274508152
+    },
+    "F2_logistic@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.03482587064676617,
+      "positive_block_share": 0.2222222222222222,
+      "dsr": {
+        "sr": -0.12214943549717464,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.252723825488096e-53
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "15m",
+      "trades": 570,
+      "expectancy_r": -0.0006076112727225473
+    },
+    "F2_logistic@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.35323383084577115,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": 0.04381644253973639,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.1484732644430026e-56
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "1h",
+      "trades": 767,
+      "expectancy_r": 0.00033186041301561624
+    },
+    "F2_logistic@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.16417910447761194,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.022314989644499454,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 6.056026511340522e-05
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "4h",
+      "trades": 46,
+      "expectancy_r": -0.00013596870729162662
+    },
+    "F2_random_forest@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.4079601990049751,
+      "positive_block_share": 0.2222222222222222,
+      "dsr": {
+        "sr": -0.14652887835266645,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.136455176693026e-30
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "15m",
+      "trades": 424,
+      "expectancy_r": -0.0009393714115680423
+    },
+    "F2_random_forest@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.16417910447761194,
+      "positive_block_share": 0.5833333333333334,
+      "dsr": {
+        "sr": 0.03774207594537481,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.5732320843745234e-48
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "1h",
+      "trades": 661,
+      "expectancy_r": 0.0002786861622912342
+    },
+    "F2_random_forest@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.12935323383084577,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.03519778183552961,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.759870366319309e-05
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "4h",
+      "trades": 47,
+      "expectancy_r": -0.00021342988892891074
+    },
+    "F2_unfiltered@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": true,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.0,
+      "dsr": {
+        "sr": -0.15563686458108875,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 0.0
+      },
+      "kind": "deterministic_union_no_ml",
+      "tf": "15m",
+      "trades": 6104,
+      "expectancy_r": -0.0009805754855461393
+    },
+    "F2_unfiltered@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": null,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 1.0,
+      "random_p": null,
+      "positive_block_share": 0.38461538461538464,
+      "dsr": {
+        "sr": 0.025728788190499622,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 8.440225613964138e-111
+      },
+      "kind": "deterministic_union_no_ml",
+      "tf": "1h",
+      "trades": 1548,
+      "expectancy_r": 0.00019894841183632227
+    },
+    "F2_unfiltered@4h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": true,
+        "max_drawdown": true,
+        "cost_stress_2x": true,
+        "beats_random_entries": null,
+        "block_stability": "True",
+        "regime_stability": false,
+        "both_pairs_positive": true,
+        "deflated_sharpe": false
+      },
+      "holm_p": 0.4417791104447776,
+      "random_p": null,
+      "positive_block_share": 0.7692307692307693,
+      "dsr": {
+        "sr": 0.15358113295092485,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 2.457825405436751e-26
+      },
+      "kind": "deterministic_union_no_ml",
+      "tf": "4h",
+      "trades": 400,
+      "expectancy_r": 0.0015372356283162832
+    },
+    "F2_xgboost@15m": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": true,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": true
+      },
+      "holm_p": 1.0,
+      "random_p": 0.01990049751243781,
+      "positive_block_share": 0.36363636363636365,
+      "dsr": {
+        "sr": -0.03271363358791005,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 4.388266338136183e-22
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "15m",
+      "trades": 304,
+      "expectancy_r": -0.0002480378163024055
+    },
+    "F2_xgboost@1h": {
+      "status": "FAIL",
+      "checks": {
+        "sample_size": true,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": false,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.7810945273631841,
+      "positive_block_share": 0.3333333333333333,
+      "dsr": {
+        "sr": -0.03580969344680283,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 1.0691193395402788e-46
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "1h",
+      "trades": 655,
+      "expectancy_r": -0.0002569538253767163
+    },
+    "F2_xgboost@4h": {
+      "status": "INCONCLUSIVE",
+      "checks": {
+        "sample_size": false,
+        "holm_significant_positive_expectancy": false,
+        "profit_factor": false,
+        "max_drawdown": true,
+        "cost_stress_2x": false,
+        "beats_random_entries": false,
+        "block_stability": "False",
+        "regime_stability": false,
+        "both_pairs_positive": false,
+        "deflated_sharpe": false,
+        "ml_improves_on_same_candidates": false
+      },
+      "holm_p": 1.0,
+      "random_p": 0.6417910447761194,
+      "positive_block_share": 0.5,
+      "dsr": {
+        "sr": -0.08103061020626104,
+        "sr0": 0.5682633206767961,
+        "dsr_prob": 3.376982810070689e-05
+      },
+      "kind": "ml_meta_labelling",
+      "tf": "4h",
+      "trades": 48,
+      "expectancy_r": -0.000489706598566394
+    }
+  },
+  "dev_pass": [],
+  "overall": "NO_CANDIDATE_PASSED_DEVELOPMENT",
+  "holdout": "SEALED (no candidate qualified)"
+}

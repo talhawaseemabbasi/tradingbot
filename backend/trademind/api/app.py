@@ -71,7 +71,7 @@ class ApiSettings:
 class FreqtradeClient:
     """Whitelisted GET-only client for the local Freqtrade REST API."""
 
-    ALLOWED = {"ping", "version", "show_config", "profit", "status", "trades", "balance"}
+    ALLOWED = {"ping", "version", "show_config", "profit", "status", "trades", "balance", "pair_candles"}
 
     def __init__(self, base: str, user: str | None, password: str | None, timeout: float = 5.0) -> None:
         self.base = base.rstrip("/")
@@ -118,8 +118,21 @@ def create_app(settings: ApiSettings) -> FastAPI:
             errors.append(f"freqtrade {endpoint}: {redact_text(type(exc).__name__)}")
             return None
 
+    buckets: dict[str, list[float]] = {}
+    rate_limit = int(os.environ.get("TRADEMIND_API_RATE_PER_MIN", "240"))
+
     @app.middleware("http")
     async def security_headers(request: Any, call_next: Any) -> Any:
+        # Simple per-client sliding-window rate limit (localhost API; defence against runaway clients).
+        import time as _t
+
+        client = request.client.host if request.client else "unknown"
+        now_s = _t.monotonic()
+        win = [x for x in buckets.get(client, []) if now_s - x < 60.0]
+        if len(win) >= rate_limit:
+            return JSONResponse(status_code=429, content={"detail": "rate limit exceeded"})
+        win.append(now_s)
+        buckets[client] = win
         resp = await call_next(request)
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
@@ -318,6 +331,10 @@ def create_app(settings: ApiSettings) -> FastAPI:
         with settings.log_file.open("r", errors="replace") as fh:
             tail = deque(fh, maxlen=lines)
         return wrap([redact_text(x.rstrip("\n")) for x in tail])
+
+    from trademind.api.v2 import register_v2
+
+    register_v2(app, settings, ft, store, require_token, ft_try)
 
     if settings.static_dir and settings.static_dir.exists():
         app.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="dashboard")

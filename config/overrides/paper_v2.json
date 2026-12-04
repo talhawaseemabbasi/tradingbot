@@ -1,0 +1,5 @@
+{
+  "_comment": "Paper bot runs the V2 decision engine (rules strategies from the approved registry); FreqAI is not used by it.",
+  "freqai": {"enabled": false},
+  "trademind": {"strategy_registry": "config/approved_strategies.json", "research_gates": "reports/research_v2/gates.json"}
+}

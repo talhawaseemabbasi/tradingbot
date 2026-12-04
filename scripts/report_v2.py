@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Generate V2 reports from MEASURED outputs only (never hand-entered numbers).
+
+Inputs: reports/research_v2/{gates,signal_study,feature_analysis,stress,benchmarks}.json, the V2 result cache,
+reports/research_metrics.json (V1), reports/runs/phase1/equivalence.txt, reports/analysis_results.json,
+reports/security_status.json, reports/test_summary.json, reports/runs/crosscheck/summary.json, paper evidence.
+Outputs: reports/STRATEGY_COMPARISON.md, OVERFITTING_ANALYSIS.md, STRESS_TEST_REPORT.md, VALIDATION_GATE.json,
+LIVE_READINESS_REPORT.md, PAPER_TRADING_REPORT.md and the README results block.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from trademind.live_guard import code_fingerprint  # noqa: E402
+
+R2 = ROOT / "reports" / "research_v2"
+CACHE = ROOT / "user_data" / "research_cache" / "v2" / "results"
+
+
+def j(p: Path) -> Any:
+    try:
+        return json.loads(p.read_text()) if p.exists() else None
+    except Exception:
+        return None
+
+
+def pct(x: Any, nd: int = 2) -> str:
+    return "—" if x is None else f"{x * 100:.{nd}f}%"
+
+
+def num(x: Any, nd: int = 2) -> str:
+    return "—" if x is None else f"{x:.{nd}f}"
+
+
+def model_of(r: dict[str, Any]) -> str:
+    k = r["kind"]
+    if k.startswith("rules") or k.startswith("adaptive") or k.startswith("deterministic") or k.startswith("benchmark"):
+        return "none (rules)"
+    return r.get("model") or k
+
+
+def git_head() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def strategy_comparison(gates: dict[str, Any], results: dict[str, dict[str, Any]], bench: dict[str, Any]) -> str:
+    L = ["# Strategy comparison (V2, development walk-forward OOS)", "",
+         f"Generated {datetime.now(UTC).isoformat()[:16]} UTC from measured results (research code `{gates['code']}`, "
+         f"protocol `config/research_v2.json`). OOS period {gates['period'][0]} → {gates['period'][1]} "
+         "(13 six-month blocks; every block's parameters were selected on earlier data only).", "",
+         "Returns are per-trade P&L as a fraction of equity under 0.5%-risk sizing (expectancy in basis points of equity). "
+         "Costs: 0.15%/side all-in + 0.05% extra on stops. Net return compounds those trade returns. Max DD is on compounded "
+         "trade equity without the permanent drawdown halt (see protocol).", "",
+         f"Holm correction over **{gates['n_candidates_tested']} candidates**. Deflated Sharpe uses **{gates['n_trials_for_dsr']}** "
+         "trials. Overall development verdict: **" + gates["overall"] + "**.", "",
+         "| Strategy | Model | TF | Trades | Win rate | Net return | Expectancy (bp eq.) | Profit factor | Max DD | Cost drag | Holm p | Random-entry p | Status |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    order = sorted(gates["candidates"].items(), key=lambda kv: (kv[1]["holm_p"] if kv[1]["holm_p"] is not None else 9, kv[0]))
+    for cid, g in order:
+        r = results.get(cid, {})
+        m = r.get("metrics", {})
+        L.append(f"| {cid.split('@')[0]} | {model_of(r)} | {r.get('tf', '')} | {m.get('trades', 0)} | {pct(m.get('win_rate'), 1)} | "
+                 f"{pct(m.get('net_return'), 1)} | {num((m.get('expectancy_r') or 0) * 1e4) if m.get('trades') else '—'} | "
+                 f"{num(m.get('profit_factor'))} | {pct(m.get('max_drawdown'), 1)} | {pct(m.get('cost_drag_equity'), 1)} | "
+                 f"{num(g['holm_p'], 3)} | {num(g['random_p'], 3)} | **{g['status']}** |")
+    bh = bench.get("buy_and_hold", {})
+    ema = results.get("EMA_BASELINE_v1rule@15m", {}).get("metrics", {})
+    L += ["", "## Benchmarks (same period)", "",
+          "| Benchmark | Trades | Net return | Max DD | Notes |", "|---|---|---|---|---|",
+          "| Cash | 0 | 0.00% | 0.00% | — |",
+          f"| Buy & hold 50/50 BTC/ETH | 2 | {pct(bh.get('net_return'), 1)} | {pct(bh.get('max_drawdown'), 1)} | full exposure, no risk gate; daily Sharpe {num(bh.get('sharpe_daily_ann'))} |",
+          f"| EMA baseline (V1 rule, 15m) | {ema.get('trades', 0)} | {pct(ema.get('net_return'), 1)} | {pct(ema.get('max_drawdown'), 1)} | fixed rule, no selection |",
+          "| Random entries | — | — | — | per-candidate random-entry benchmark (same exits, same trade counts per block, 200 draws) → column \"Random-entry p\" |",
+          "", "Status legend: DEV_PASS = every pre-registered gate passed; FAIL = at least one gate failed; INCONCLUSIVE = too few "
+          "trades (or a check could not be evaluated) without a statistically clear loss.", ""]
+    L += ["## Failed gate checks per candidate", ""]
+    for cid, g in order:
+        failed = [c for c, v in g["checks"].items() if v is False]
+        na = [c for c, v in g["checks"].items() if v is None]
+        L.append(f"- **{cid}** ({g['status']}): failed {', '.join(failed) or 'none'}" + (f"; not evaluated {', '.join(na)}" if na else ""))
+    return "\n".join(L) + "\n"
+
+
+def overfitting(gates: dict[str, Any], results: dict[str, dict[str, Any]], sig: dict[str, Any], feat: dict[str, Any] | None) -> str:
+    L = ["# Overfitting and selection-bias analysis (V2)", "",
+         "## Multiple comparisons", "",
+         f"- {gates['n_candidates_tested']} strategy candidates were tested on the same development period. A raw p-value of "
+         f"0.001 becomes ≈ {min(1, 0.001 * gates['n_candidates_tested']):.3f} after Holm correction for the most significant candidate.",
+         f"- The deflated Sharpe ratio counts {gates['n_trials_for_dsr']} trials (every grid configuration + every candidate).",
+         "- The locked holdout (2025-06-01 → latest) was **not** opened: no candidate passed every development gate.", "",
+         "| Candidate | Trades | raw bootstrap p | Holm p | Trade Sharpe | SR0 (expected max of noise) | DSR prob |",
+         "|---|---|---|---|---|---|---|"]
+    top = sorted(gates["candidates"].items(), key=lambda kv: (kv[1]["holm_p"] if kv[1]["holm_p"] is not None else 9))[:12]
+    for cid, g in top:
+        m = results.get(cid, {}).get("metrics", {})
+        b = m.get("bootstrap") or {}
+        d = g.get("dsr") or {}
+        L.append(f"| {cid} | {m.get('trades')} | {num(b.get('p_value'), 4)} | {num(g['holm_p'], 3)} | {num(d.get('sr'), 3)} | "
+                 f"{num(d.get('sr0'), 3)} | {num(d.get('dsr_prob'), 3)} |")
+    L += ["", "## Parameter-selection stability (walk-forward)", "",
+          "How often the training-window selection changed configuration between consecutive 6-month blocks "
+          "(frequent switching = unstable, likely noise).", "", "| Candidate | Blocks traded | Distinct configs | Switches | Most selected |",
+          "|---|---|---|---|---|"]
+    for cid, r in sorted(results.items()):
+        sel = r.get("selection")
+        if not sel or r["kind"] != "rules_walk_forward":
+            continue
+        chosen = [s["selected"] for s in sel if s["selected"]]
+        if not chosen:
+            L.append(f"| {cid} | 0 | 0 | 0 | (abstained in every block) |")
+            continue
+        sw = sum(1 for a, b in zip(chosen, chosen[1:], strict=False) if a != b)
+        most = max(set(chosen), key=chosen.count)
+        L.append(f"| {cid} | {len(chosen)} | {len(set(chosen))} | {sw} | `{most.split('|')[1]}` ({chosen.count(most)}×) |")
+    L += ["", "## Predictive-signal study (does any model forecast forward returns out of sample?)", "",
+          "Spearman IC between predictions and realised forward log-returns, per 6-month OOS block (13 blocks). "
+          "p-value: one-sided t-test of mean IC > 0; Holm across all cells. Cost hurdle: mean realised return of "
+          "predictions above the round-trip cost, minus that cost.", "",
+          "| Model | TF | Horizon | Mean IC | t | p | Holm p | Share blocks IC>0 | Rows above cost hurdle | Net mean above hurdle |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    from trademind.research.stats_v2 import holm
+    hp = holm({k: v.get("p_value") for k, v in sig.items()})
+    for k, v in sorted(sig.items(), key=lambda kv: (kv[1].get("p_value") or 9)):
+        model, tf, h = k.split("|")
+        L.append(f"| {model} | {tf} | {h[1:]} | {num(v.get('mean_ic'), 4)} | {num(v.get('ic_t'))} | {num(v.get('p_value'), 4)} | "
+                 f"{num(hp.get(k), 3)} | {pct(v.get('share_positive_ic'), 0)} | {v.get('rows_above_cost_hurdle')} | "
+                 f"{pct(v.get('net_mean_above_hurdle'), 3)} |")
+    sig_cells = [k for k, p in hp.items() if p is not None and p < 0.05]
+    L += ["", f"Cells significant after Holm (p < 0.05): **{', '.join(sig_cells) or 'none'}**. Pre-registered rule: neural "
+          "networks (LSTM/GRU) are only evaluated if a simple model shows a significant signal that also clears costs.", ""]
+    # ML calibration
+    L += ["## Machine-learning calibration and AI contribution (meta-labelling F2, OOS folds)", "",
+          "| Candidate | Accepted trades | Expectancy (bp eq.) | Same candidates, no ML (bp eq.) | Mean AUC | Brier skill vs base rate |",
+          "|---|---|---|---|---|---|"]
+    for cid, r in sorted(results.items()):
+        if r["kind"] != "ml_meta_labelling":
+            continue
+        ok = [f for f in r.get("folds", []) if f.get("status") == "ok"]
+        auc = [f["auc"] for f in ok if f.get("auc") is not None]
+        skill = [1 - f["brier"] / f["brier_climatology"] for f in ok if f.get("brier_climatology")]
+        base = results.get(f"F2_unfiltered@{r['tf']}", {}).get("metrics", {})
+        L.append(f"| {cid} | {r['metrics'].get('trades', 0)} | {num((r['metrics'].get('expectancy_r') or 0) * 1e4)} | "
+                 f"{num((base.get('expectancy_r') or 0) * 1e4)} | {num(sum(auc) / len(auc) if auc else None, 3)} | "
+                 f"{num(sum(skill) / len(skill) if skill else None, 3)} |")
+    L += ["", "AUC 0.5 = no discrimination. Brier skill < 0 means the calibrated probabilities were worse than always predicting "
+          "the training base rate.", ""]
+    if feat:
+        L += ["## Feature analysis (diagnostic, LightGBM meta-labelling @15m)", "",
+              f"- Importance-rank stability across folds (mean pairwise Spearman): **{num(feat.get('importance_rank_stability_spearman'), 3)}**",
+              f"- Highly correlated feature pairs (|ρ| > 0.9, early-period data): {len(feat.get('high_correlation_pairs_gt_0.9', []))} "
+              "(each training fold drops the later feature of any pair with |ρ| > 0.95)",
+              "- Top features by mean gain share: " + ", ".join(f"`{k}` {v:.3f}" for k, v in list(feat["mean_importance"].items())[:10]),
+              "", "| Ablation | Mean AUC | Brier skill | Accepted | Accepted expectancy (bp eq.) |", "|---|---|---|---|---|"]
+        for k, v in feat["ablation"].items():
+            L.append(f"| {k} | {num(v.get('mean_auc'), 3)} | {num(v.get('mean_brier_skill'), 3)} | {v.get('accepted')} | "
+                     f"{num((v.get('accepted_expectancy_r') or 0) * 1e4)} |")
+        L.append("")
+    return "\n".join(L) + "\n"
+
+
+def stress_report(stress: dict[str, Any] | None, v1: dict[str, Any] | None, tests: dict[str, Any] | None) -> str:
+    L = ["# Stress-test report", "",
+         "Two kinds of stress testing are reported separately: **historical/economic stress** (research simulator and "
+         "Freqtrade backtests on public data) and **software stress** (automated tests with offline fixtures; no exchange "
+         "or testnet was contacted).", "", "## V2 research candidates (top 3 by Holm-adjusted p, none passed)", ""]
+    if stress:
+        for cid, s in stress["candidates"].items():
+            L += [f"### {cid}", "", "| Scenario | Expectancy (bp eq.) / result |", "|---|---|"]
+            for k in ("costs_x2", "slippage_plus_0.1pct", "stop_slippage_0.3pct", "missed_fills_10pct", "partial_fills_50pct_on_25pct"):
+                if k in s:
+                    L.append(f"| {k} | {num(s[k]['expectancy_r'] * 1e4)} |")
+            L += ["", "Crash windows (trades entered inside the window):", "", "| Window | Trades | Net (eq.) | OOS? |", "|---|---|---|---|"]
+            for w, c in s["crash_windows"].items():
+                L.append(f"| {w} | {c['trades']} | {pct(c['net'], 2)} | {'yes' if c['oos'] else 'no (training era)'} |")
+            L += ["", "Account-size scenarios (deployable rules: lot rounding down, 5 USDT minimum, daily loss, cooldown; "
+                  "left: with the 10% drawdown halt, right: without):", "",
+                  "| Start USDT | Trades taken / offered | Skipped (reasons) | Net return (halt) | Halted? | Net return (no halt) | Max realised DD (no halt) |",
+                  "|---|---|---|---|---|---|---|"]
+            for bal in (50, 100, 250, 500, 1000, 5000):
+                a, b = s.get(f"account_{bal}"), s.get(f"account_{bal}_no_dd_halt")
+                if a and b:
+                    L.append(f"| {bal} | {a['trades_taken']} / {a['trades_offered']} | {a['skipped']} | {pct(a['net_return'], 1)} | "
+                             f"{a['halted']} | {pct(b['net_return'], 1)} | {pct(b['max_drawdown_realised'], 1)} |")
+            L.append("")
+    L += ["## V1 LightGBM strategy (Freqtrade backtests, 2022-01 → 2025-06)", ""]
+    if v1:
+        dev = v1.get("periods", {}).get("development", {})
+        L += ["| Run | Trades | Net return | Profit factor | Max DD |", "|---|---|---|---|---|"]
+        for k in ("lgbm", "lgbm_stress_fee", "lgbm_slippage_stress", "lgbm_missed_fills", "lgbm_diag_nohalt", "rf",
+                  "ema", "ema_stress_fee", "ema_slippage_stress", "ema_diag_nohalt", "random", "random_diag_nohalt"):
+            if k in dev:
+                d = dev[k]
+                L.append(f"| {k} | {d.get('trades')} | {pct(d.get('net_return'))} | {num(d.get('profit_factor'))} | {pct(d.get('max_drawdown_mtm'))} |")
+        L.append("")
+    L += ["## Software stress (automated tests, offline fixtures)", "",
+          "Covered by the test suite: exchange API failure (orderbook errors → entries blocked, connectivity event), stale "
+          "data, invalid/stale model, corrupted kill-switch file (treated as engaged), corrupted model-promotion state "
+          "(nothing approved), unknown order states, pending/partial entries, duplicate-order retries, restarts with "
+          "unresolved intents (dry-run cancels; live halts for review), exchange reconciliation failures (unknown orders, "
+          "unexpected/missing balances, unreachable exchange → critical halt), consecutive losses (cooldown), daily loss "
+          "and drawdown halts surviving restart, database snapshot/restore, scheduler job failures, live activation tampering.",
+          f"Latest run: {tests.get('tests') if tests else '—'} tests, {tests.get('failed') if tests else '—'} failed, "
+          f"{tests.get('skipped') if tests else '—'} skipped.", "",
+          "Not performed: exchange testnet runs (need owner-created testnet keys), real network-partition tests against "
+          "an exchange, multi-day soak tests, load tests.", ""]
+    return "\n".join(L) + "\n"
+
+
+def validation_gate(gates: dict[str, Any], tests: dict[str, Any] | None, sec: dict[str, Any] | None,
+                    analysis: dict[str, Any] | None, equiv: str, cross: dict[str, Any] | None,
+                    paper: dict[str, Any] | None) -> dict[str, Any]:
+    dev_pass = bool(gates.get("dev_pass"))
+    tests_ok = tests is not None and tests.get("failed") == 0
+    trunc = (analysis or {}).get("truncation_test") or {}
+    leak_ok = trunc.get("mismatched_rows") == 0 and (trunc.get("compared_rows") or 0) > 0
+    sec_ok = sec is not None and not sec.get("secret_scan", {}).get("findings") and not sec.get("hardening_failures")
+    paper_days = (paper or {}).get("continuous_days") or 0
+    verdicts = {
+        "software_correctness": "PASS" if tests_ok and "IDENTICAL" in equiv else ("FAIL" if tests and tests.get("failed") else "INCONCLUSIVE"),
+        "research_validity": "PASS" if leak_ok else "INCONCLUSIVE",
+        "profitability_evidence": "PASS" if dev_pass else "FAIL",
+        "risk_management": "PASS" if tests_ok else "INCONCLUSIVE",
+        "security": "PASS" if sec_ok else "FAIL",
+        "paper_trading_validation": "INCONCLUSIVE",
+        "real_money_readiness": "FAIL",
+    }
+
+    def req(i: int, name: str, ok: bool | None, evidence: str) -> dict[str, Any]:
+        return {"id": i, "name": name, "status": "PASS" if ok else ("PENDING" if ok is None else "FAIL"), "evidence": evidence}
+
+    reqs = [
+        req(1, "passing research validation report", dev_pass, f"research_v2/gates.json overall={gates.get('overall')}"),
+        req(2, "positive independently evaluated OOS net returns", False if not dev_pass else None, "no candidate passed; holdout sealed"),
+        req(3, "statistically credible positive expectancy", dev_pass, "Holm-adjusted bootstrap p >= 0.05 for every candidate"),
+        req(4, "acceptable profit factor", dev_pass, "see STRATEGY_COMPARISON.md"),
+        req(5, "acceptable maximum drawdown", dev_pass, "see STRATEGY_COMPARISON.md"),
+        req(6, "successful stress testing", dev_pass and None, "only meaningful for a passing candidate"),
+        req(7, "no unresolved data leakage", leak_ok, f"truncation test: {trunc.get('verdict')}"),
+        req(8, "no unresolved critical defects", tests_ok, f"tests failed={tests.get('failed') if tests else None}"),
+        req(9, "successful prospective paper validation", None, f"continuous paper days={paper_days} (needs >= 90 with a validated strategy)"),
+        req(10, "successful exchange reconciliation testing", None, "offline tests only; testnet/live reconciliation not run"),
+        req(11, "verified security controls", sec_ok, f"security_status.json overall={(sec or {}).get('overall')}"),
+        req(12, "verified exchange authorization and account eligibility", None, "owner: config/compliance.json"),
+        req(13, "verified Pakistan compliance (PVARA)", None, "owner: verify licence on the regulator's register"),
+        req(14, "independent human/qualified external review", None, "reports/INDEPENDENT_REVIEW.json absent"),
+        req(15, "explicit owner authorization", None, "make live typed confirmation (not given)"),
+        req(16, "predefined capital limit", None, "config/risk.live.json absent"),
+        req(17, "verified API permissions", None, "owner"),
+        req(18, "withdrawal permissions disabled", None, "owner"),
+        req(19, "functioning emergency kill switch", tests_ok, "kill-switch tests pass; drill on paper documented in RUNBOOK"),
+        req(20, "secure production configuration", None, "config.live.json absent"),
+    ]
+    outstanding = [f"{r['id']}. {r['name']} — {r['status']}: {r['evidence']}" for r in reqs if r["status"] != "PASS"]
+    return {"generated_at": datetime.now(UTC).isoformat(), "git_head": git_head(), "code_fingerprint": code_fingerprint(ROOT),
+            "verdicts": verdicts, "research": {"overall": gates.get("overall"), "dev_pass": gates.get("dev_pass"),
+                                               "candidates_tested": gates.get("n_candidates_tested"), "holdout": gates.get("holdout")},
+            "backtesting_status": "complete (development walk-forward); holdout sealed",
+            "cross_engine_check": cross, "requirements": reqs, "live_eligibility": "NOT ELIGIBLE", "outstanding": outstanding,
+            "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS."}
+
+
+def main() -> int:
+    gates = j(R2 / "gates.json")
+    if not gates:
+        print("run scripts/research_v2.py first")
+        return 1
+    results = {}
+    for p in CACHE.glob("*.json"):
+        r = j(p)
+        if r and r.get("code") == gates["code"]:
+            results[r["id"]] = r
+    bench = j(R2 / "benchmarks.json") or {}
+    sig = {k: v for k, v in (j(R2 / "signal_study.json") or {}).items()}
+    feat = j(R2 / "feature_analysis.json")
+    stress = j(R2 / "stress.json")
+    v1 = j(ROOT / "reports" / "research_metrics.json")
+    tests = j(ROOT / "reports" / "test_summary.json")
+    sec = j(ROOT / "reports" / "security_status.json")
+    analysis = j(ROOT / "reports" / "analysis_results.json")
+    equiv_p = ROOT / "reports" / "runs" / "phase1" / "equivalence.txt"
+    equiv = equiv_p.read_text() if equiv_p.exists() else ""
+    cross = j(ROOT / "reports" / "runs" / "crosscheck" / "summary.json")
+    paper = j(ROOT / "reports" / "paper_evidence.json")
+    (ROOT / "reports" / "STRATEGY_COMPARISON.md").write_text(strategy_comparison(gates, results, bench))
+    (ROOT / "reports" / "OVERFITTING_ANALYSIS.md").write_text(overfitting(gates, results, sig, feat))
+    (ROOT / "reports" / "STRESS_TEST_REPORT.md").write_text(stress_report(stress, v1, tests))
+    vg = validation_gate(gates, tests, sec, analysis, equiv, cross, paper)
+    (ROOT / "reports" / "VALIDATION_GATE.json").write_text(json.dumps(vg, indent=2, default=str))
+    print(json.dumps(vg["verdicts"], indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

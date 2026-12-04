@@ -1,0 +1,635 @@
+{
+  "generated_at": "2026-12-04T10:40:11.171402+00:00",
+  "code": "d9753774b8e8",
+  "note": "Top-3 candidates by Holm-adjusted p (not necessarily passing).",
+  "candidates": {
+    "C_breakout@1h": {
+      "account_50": {
+        "start_balance": 50,
+        "final_equity": 113.42119088828287,
+        "net_return": 1.2684238177656573,
+        "trades_taken": 370,
+        "trades_offered": 541,
+        "skipped": {
+          "below_min_notional": 3,
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10289843189375256,
+        "fees_paid": 22.585456513032433,
+        "halted": true
+      },
+      "account_50_no_dd_halt": {
+        "start_balance": 50,
+        "final_equity": 134.761515055198,
+        "net_return": 1.69523030110396,
+        "trades_taken": 518,
+        "trades_offered": 541,
+        "skipped": {
+          "below_min_notional": 3,
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.14995471601046145,
+        "fees_paid": 38.07852064208281,
+        "halted": false
+      },
+      "account_100": {
+        "start_balance": 100,
+        "final_equity": 223.68200759673434,
+        "net_return": 1.2368200759673433,
+        "trades_taken": 373,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10306185957453247,
+        "fees_paid": 44.702730091195136,
+        "halted": true
+      },
+      "account_100_no_dd_halt": {
+        "start_balance": 100,
+        "final_equity": 265.6785365097735,
+        "net_return": 1.6567853650977349,
+        "trades_taken": 521,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.15022509663325595,
+        "fees_paid": 75.35452491226462,
+        "halted": false
+      },
+      "account_250": {
+        "start_balance": 250,
+        "final_equity": 559.491313351373,
+        "net_return": 1.2379652534054921,
+        "trades_taken": 373,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10312414322442577,
+        "fees_paid": 111.93911483272703,
+        "halted": true
+      },
+      "account_250_no_dd_halt": {
+        "start_balance": 250,
+        "final_equity": 664.5711498022085,
+        "net_return": 1.6582845992088342,
+        "trades_taken": 521,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.15055134945649404,
+        "fees_paid": 188.78362085310332,
+        "halted": false
+      },
+      "account_500": {
+        "start_balance": 500,
+        "final_equity": 1119.2142300154235,
+        "net_return": 1.238428460030847,
+        "trades_taken": 373,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10316517109906433,
+        "fees_paid": 224.01461938892322,
+        "halted": true
+      },
+      "account_500_no_dd_halt": {
+        "start_balance": 500,
+        "final_equity": 1329.3354303779295,
+        "net_return": 1.658670860755859,
+        "trades_taken": 521,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.1508061730389475,
+        "fees_paid": 377.8590526070668,
+        "halted": false
+      },
+      "account_1000": {
+        "start_balance": 1000,
+        "final_equity": 2238.7603586442588,
+        "net_return": 1.2387603586442588,
+        "trades_taken": 373,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10317764097102104,
+        "fees_paid": 448.1615780697661,
+        "halted": true
+      },
+      "account_1000_no_dd_halt": {
+        "start_balance": 1000,
+        "final_equity": 2659.1086995264486,
+        "net_return": 1.6591086995264486,
+        "trades_taken": 521,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.15079755650047086,
+        "fees_paid": 756.0057998734892,
+        "halted": false
+      },
+      "account_5000": {
+        "start_balance": 5000,
+        "final_equity": 11194.520046883377,
+        "net_return": 1.2389040093766757,
+        "trades_taken": 373,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 14,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.1031861750367241,
+        "fees_paid": 2241.326012663826,
+        "halted": true
+      },
+      "account_5000_no_dd_halt": {
+        "start_balance": 5000,
+        "final_equity": 13295.982417675525,
+        "net_return": 1.659196483535105,
+        "trades_taken": 521,
+        "trades_offered": 541,
+        "skipped": {
+          "cooldown": 20
+        },
+        "max_drawdown_realised": 0.15088959603714458,
+        "fees_paid": 3781.116663135415,
+        "halted": false
+      },
+      "costs_x2": {
+        "expectancy_r": 0.0010452656035259485,
+        "net_compounded": 0.7033873367877939
+      },
+      "slippage_plus_0.1pct": {
+        "expectancy_r": 0.001373883184055006,
+        "net_compounded": 1.028184970016691
+      },
+      "stop_slippage_0.3pct": {
+        "expectancy_r": 0.001693100167583694,
+        "net_compounded": 1.387619164359576
+      },
+      "missed_fills_10pct": {
+        "expectancy_r": 0.002145253711395309,
+        "trades": 493
+      },
+      "partial_fills_50pct_on_25pct": {
+        "expectancy_r": 0.001648105853986511
+      },
+      "crash_windows": {
+        "2018_bear": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": false
+        },
+        "covid_crash": {
+          "trades": 2,
+          "net": -0.010037688326295147,
+          "oos": true
+        },
+        "may_2021": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": true
+        },
+        "luna_2022": {
+          "trades": 6,
+          "net": -0.02671616155474943,
+          "oos": true
+        },
+        "ftx_2022": {
+          "trades": 4,
+          "net": -0.01321121408908088,
+          "oos": true
+        }
+      }
+    },
+    "C_breakout@1h+gated": {
+      "account_50": {
+        "start_balance": 50,
+        "final_equity": 98.3591274977384,
+        "net_return": 0.9671825499547679,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10290469163688284,
+        "fees_paid": 17.766599955746617,
+        "halted": true
+      },
+      "account_50_no_dd_halt": {
+        "start_balance": 50,
+        "final_equity": 116.77554291787962,
+        "net_return": 1.3355108583575923,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.1499208571212475,
+        "fees_paid": 31.180641369176826,
+        "halted": false
+      },
+      "account_100": {
+        "start_balance": 100,
+        "final_equity": 196.9946701632312,
+        "net_return": 0.969946701632312,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10303503072296388,
+        "fees_paid": 35.672504435344855,
+        "halted": true
+      },
+      "account_100_no_dd_halt": {
+        "start_balance": 100,
+        "final_equity": 234.00133417646254,
+        "net_return": 1.3400133417646254,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.15026355590699314,
+        "fees_paid": 62.6633131358647,
+        "halted": false
+      },
+      "account_250": {
+        "start_balance": 250,
+        "final_equity": 492.37283636378413,
+        "net_return": 0.9694913454551366,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.1031240413495175,
+        "fees_paid": 89.3058630176457,
+        "halted": true
+      },
+      "account_250_no_dd_halt": {
+        "start_balance": 250,
+        "final_equity": 584.8003915431393,
+        "net_return": 1.3392015661725574,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.1506295151628954,
+        "fees_paid": 156.93264889731472,
+        "halted": false
+      },
+      "account_500": {
+        "start_balance": 500,
+        "final_equity": 985.0537797195718,
+        "net_return": 0.9701075594391437,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10315248389467938,
+        "fees_paid": 178.75860977807938,
+        "halted": true
+      },
+      "account_500_no_dd_halt": {
+        "start_balance": 500,
+        "final_equity": 1170.0351416028216,
+        "net_return": 1.3400702832056433,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.15079021167886078,
+        "fees_paid": 314.1577258401042,
+        "halted": false
+      },
+      "account_1000": {
+        "start_balance": 1000,
+        "final_equity": 1970.2971201844507,
+        "net_return": 0.9702971201844508,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10317562245151587,
+        "fees_paid": 357.6504366767768,
+        "halted": true
+      },
+      "account_1000_no_dd_halt": {
+        "start_balance": 1000,
+        "final_equity": 2340.2025074858707,
+        "net_return": 1.3402025074858708,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.1508659626245615,
+        "fees_paid": 628.5733762900288,
+        "halted": false
+      },
+      "account_5000": {
+        "start_balance": 5000,
+        "final_equity": 9852.537466868149,
+        "net_return": 0.9705074933736297,
+        "trades_taken": 293,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 13,
+          "drawdown_halt": 154
+        },
+        "max_drawdown_realised": 0.10318615788454999,
+        "fees_paid": 1788.782400733002,
+        "halted": true
+      },
+      "account_5000_no_dd_halt": {
+        "start_balance": 5000,
+        "final_equity": 11702.279398204773,
+        "net_return": 1.3404558796409547,
+        "trades_taken": 441,
+        "trades_offered": 460,
+        "skipped": {
+          "cooldown": 19
+        },
+        "max_drawdown_realised": 0.1508815608687406,
+        "fees_paid": 3143.99596996471,
+        "halted": false
+      },
+      "costs_x2": {
+        "expectancy_r": 0.0010712973504567506,
+        "net_compounded": 0.5891110745471531
+      },
+      "slippage_plus_0.1pct": {
+        "expectancy_r": 0.001417407224600824,
+        "net_compounded": 0.85787905763054
+      },
+      "stop_slippage_0.3pct": {
+        "expectancy_r": 0.0017327622300751056,
+        "net_compounded": 1.1293762398178746
+      },
+      "missed_fills_10pct": {
+        "expectancy_r": 0.002138800663364437,
+        "trades": 419
+      },
+      "partial_fills_50pct_on_25pct": {
+        "expectancy_r": 0.002146733883645078
+      },
+      "crash_windows": {
+        "2018_bear": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": false
+        },
+        "covid_crash": {
+          "trades": 2,
+          "net": -0.010037688326295147,
+          "oos": true
+        },
+        "may_2021": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": true
+        },
+        "luna_2022": {
+          "trades": 6,
+          "net": -0.02671616155474943,
+          "oos": true
+        },
+        "ftx_2022": {
+          "trades": 4,
+          "net": -0.01321121408908088,
+          "oos": true
+        }
+      }
+    },
+    "C_breakout@4h": {
+      "account_50": {
+        "start_balance": 50,
+        "final_equity": 68.05650570668426,
+        "net_return": 0.36113011413368534,
+        "trades_taken": 78,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1,
+          "below_min_notional": 70
+        },
+        "max_drawdown_realised": 0.03285102976577404,
+        "fees_paid": 1.6454524627600262,
+        "halted": false
+      },
+      "account_50_no_dd_halt": {
+        "start_balance": 50,
+        "final_equity": 68.05650570668426,
+        "net_return": 0.36113011413368534,
+        "trades_taken": 78,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1,
+          "below_min_notional": 70
+        },
+        "max_drawdown_realised": 0.03285102976577404,
+        "fees_paid": 1.6454524627600262,
+        "halted": false
+      },
+      "account_100": {
+        "start_balance": 100,
+        "final_equity": 149.67496289565386,
+        "net_return": 0.49674962895653874,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03332759856103245,
+        "fees_paid": 5.32669738784348,
+        "halted": false
+      },
+      "account_100_no_dd_halt": {
+        "start_balance": 100,
+        "final_equity": 149.67496289565386,
+        "net_return": 0.49674962895653874,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03332759856103245,
+        "fees_paid": 5.32669738784348,
+        "halted": false
+      },
+      "account_250": {
+        "start_balance": 250,
+        "final_equity": 374.7875710636005,
+        "net_return": 0.499150284254402,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03364089867762643,
+        "fees_paid": 13.4407916142954,
+        "halted": false
+      },
+      "account_250_no_dd_halt": {
+        "start_balance": 250,
+        "final_equity": 374.7875710636005,
+        "net_return": 0.499150284254402,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03364089867762643,
+        "fees_paid": 13.4407916142954,
+        "halted": false
+      },
+      "account_500": {
+        "start_balance": 500,
+        "final_equity": 750.1959712884423,
+        "net_return": 0.5003919425768846,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.033661985747443356,
+        "fees_paid": 26.961397964232667,
+        "halted": false
+      },
+      "account_500_no_dd_halt": {
+        "start_balance": 500,
+        "final_equity": 750.1959712884423,
+        "net_return": 0.5003919425768846,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.033661985747443356,
+        "fees_paid": 26.961397964232667,
+        "halted": false
+      },
+      "account_1000": {
+        "start_balance": 1000,
+        "final_equity": 1500.837455895462,
+        "net_return": 0.500837455895462,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03370842688187805,
+        "fees_paid": 53.98839712934317,
+        "halted": false
+      },
+      "account_1000_no_dd_halt": {
+        "start_balance": 1000,
+        "final_equity": 1500.837455895462,
+        "net_return": 0.500837455895462,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03370842688187805,
+        "fees_paid": 53.98839712934317,
+        "halted": false
+      },
+      "account_5000": {
+        "start_balance": 5000,
+        "final_equity": 7505.472615421637,
+        "net_return": 0.5010945230843273,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03373605872020032,
+        "fees_paid": 270.2277639375324,
+        "halted": false
+      },
+      "account_5000_no_dd_halt": {
+        "start_balance": 5000,
+        "final_equity": 7505.472615421637,
+        "net_return": 0.5010945230843273,
+        "trades_taken": 148,
+        "trades_offered": 149,
+        "skipped": {
+          "cooldown": 1
+        },
+        "max_drawdown_realised": 0.03373605872020032,
+        "fees_paid": 270.2277639375324,
+        "halted": false
+      },
+      "costs_x2": {
+        "expectancy_r": 0.002307233179116856,
+        "net_compounded": 0.3978638830590431
+      },
+      "slippage_plus_0.1pct": {
+        "expectancy_r": 0.0024730688366187896,
+        "net_compounded": 0.4321252450628541
+      },
+      "stop_slippage_0.3pct": {
+        "expectancy_r": 0.0027429534250109112,
+        "net_compounded": 0.4890900451193285
+      },
+      "missed_fills_10pct": {
+        "expectancy_r": 0.0025904711984461436,
+        "trades": 135
+      },
+      "partial_fills_50pct_on_25pct": {
+        "expectancy_r": 0.002685371596149154
+      },
+      "crash_windows": {
+        "2018_bear": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": false
+        },
+        "covid_crash": {
+          "trades": 1,
+          "net": -0.0050129209799758545,
+          "oos": true
+        },
+        "may_2021": {
+          "trades": 0,
+          "net": 0.0,
+          "oos": true
+        },
+        "luna_2022": {
+          "trades": 1,
+          "net": -0.005022897975573426,
+          "oos": true
+        },
+        "ftx_2022": {
+          "trades": 1,
+          "net": 3.0230423861077327e-05,
+          "oos": true
+        }
+      }
+    }
+  }
+}

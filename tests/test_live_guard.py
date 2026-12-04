@@ -42,8 +42,12 @@ def make_root(tmp_path: Path) -> Path:
     comp["api_key_permissions_verified"] = {k: True for k in comp["api_key_permissions_verified"]}
     comp["supported_order_types_verified"] = {k: True for k in comp["supported_order_types_verified"]}
     (root / "config" / "compliance.json").write_text(json.dumps(comp))
-    (root / "reports" / "gate_report.json").write_text(json.dumps(
-        {"overall": "PASS", "strategy_fingerprint": G.strategy_fingerprint(cfg)}))
+    fp = G.code_fingerprint(root)
+    (root / "reports" / "VALIDATION_GATE.json").write_text(json.dumps(
+        {"verdicts": {"real_money_readiness": "PASS"}, "code_fingerprint": fp,
+         "requirements": [{"id": i, "name": f"req{i}", "status": "PASS"} for i in range(1, 21)]}))
+    (root / "reports" / "INDEPENDENT_REVIEW.json").write_text(json.dumps(
+        {"verdict": "approved", "reviewer": "independent reviewer", "code_fingerprint": fp}))
     (root / "reports" / "paper_evidence.json").write_text(json.dumps({"continuous_days": 90, "unresolved_incidents": False}))
     return root
 
@@ -74,10 +78,13 @@ def test_example_template_fails_unmodified(tmp_path: Path) -> None:
     assert not res.ok and any("exchange name" in f for f in res.failures)
 
 
-@pytest.mark.parametrize("gate", [None, {"overall": "FAIL"}, {"overall": "INCONCLUSIVE"}])
+@pytest.mark.parametrize("gate", [None, {"verdicts": {"real_money_readiness": "FAIL"}},
+                                  {"verdicts": {"real_money_readiness": "INCONCLUSIVE"}},
+                                  {"verdicts": {"real_money_readiness": "PASS"},
+                                   "requirements": [{"id": 9, "name": "paper", "status": "PENDING"}]}])
 def test_missing_or_failing_gate_blocks(tmp_path: Path, gate: dict | None) -> None:
     root = make_root(tmp_path)
-    p = root / "reports" / "gate_report.json"
+    p = root / "reports" / "VALIDATION_GATE.json"
     if gate is None:
         p.unlink()
     else:
@@ -85,11 +92,37 @@ def test_missing_or_failing_gate_blocks(tmp_path: Path, gate: dict | None) -> No
     assert not G.preflight(root / "config.live.json", root, ENV, NOW).ok
 
 
-def test_gate_for_different_strategy_blocks(tmp_path: Path) -> None:
+def test_gate_for_different_code_blocks(tmp_path: Path) -> None:
     root = make_root(tmp_path)
-    (root / "reports" / "gate_report.json").write_text(json.dumps({"overall": "PASS", "strategy_fingerprint": "other"}))
+    p = root / "reports" / "VALIDATION_GATE.json"
+    g = json.loads(p.read_text())
+    g["code_fingerprint"] = "other"
+    p.write_text(json.dumps(g))
     res = G.preflight(root / "config.live.json", root, ENV, NOW)
-    assert any("different strategy" in f for f in res.failures)
+    assert any("different code" in f for f in res.failures)
+
+
+def test_missing_independent_review_blocks(tmp_path: Path) -> None:
+    root = make_root(tmp_path)
+    (root / "reports" / "INDEPENDENT_REVIEW.json").unlink()
+    assert any("independent review" in f for f in G.preflight(root / "config.live.json", root, ENV, NOW).failures)
+
+
+def test_activation_invalidated_by_code_or_risk_change(tmp_path: Path) -> None:
+    root = make_root(tmp_path)
+    res = G.preflight(root / "config.live.json", root, ENV, NOW)
+    assert res.ok, res.failures
+    cfg = json.loads((root / "config.live.json").read_text())
+    sd = root / "state"
+    G.write_activation(sd, res.evidence, "op", NOW)
+    (root / "config" / "risk.live.json").write_text((root / "config" / "risk.live.json").read_text().replace("50", "51"))
+    ok, msg = G.verify_and_consume_activation(sd, cfg, NOW, root=root)
+    assert not ok and "changed since activation" in msg
+    (root / "config" / "risk.live.json").write_text((root / "config" / "risk.live.json").read_text().replace("51", "50"))
+    (root / "backend" / "trademind").mkdir(parents=True)
+    (root / "backend" / "trademind" / "x.py").write_text("print(1)")
+    ok, msg = G.verify_and_consume_activation(sd, cfg, NOW, root=root)
+    assert not ok and "code changed" in msg
 
 
 def test_missing_paper_evidence_blocks(tmp_path: Path) -> None:
@@ -179,16 +212,17 @@ def test_activation_single_use_expiry_and_fingerprint(tmp_path: Path) -> None:
     root = make_root(tmp_path)
     cfg = json.loads((root / "config.live.json").read_text())
     sd = tmp_path / "state"
-    ok, msg = G.verify_and_consume_activation(sd, cfg, NOW)
+    ok, msg = G.verify_and_consume_activation(sd, cfg, NOW, root=root)
     assert not ok and "no live activation" in msg  # default: nothing activated
-    ev = {"config_fingerprint": G.live_fingerprint(cfg)}
+    res = G.preflight(root / "config.live.json", root, ENV, NOW)
+    ev = res.evidence
     G.write_activation(sd, ev, "op", NOW)
     changed = {**cfg, "available_capital": 49}
-    assert not G.verify_and_consume_activation(sd, changed, NOW + timedelta(minutes=1))[0]
-    assert G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=1))[0]
-    assert not G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=2))[0]  # consumed
+    assert not G.verify_and_consume_activation(sd, changed, NOW + timedelta(minutes=1), root=root)[0]
+    assert G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=1), root=root)[0]
+    assert not G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=2), root=root)[0]  # consumed
     G.write_activation(sd, ev, "op", NOW)
-    assert not G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=30))[0]  # expired
+    assert not G.verify_and_consume_activation(sd, cfg, NOW + timedelta(minutes=30), root=root)[0]  # expired
 
 
 def test_makefile_default_target_is_not_live() -> None:

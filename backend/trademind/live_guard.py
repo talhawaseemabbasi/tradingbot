@@ -160,17 +160,37 @@ def preflight(
     except Exception as exc:  # validation errors
         failures.append(f"live risk config invalid: {exc}")
 
-    # Research gate.
-    gate_path = root / tm.get("gate_report", "reports/gate_report.json")
+    # Validation gate (V2): every live requirement PASS, tied to the current code fingerprint.
+    gate_path = root / tm.get("gate_report", "reports/VALIDATION_GATE.json")
+    code_fp = code_fingerprint(root)
     if not gate_path.exists():
-        failures.append(f"gate report missing: {gate_path} (run make validate)")
+        failures.append(f"validation gate missing: {gate_path} (run make report)")
     else:
         gate = json.loads(gate_path.read_text())
-        if gate.get("overall") != "PASS":
-            failures.append(f"gate report overall={gate.get('overall')} (must be PASS)")
-        if gate.get("strategy_fingerprint") and gate["strategy_fingerprint"] != _strategy_fp(cfg):
-            failures.append("gate report was produced for a different strategy/model configuration")
+        verdict = (gate.get("verdicts") or {}).get("real_money_readiness")
+        if verdict != "PASS":
+            failures.append(f"validation gate real_money_readiness={verdict} (must be PASS)")
+        reqs = gate.get("requirements") or []
+        if not reqs:
+            failures.append("validation gate lists no live requirements")
+        for r in reqs:
+            if r.get("status") != "PASS":
+                failures.append(f"live requirement {r.get('id')} '{r.get('name')}' is {r.get('status')}")
+        if gate.get("code_fingerprint") != code_fp:
+            failures.append("validation gate was produced for different code (re-run validation)")
         evidence["gate_sha256"] = _sha256_file(gate_path)
+    review = root / "reports" / "INDEPENDENT_REVIEW.json"
+    if not review.exists():
+        failures.append("independent review record missing (reports/INDEPENDENT_REVIEW.json)")
+    else:
+        rv = json.loads(review.read_text())
+        if rv.get("verdict") != "approved" or not rv.get("reviewer") or rv.get("code_fingerprint") != code_fp:
+            failures.append("independent review must be 'approved', name the reviewer and match the current code")
+    evidence["code_fingerprint"] = code_fp
+    registry = root / "config" / "approved_strategies.json"
+    evidence["registry_sha256"] = _sha256_file(registry) if registry.exists() else None
+    if risk_path.exists():
+        evidence["risk_sha256"] = _sha256_file(risk_path)
 
     # Paper evidence.
     paper_path = root / "reports" / "paper_evidence.json"
@@ -204,6 +224,16 @@ def preflight(
     evidence["config_fingerprint"] = live_fingerprint(cfg)
     evidence["config_sha256"] = _sha256_file(config_path)
     return PreflightResult(not failures, failures, evidence)
+
+
+def code_fingerprint(root: Path) -> str:
+    """SHA-256 over every Python source that can influence trading decisions."""
+    h = hashlib.sha256()
+    for d in ("backend/trademind", "user_data/strategies", "user_data/freqaimodels"):
+        for f in sorted((root / d).rglob("*.py")) if (root / d).exists() else []:
+            h.update(str(f.relative_to(root)).encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
 
 
 def _strategy_fp(cfg: Mapping[str, Any]) -> str:
@@ -273,10 +303,12 @@ def write_activation(state_dir: Path, evidence: dict[str, Any], operator: str, n
 
 
 def verify_and_consume_activation(
-    state_dir: Path, config: Mapping[str, Any], now: datetime | None = None,
+    state_dir: Path, config: Mapping[str, Any], now: datetime | None = None, root: Path | None = None,
 ) -> tuple[bool, str]:
-    """Called by the strategy at live start-up. Single use; fails closed on any problem."""
+    """Called by the strategy at live start-up. Single use; fails closed on any problem. The activation is tied
+    to the code, risk config, strategy registry and validation gate that were checked by the preflight."""
     now = now or datetime.now(UTC)
+    root = root or Path.cwd()
     path = state_dir / ACTIVATION_FILE
     if not path.exists():
         return False, "no live activation record (run `make live` interactively)"
@@ -294,6 +326,17 @@ def verify_and_consume_activation(
         return False, "activation expired; re-run `make live`"
     if rec.get("config_fingerprint") != live_fingerprint(config):
         return False, "running config differs from the config approved at activation"
+    ev = rec.get("evidence") or {}
+    if ev.get("code_fingerprint") != code_fingerprint(root):
+        return False, "code changed since activation (stale approval)"
+    tm = config.get("trademind") or {}
+    checks = {"risk_sha256": root / tm.get("risk_config", "config/risk.live.json"),
+              "registry_sha256": root / "config" / "approved_strategies.json",
+              "gate_sha256": root / tm.get("gate_report", "reports/VALIDATION_GATE.json")}
+    for key, path in checks.items():
+        cur = _sha256_file(path) if path.exists() else None
+        if ev.get(key) != cur:
+            return False, f"{path.name} changed since activation (stale approval)"
     rec["consumed_at"] = now.isoformat()
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(rec, indent=2))

@@ -1,0 +1,8 @@
+{
+  "_comment": "AI shadow bot: FreqAI LightGBM retrains every 24h on live data and every candidate passes the promotion gate, but entries are disabled by design (shadow_only). Separate state, DB and model identifier.",
+  "bot_name": "trademind-ai-shadow",
+  "db_url": "sqlite:///user_data/state/ai_shadow/tradesv3.ai_shadow.sqlite",
+  "api_server": {"enabled": false},
+  "freqai": {"identifier": "trademind-ai-shadow-v1"},
+  "trademind": {"state_dir": "user_data/state/ai_shadow", "shadow_only": true}
+}

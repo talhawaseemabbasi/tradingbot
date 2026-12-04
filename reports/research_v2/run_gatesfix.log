@@ -1,0 +1,36 @@
+ Container tradebot-research-v2 Creating 
+ Container tradebot-research-v2 Created 
+V2 research code=d9753774b8e8 dev=2019-01-01->2025-06-01 blocks=13
+[10:39:05] stage families
+  market 15m built in 1s (545078 rows)
+  skip A_trend@15m (checkpoint)
+  skip B_mean_reversion@15m (checkpoint)
+  skip C_breakout@15m (checkpoint)
+  skip D_momentum@15m (checkpoint)
+  skip E_pullback@15m (checkpoint)
+  market 1h built in 0s (136296 rows)
+  skip A_trend@1h (checkpoint)
+  skip B_mean_reversion@1h (checkpoint)
+  skip C_breakout@1h (checkpoint)
+  skip D_momentum@1h (checkpoint)
+  skip E_pullback@1h (checkpoint)
+  market 4h built in 0s (34106 rows)
+  skip A_trend@4h (checkpoint)
+  skip B_mean_reversion@4h (checkpoint)
+  skip C_breakout@4h (checkpoint)
+  skip D_momentum@4h (checkpoint)
+  skip E_pullback@4h (checkpoint)
+  market 1d built in 0s (5690 rows)
+  skip A_trend@1d (checkpoint)
+  skip B_mean_reversion@1d (checkpoint)
+  skip C_breakout@1d (checkpoint)
+  skip D_momentum@1d (checkpoint)
+  skip E_pullback@1d (checkpoint)
+[10:40:10] stage families done in 65s
+[10:40:10] stage gates
+  gates: 71 candidates, DEV_PASS=[]
+[10:40:11] stage gates done in 1s
+[10:40:11] stage stress
+  stress: ['C_breakout@1h', 'C_breakout@1h+gated', 'C_breakout@4h']
+[10:40:13] stage stress done in 2s
+[10:40:13] stage features

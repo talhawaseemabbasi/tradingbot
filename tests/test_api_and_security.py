@@ -164,3 +164,53 @@ def test_no_secrets_committed_in_configs() -> None:
         assert cfg["exchange"]["key"] == "" and cfg["exchange"]["secret"] == ""
         assert cfg["api_server"]["password"] == "" and cfg["api_server"]["jwt_secret_key"] == ""
     assert ".env" in (ROOT / ".gitignore").read_text()
+
+
+V2_PATHS = ["/api/v2/performance", "/api/v2/scanner", "/api/v2/positions", "/api/v2/risk", "/api/v2/models",
+            "/api/v2/system", "/api/v2/deployment", "/api/v2/reports"]
+
+
+@pytest.mark.parametrize("path", V2_PATHS)
+def test_v2_endpoints_require_token_and_never_invent_numbers(settings: ApiSettings, path: str) -> None:
+    c = client(settings)
+    assert c.get(path).status_code == 401
+    r = c.get(path, headers=auth())
+    assert r.status_code == 200
+    body = r.json()
+    assert body["mode"] == "paper"
+    if "evidence" in body:
+        assert body["evidence"] in ("paper", "backtest+paper")
+    if path == "/api/v2/performance":
+        assert body["overall"]["trades"] == 0 and body["errors"]  # Freqtrade unreachable -> empty, flagged
+    if path == "/api/v2/risk":
+        assert body["exposure"] is None or isinstance(body["exposure"], float)
+    for m in ("post", "put", "delete"):
+        assert getattr(c, m)(path, headers=auth()).status_code in (404, 405)
+
+
+def test_rate_limit_returns_429(settings: ApiSettings, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("TRADEMIND_API_RATE_PER_MIN", "5")
+    c = client(settings)
+    codes = [c.get("/api/health").status_code for _ in range(8)]
+    assert codes[:5] == [200] * 5 and 429 in codes[5:]
+
+
+def test_secret_scanner_detects_and_ignores_correctly(tmp_path: Path) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("security_check", ROOT / "scripts" / "security_check.py")
+    sc = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(sc)
+    bad = tmp_path / "bad.env"
+    bad.write_text("API_KEY=Zx81kQpLm2Vb7Nc4Hd9Rt6Yw3Ue5Ia0So1\nTOKEN=\nNEXT=1\n")
+    ok = tmp_path / "ok.env"
+    ok.write_text("PASSWORD=change-me-generated-by-make-setup\nTOKEN=\nAPI_KEY=\n")
+    pem = tmp_path / "k.txt"
+    pem.write_text("-----BEGIN PRIVATE KEY-----\nabc\n")
+    import trademind  # noqa: F401
+    sc.ROOT = tmp_path
+    hits = sc.secret_scan([bad, ok, pem])
+    files = {h["file"] for h in hits}
+    assert files == {"bad.env", "k.txt"}
+    assert all("Zx81kQpLm2Vb7Nc4" not in h["match"] for h in hits)  # findings never echo the full secret

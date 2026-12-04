@@ -27,3 +27,21 @@ Every response object includes `"mode": "paper" | "live"` at top level, or is a 
 | `GET /api/equity?limit=2000` | `{"mode","items":[{"ts","equity","realized","unrealized","fees","hwm","drawdown"}]}` oldest first |
 | `GET /api/model` | `{"mode","pairs":{pair:{"approved_trained_ts","approved_at","age_hours","last_rejection_at","last_rejection_reasons","metrics"}},"history":[registry records, newest first]}` |
 | `GET /api/logs?lines=200` | `{"mode","items":[str]}` (already redacted) |
+
+## V2 endpoints (dashboard control centre)
+
+All require the bearer token and are GET-only. Performance responses carry `evidence` = `"paper"` | `"live"`
+(the API never serves backtest numbers as account performance). `null` = unavailable; reasons in `errors`.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/v2/performance` | `{"mode","evidence","overall":Stats,"periods":{"daily":Stats,"weekly":Stats,"monthly":Stats},"by_strategy":{tag:Stats},"by_pair":{pair:Stats},"equity":[{"ts","equity"}],"drawdown":[{"ts","drawdown"}],"errors":[str]}` where `Stats = {"trades","win_rate","profit_factor","avg_win","avg_loss","expectancy","net","fees"}` (USDT; win_rate fraction) |
+| `GET /api/v2/scanner` | `{"mode","items":[{"pair","candle_ts","recorded_at","decision":"BUY"/"SELL"/"HOLD"/"SUSPEND","regime","strategy","reasons":[str],"shadow_entries":[str],"prediction","prediction_uncertainty","last_close"}],"errors"}` |
+| `GET /api/v2/positions` | `{"mode","evidence","items":[{"trade_id","pair","strategy","open_date","open_rate","amount","stake_amount","current_rate","unrealized_pnl","stop_loss","take_profit","fees","pending_orders":[{"side","type","status","amount","filled","price"}]}],"errors"}` |
+| `GET /api/v2/risk` | `{"mode","kill_switch":bool,"halts":{},"cooldown_until","daily_loss","daily_loss_utilisation","drawdown","drawdown_utilisation","exposure","open_risk","open_risk_utilisation","consecutive_losses","consecutive_loss_limit","limits":{},"errors"}` (fractions; utilisation = value / limit) |
+| `GET /api/v2/models` | `{"mode","strategies":[registry entries with id,family,tf,params,mode("paper"/"shadow")],"strategy_status":{},"research_overall","research_generated_at","freqai_candidates":[registry records],"promoted","rejected","last_training","next_scheduled":{job:ts},"evidence"}` |
+| `GET /api/v2/system` | `{"mode","workers":{"paper_bot":{"heartbeat","age_seconds"},"scheduler":{"heartbeat","last_runs":{}}},"exchange_connectivity":{"freqtrade_api":bool},"data_freshness":{"PAIR TF":{"last","stale_hours"}},"data_manifest_generated_at","database":{"risk_db":bool},"last_reconciliation","recent_errors":[{"ts","severity","kind","message"}],"docker":str,"errors"}` |
+| `GET /api/v2/deployment` | `{"mode","research":{},"verdicts":{name:"PASS"/"FAIL"/"INCONCLUSIVE"},"backtesting":{},"stress_testing":{},"security":{},"paper":{...}or null,"live_eligibility":str,"live_configured":bool,"outstanding":[str],"evidence_labels":{}}` |
+| `GET /api/v2/reports?limit=30` | `{"mode","evidence","items":[summary objects: {"period","start","end","starting_balance","ending_balance","realized","unrealized","fees","trades","wins","losses","win_rate","profit_factor","max_drawdown","strategies","risk_status"}]}` |
+
+Rate limit: `429` after `TRADEMIND_API_RATE_PER_MIN` (default 240) requests per client per minute.

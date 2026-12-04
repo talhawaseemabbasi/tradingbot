@@ -29,21 +29,23 @@ x-common: &common
     options: {max-size: "20m", max-file: "5"}
 
 services:
-  # Paper trading bot (Freqtrade dry-run + FreqAI). Container name requested by the operator.
+  # Paper trading bot: V2 decision engine (Freqtrade dry-run). Holds cash unless a strategy is approved.
   tradebot:
     <<: *common
     container_name: tradebot
     command: >-
-      trade --config config.paper.json --strategy TradeMindStrategy
-      --freqaimodel TradeMindLGBMRegressor --logfile user_data/logs/paper/freqtrade.log
+      trade --config config.paper.json --config config/overrides/paper_v2.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/paper/freqtrade.log
     environment:
       # Inside the container the API must listen on all interfaces; the host port is localhost-only.
       FREQTRADE__API_SERVER__LISTEN_IP_ADDRESS: 0.0.0.0
     ports:
       - "127.0.0.1:8080:8080"
-    # Bounded restarts: a crash loop stops instead of repeatedly restarting into an unsafe state.
-    # Risk halts and the kill switch are persisted, so a restart never re-enables entries by itself.
-    restart: on-failure:3
+    # Restarts after crashes and after Docker/computer restarts (24/7). Safe because every start
+    # reconciles state before any entry, and risk halts + the kill switch are persisted on disk.
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 2.0
     stop_grace_period: 60s
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/ping', timeout=5)"]
@@ -51,6 +53,37 @@ services:
       timeout: 10s
       retries: 3
       start_period: 300s
+
+  # AI shadow bot: FreqAI LightGBM retrains every 24h with the champion/challenger gate on live data,
+  # but never opens positions (trademind.shadow_only). Produces prospective model evidence.
+  tradebot-ai-shadow:
+    <<: *common
+    container_name: tradebot-ai-shadow
+    command: >-
+      trade --config config.paper.json --config config/overrides/ai_shadow.json
+      --strategy TradeMindStrategy --freqaimodel TradeMindLGBMRegressor
+      --logfile user_data/logs/ai_shadow/freqtrade.log
+    restart: unless-stopped
+    mem_limit: 3g
+    cpus: 2.0
+
+  # Scheduler + watchdog: data sync, summaries, backups, degradation monitor, stale-heartbeat alerts.
+  tradebot-scheduler:
+    <<: *common
+    container_name: tradebot-scheduler
+    entrypoint: ["python", "-m", "trademind.scheduler"]
+    command: []
+    environment:
+      TRADEMIND_MODE: paper
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,datetime as d;s=json.load(open('user_data/state/scheduler.json'));t=d.datetime.fromisoformat(s['heartbeat']);assert (d.datetime.now(d.timezone.utc)-t).total_seconds()<300"]
+      interval: 120s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 
   # Read-only monitoring API + dashboard (serves frontend/dist if built).
   tradebot-api:
@@ -67,10 +100,13 @@ services:
       - ./user_data:/workspace/user_data:ro
       - ./config:/workspace/config:ro
       - ./config.paper.json:/workspace/config.paper.json:ro
+      - ./reports:/workspace/reports:ro
       - ./frontend/dist:/workspace/frontend/dist:ro
     ports:
       - "127.0.0.1:8090:8090"
-    restart: on-failure:3
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
     depends_on:
       - tradebot
 

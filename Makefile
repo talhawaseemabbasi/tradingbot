@@ -15,6 +15,7 @@ HOSTPY := PYTHONPATH=backend python3
 
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \
+        train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
         compose-check frontend
 
@@ -51,10 +52,41 @@ analysis:  ## Freqtrade lookahead-analysis + recursive-analysis
 report validate:  ## metrics, regimes, bootstrap CIs and preregistered gates -> reports/
 	$(PY) scripts/report.py
 
-paper:  ## start paper trading (dry-run) + read-only API/dashboard in the background
+research:  ## V2 pre-registered research (strategy families, ML, signal study, gates, stress) -> reports/research_v2
+	$(PY) scripts/research_v2.py run
+
+train:  ## V2 ML studies only (meta-labelling, direct models); production FreqAI retrains inside the bot
+	$(PY) scripts/research_v2.py run --stages ml,gates
+
+research-holdout:  ## open the LOCKED V2 holdout once (refuses unless a candidate passed every development gate)
+	$(PY) scripts/research_v2.py holdout --confirm
+
+paper:  ## start paper stack: tradebot (V2 decision engine), AI shadow, scheduler/watchdog, read-only API/dashboard
 	@test -f .env || python3 scripts/setup.py
-	docker compose up -d tradebot tradebot-api
+	docker compose up -d tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api
 	@echo "Paper bot: container 'tradebot'. Dashboard/API: http://127.0.0.1:8090 (token in .env)"
+
+dashboard: frontend  ## build the dashboard and (re)start the API that serves it
+	docker compose up -d tradebot-api
+	@echo "Open http://127.0.0.1:8090 and paste TRADEMIND_API_TOKEN from .env"
+
+MODE ?= paper
+
+backup:  ## consistent snapshot of state DBs (user_data/backups/<MODE>/<ts>); MODE=paper by default
+	$(PY) scripts/backup_cli.py backup $(MODE)
+
+restore:  ## restore a snapshot (stops the bot first): make restore BACKUP=user_data/backups/paper/<ts>
+	@test -n "$(BACKUP)" || (echo "usage: make restore BACKUP=user_data/backups/paper/<ts>"; exit 2)
+	docker compose stop tradebot
+	$(PY) scripts/backup_cli.py restore $(MODE) $(BACKUP)
+
+security:  ## secret scan, config hardening, pip-audit + npm audit -> reports/security_status.json
+	.venv/bin/python scripts/security_check.py
+
+test-local:  ## test suite in the local .venv
+	PYTHONPATH=backend .venv/bin/python -m pytest -q -p no:cacheprovider
+
+live-check: live-preflight  ## alias: every live prerequisite (expected to FAIL until the checklist is complete)
 
 paper-local:  ## run paper trading in the foreground from .venv (no Docker)
 	set -a; source .env; set +a; $(FT) trade --config config.paper.json --strategy TradeMindStrategy \
@@ -66,11 +98,11 @@ frontend:  ## build the dashboard (served by tradebot-api at http://127.0.0.1:80
 status:  ## risk / kill switch / heartbeat / last decisions
 	$(HOSTPY) scripts/tm.py status
 
-logs:  ## follow paper bot logs
-	docker compose logs -f --tail 200 tradebot
+logs:  ## follow paper bot + scheduler logs
+	docker compose logs -f --tail 200 tradebot tradebot-scheduler
 
 stop:  ## graceful stop of paper services (positions are NOT liquidated)
-	docker compose stop tradebot tradebot-api
+	docker compose stop tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api
 
 kill:  ## ENGAGE persistent kill switch (blocks entries; exits/stops stay managed)
 	$(HOSTPY) scripts/tm.py kill --reason "$${REASON:-manual kill switch}"
