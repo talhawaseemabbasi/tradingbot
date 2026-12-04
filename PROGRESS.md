@@ -3,7 +3,7 @@
 Single source of truth for what is done, running, pending or blocked; updated as work proceeds so an interrupted
 session can resume. `[x]` done · `[~]` running · `[ ]` pending · `[!]` blocked (reason given).
 
-Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `c7fecf5`.
+Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c`.
 
 ## Phase 1 — finish and audit V1
 - [x] Extended data download 2017-08-17 → latest closed candle (5m/15m/1h/4h/1d), manifest OK (0 duplicates; outages flagged)
