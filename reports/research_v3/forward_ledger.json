@@ -29,6 +29,12 @@
           "kind": "code_update",
           "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
           "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
+        },
+        {
+          "ts": "2026-12-04T21:35:06+00:00",
+          "kind": "code_update",
+          "message": "V6 restart (commit 732b927): order-journal order-history pagination guard (live-only). Backtests identical old vs new (reports/research_v6/equivalence_v6.json). Same DB/state, no reset.",
+          "code_fingerprint": "8e0120b0d1280fc37754eee002c5da123fb193d987bbf66122f4ba547954338c"
         }
       ]
     },
@@ -60,6 +66,12 @@
           "kind": "code_update",
           "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
           "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
+        },
+        {
+          "ts": "2026-12-04T21:35:06+00:00",
+          "kind": "code_update",
+          "message": "V6 restart (commit 732b927): order-journal order-history pagination guard (live-only). Backtests identical old vs new (reports/research_v6/equivalence_v6.json). Same DB/state, no reset.",
+          "code_fingerprint": "8e0120b0d1280fc37754eee002c5da123fb193d987bbf66122f4ba547954338c"
         }
       ]
     },
@@ -91,6 +103,12 @@
           "kind": "code_update",
           "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
           "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
+        },
+        {
+          "ts": "2026-12-04T21:35:06+00:00",
+          "kind": "code_update",
+          "message": "V6 restart (commit 732b927): order-journal order-history pagination guard (live-only). Backtests identical old vs new (reports/research_v6/equivalence_v6.json). Same DB/state, no reset.",
+          "code_fingerprint": "8e0120b0d1280fc37754eee002c5da123fb193d987bbf66122f4ba547954338c"
         }
       ]
     },
@@ -122,6 +140,12 @@
           "kind": "code_update",
           "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
           "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
+        },
+        {
+          "ts": "2026-12-04T21:35:06+00:00",
+          "kind": "code_update",
+          "message": "V6 restart (commit 732b927): order-journal order-history pagination guard (live-only). Backtests identical old vs new (reports/research_v6/equivalence_v6.json). Same DB/state, no reset.",
+          "code_fingerprint": "8e0120b0d1280fc37754eee002c5da123fb193d987bbf66122f4ba547954338c"
         }
       ]
     },
@@ -159,6 +183,12 @@
           "kind": "code_update",
           "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
           "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
+        },
+        {
+          "ts": "2026-12-04T21:35:06+00:00",
+          "kind": "code_update",
+          "message": "V6 restart (commit 732b927): order-journal order-history pagination guard (live-only). Backtests identical old vs new (reports/research_v6/equivalence_v6.json). Same DB/state, no reset.",
+          "code_fingerprint": "8e0120b0d1280fc37754eee002c5da123fb193d987bbf66122f4ba547954338c"
         }
       ]
     }

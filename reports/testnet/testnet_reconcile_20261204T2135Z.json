@@ -1,0 +1,164 @@
+{
+  "at": "2026-12-04T21:35:20+00:00",
+  "since": "2026-12-04T21:00:00+00:00",
+  "pair": "BTC/USDT",
+  "orders_since_total": 12,
+  "test_orders": [
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:23.867Z"
+    },
+    {
+      "client_id_prefix": "tmtn-d",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:26.261Z"
+    },
+    {
+      "client_id_prefix": "tmtn-f",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:39.972Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00016,
+      "filled": 0.00016,
+      "price": 48653.29,
+      "average": 48653.29,
+      "time": "2026-12-04T21:01:41.038Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00015,
+      "filled": 0.0,
+      "price": 45773.49,
+      "average": null,
+      "time": "2026-12-04T21:01:42.775Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00015,
+      "filled": 0.00015,
+      "price": 48653.28,
+      "average": 48653.28,
+      "time": "2026-12-04T21:01:43.415Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 33855.59,
+      "average": null,
+      "time": "2026-12-04T21:15:03.360Z"
+    },
+    {
+      "client_id_prefix": "tmtn-4",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 33855.59,
+      "average": null,
+      "time": "2026-12-04T21:15:05.315Z"
+    },
+    {
+      "client_id_prefix": "tmtn-d",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 33855.59,
+      "average": null,
+      "time": "2026-12-04T21:21:11.190Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00016,
+      "filled": 0.00016,
+      "price": 48457.07,
+      "average": 48457.07,
+      "time": "2026-12-04T21:21:12.350Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00017,
+      "filled": 0.0,
+      "price": 45487.4,
+      "average": null,
+      "time": "2026-12-04T21:21:13.986Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00017,
+      "filled": 0.00017,
+      "price": 48457.06,
+      "average": 48457.06,
+      "time": "2026-12-04T21:21:14.626Z"
+    }
+  ],
+  "test_fills": 4,
+  "test_bought_base": 0.00032,
+  "test_sold_base": 0.00031999999999999997,
+  "test_fees_base": 0.0,
+  "test_fees_quote": 0.0,
+  "test_net_base_exposure": 5.421010862427522e-20,
+  "test_net_base_value_usdt": 2.6274750604404762e-15,
+  "price": 48468.36,
+  "open_orders_total": 0,
+  "open_test_orders": [],
+  "open_non_test_orders": 0,
+  "account_balances_btc_usdt": {
+    "BTC": {
+      "free": 1.0,
+      "used": 0.0
+    },
+    "USDT": {
+      "free": 9999.9980346,
+      "used": 0.0
+    }
+  },
+  "lot_step": 1e-05,
+  "min_notional": 5.0,
+  "residual_classification": "none"
+}

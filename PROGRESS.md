@@ -1,9 +1,9 @@
-# TradeMind AI — persistent progress checklist (V2 – V5)
+# TradeMind AI — persistent progress checklist (V2 – V6)
 
 Single source of truth for what is done, running, pending or blocked; updated as work proceeds so an interrupted
 session can resume. `[x]` done · `[~]` running · `[ ]` pending · `[!]` blocked (reason given).
 
-Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c` · tag `v2-final` · V3 protocol + stop fix `be20688` · V3 experiments/parity `7c759c6` · V3 complete `55e0324` · V4 pre-registration `4ed335e` · V4 ops `de40e27` · V4 complete `2b8ec10` · V5 safety fixes `0c72e90`.
+Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c` · tag `v2-final` · V3 protocol + stop fix `be20688` · V3 experiments/parity `7c759c6` · V3 complete `55e0324` · V4 pre-registration `4ed335e` · V4 ops `de40e27` · V4 complete `2b8ec10` · V5 safety fixes `0c72e90` · V5 `b271592` · V6 cross-market protocol `a54bf77` · eligibility `a5baff8` · results `be83e3b` · V6 `732b927`.
 
 ## Phase 1 — finish and audit V1
 - [x] Extended data download 2017-08-17 → latest closed candle (5m/15m/1h/4h/1d), manifest OK (0 duplicates; outages flagged)
@@ -85,6 +85,19 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - [x] Verification: 959 Python tests (local + Docker), 106 frontend, ruff, compose, security PASS, experiments-verify OK, backups/restore/export OK
 - [x] Verdict: NOT READY (4 PASS / 6 FAIL / 10 PENDING); engineering scope closed — remaining items are owner actions, decisions and time
 
+## V6 — testnet, cross-market validation, operations
+- [x] Testnet: root causes found with exchange evidence (A: PERCENT_PRICE_BY_SIDE, not NOTIONAL; B: ccxt local InvalidOrder on 0.00001 BTC fee-guess dust; C: simulated clock); fixed; original failed report preserved
+- [x] Testnet rerun 2026-12-04 21:15–21:21 UTC: 11/11 PASS, cleanup clean, real-clock reconciliation (365 s), test exposure 0, open test orders 0
+- [x] Live guard requires clean cleanup + real clock; journal treats a full order-history page as inconclusive
+- [x] Cross-market protocol pre-registered (`a54bf77`) before data; eligibility fixed (`a5baff8`) before scoring; one research run + one Freqtrade run
+- [x] Cross-market result: INCONCLUSIVE (649 trades on 8 assets, PF 1.80, p 0.050 > 0.01, top-5 = 66% of net; Freqtrade path halted by the 10% DD limit in 2022)
+- [x] Deviation disclosed: Freqtrade downloader overshoot (unused, deleted; PROTOCOL_CHANGES #12)
+- [x] Telegram secure setup (`make telegram-setup`), kill-switch/halt alerts, monthly experiment summary
+- [ ] Owner: Telegram credentials (pending), macOS sleep + Docker autostart (pending), watchdog install (pending), off-device backup (pending)
+- [x] Git history scan: no secrets/env/db files in any commit; nothing pushed
+- [x] Verification: 970 Python tests (local + Docker), 106 frontend, ruff, compose, security PASS, experiments-verify OK, equivalence 5/5
+- [x] Recommendation: stop active strategy research (pre-registered termination); keep the 5 paper experiments as passive monitoring; live NOT READY
+
 ## Documentation and reports
 - [x] docs/: ARCHITECTURE, INSTALLATION, STRATEGIES, AI_MODELS, RESEARCH_PROTOCOL, RISK_MANAGEMENT, SECURITY, PAPER_TRADING, LIVE_TRADING, LIVE_CHECKLIST, RUNBOOK, TROUBLESHOOTING, DEPLOYMENT
 - [x] reports regenerated after Phase 1 completes (FINAL_RESEARCH_REPORT, STRATEGY_COMPARISON, OVERFITTING_ANALYSIS, STRESS_TEST_REPORT, PAPER_TRADING_REPORT, LIVE_READINESS_REPORT, VALIDATION_GATE.json)
@@ -112,3 +125,8 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - 20:53 — V5: power review computed (read-only).
 - 21:00 — V5 journal safety fixes committed (`0c72e90`); equivalence 5/5 identical; logged restart of all bots.
 - 21:05 — V5 reports, owner quickstart; 959 + 106 tests pass; verdict NOT READY; nothing pushed to GitHub.
+- 21:11 UTC — V6: testnet account reconciled read-only; root causes confirmed with two rejected diagnostic orders.
+- 21:17 — cross-market protocol committed (`a54bf77`) before any new-market data; 21:20 eligibility committed (`a5baff8`).
+- 21:21 — testnet 11/11 PASS on the real clock, cleanup clean.
+- 21:23–21:30 — cross-market research + Freqtrade path run once: INCONCLUSIVE; overshoot deviation logged (#12).
+- 21:35 — V6 committed (`732b927`); code_update events logged; bots restarted; 970 + 106 tests pass; nothing pushed.
