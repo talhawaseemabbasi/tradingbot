@@ -43,16 +43,22 @@ def main() -> int:
     ap.add_argument("--start", help="YYYYMMDD (default: research data_start)")
     ap.add_argument("--end", help="YYYYMMDD (default: open-ended, up to now)")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--timeframes", nargs="*", help="override research timeframes")
+    ap.add_argument("--prepend", action="store_true",
+                    help="first extend existing files backwards to --start (Freqtrade --prepend), then append to now")
     ap.add_argument("--freqtrade", default="freqtrade")
     args = ap.parse_args()
 
     research = json.loads((ROOT / args.research).read_text())
     start = args.start or research["data_start"]
     timerange = f"{start}-{args.end or ''}"
-    pairs, tfs = research["pairs"], research["timeframes"]
+    pairs, tfs = research["pairs"], (args.timeframes or research["timeframes"])
     if not args.check_only:
-        run_with_backoff([args.freqtrade, "download-data", "--config", args.config, "--timerange", timerange,
-                          "--pairs", *pairs, "--timeframes", *tfs, "--data-format-ohlcv", "feather"])
+        base = [args.freqtrade, "download-data", "--config", args.config, "--timerange", timerange,
+                "--pairs", *pairs, "--timeframes", *tfs, "--data-format-ohlcv", "feather"]
+        if args.prepend:
+            run_with_backoff([*base, "--prepend"])
+        run_with_backoff(base)  # append through the latest fully closed candle (Freqtrade drops the open candle)
 
     exchange = research["exchange"]
     data_dir = ROOT / "user_data" / "data" / exchange

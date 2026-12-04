@@ -30,7 +30,7 @@ from trademind.validation.splits import HoldoutLock  # noqa: E402
 
 RUNS = ROOT / "reports" / "runs"
 ORDER = ["cash", "buy_and_hold", "random", "ema", "lgbm", "rf", "random_stress_fee", "ema_stress_fee",
-         "lgbm_stress_fee", "lgbm_missed_fills", "random_diag_nohalt", "ema_diag_nohalt", "lgbm_diag_nohalt"]
+         "lgbm_stress_fee", "random_slippage_stress", "ema_slippage_stress", "lgbm_slippage_stress", "lgbm_missed_fills", "random_diag_nohalt", "ema_diag_nohalt", "lgbm_diag_nohalt"]
 
 
 def _rel(p: Path) -> str:
@@ -271,7 +271,7 @@ def update_readme(report: dict[str, Any], gate: Any, la_notes: list[str]) -> Non
                 "| Run | Trades | Net return | Profit factor | Expectancy/trade | Max DD (MTM) | Last entry |",
                 "|---|---|---|---|---|---|---|"]
         for k in sorted(res, key=lambda x: ORDER.index(x) if x in ORDER else 99):
-            if k.endswith("_stress_fee") or k.endswith("_missed_fills"):
+            if k.endswith(("_stress_fee", "_missed_fills", "_slippage_stress")):
                 continue
             r = res[k]
             out.append(f"| {k} | {r.get('trades', 0)} | {fmt(r.get('net_return'), True)} | {fmt(r.get('profit_factor'))} | "

@@ -1,28 +1,55 @@
 {
   "_comment": "Research protocol. PREREGISTERED: gates and date splits are fixed before results are seen. Changing them after viewing results invalidates the study; record any change with a reason in reports/PROTOCOL_CHANGES.md.",
   "exchange": "binance",
-  "pairs": ["BTC/USDT", "ETH/USDT"],
-  "timeframes": ["15m", "1h", "4h"],
+  "pairs": [
+    "BTC/USDT",
+    "ETH/USDT"
+  ],
+  "timeframes": [
+    "15m",
+    "1h",
+    "4h"
+  ],
   "base_timeframe": "15m",
   "data_start": "20210801",
-  "development": {"start": "20220101", "end": "20250601"},
-  "holdout": {"start": "20250601", "end": "20261201"},
+  "development": {
+    "start": "20220101",
+    "end": "20250601"
+  },
+  "holdout": {
+    "start": "20250601",
+    "end": "20261201"
+  },
   "starting_balance": 100,
   "costs": {
     "base_fee_per_side": 0.0015,
     "stress_fee_per_side": 0.003,
-    "_note": "Freqtrade applies --fee on entry and exit. Base = 0.10% taker fee + 0.02% half-spread + 0.03% slippage. Stress doubles it."
+    "_note": "Freqtrade applies --fee on entry and exit. Base = 0.10% taker fee + 0.02% half-spread + 0.03% slippage. Stress doubles it.",
+    "slippage_stress_fee_per_side": 0.0025,
+    "_note_slippage": "Increased-slippage stress: base 0.15%/side + 0.10%/side extra slippage (added in V2 phase 1, see PROTOCOL_CHANGES #5)."
   },
-  "missed_fill_stress_rate": 0.10,
+  "missed_fill_stress_rate": 0.1,
   "gates": {
     "min_oos_trades": 100,
     "min_profit_factor": 1.5,
-    "max_drawdown": 0.10,
+    "max_drawdown": 0.1,
     "min_regimes_with_trades": 3,
     "min_trades_per_regime": 10,
     "min_regime_expectancy": -0.002
   },
-  "regimes": {"lookback_days": 30, "trend_threshold": 0.10, "high_vol_threshold": 0.80, "reference_pair": "BTC/USDT"},
-  "bootstrap": {"block_days": 10, "n_boot": 2000, "seed": 7},
-  "paper": {"min_days": 60, "target_days": 90}
+  "regimes": {
+    "lookback_days": 30,
+    "trend_threshold": 0.1,
+    "high_vol_threshold": 0.8,
+    "reference_pair": "BTC/USDT"
+  },
+  "bootstrap": {
+    "block_days": 10,
+    "n_boot": 2000,
+    "seed": 7
+  },
+  "paper": {
+    "min_days": 60,
+    "target_days": 90
+  }
 }

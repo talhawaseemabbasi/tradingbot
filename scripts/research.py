@@ -115,14 +115,18 @@ def cmd_run(args: argparse.Namespace) -> int:
     if "rf" in models:
         plan.append(("rf", "TradeMindStrategy", base_fee, "TradeMindRFRegressor", f"{ident}-rf", None))
     if not args.skip_stress:
+        slip_fee = c.get("slippage_stress_fee_per_side", 0.0025)
         plan += [
             ("ema_stress_fee", "EmaBaselineStrategy", stress_fee, None, None, None),
             ("random_stress_fee", "RandomBaselineStrategy", stress_fee, None, None, None),
+            ("ema_slippage_stress", "EmaBaselineStrategy", slip_fee, None, None, None),
+            ("random_slippage_stress", "RandomBaselineStrategy", slip_fee, None, None, None),
         ]
         if "lgbm" in models:
             # Same identifier -> FreqAI reuses the identical walk-forward predictions; only costs differ.
             plan += [
                 ("lgbm_stress_fee", "TradeMindStrategy", stress_fee, "TradeMindLGBMRegressor", f"{ident}-lgbm", None),
+                ("lgbm_slippage_stress", "TradeMindStrategy", slip_fee, "TradeMindLGBMRegressor", f"{ident}-lgbm", None),
                 ("lgbm_missed_fills", "TradeMindStrategy", base_fee, "TradeMindLGBMRegressor", f"{ident}-lgbm",
                  {"trademind": {"backtest_missed_fill_rate": research["missed_fill_stress_rate"]}}),
             ]

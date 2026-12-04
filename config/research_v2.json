@@ -1,0 +1,99 @@
+{
+  "_comment": "TradeMind V2 research protocol - PREREGISTERED 2026-12-04 before any V2 experiment was run. Budget, grids, costs, splits and gates are frozen. Any change after results are seen must be logged in reports/PROTOCOL_CHANGES.md with a reason; changes may never be made to turn a FAIL into a PASS.",
+  "registered_at": "2026-12-04T10:30:00Z",
+  "exchange": "binance",
+  "universe": {
+    "pairs": ["BTC/USDT", "ETH/USDT"],
+    "expansion_criteria_not_used_in_v2": "A pair may join future research only if: listed on the exchange's spot market >= 3 years before the first evaluation block; median 30-day quote volume >= 50M USDT measured as of each block start (point-in-time, not today); not a stablecoin/leveraged token; delisted pairs must be included in historical tests when they met the criteria at the time (avoids survivorship bias)."
+  },
+  "data": {
+    "start": "20170801",
+    "timeframes": ["5m", "15m", "1h", "4h", "1d"],
+    "strategy_timeframes": ["15m", "1h", "4h", "1d"],
+    "signal_study_timeframes": ["5m", "15m", "1h", "4h"],
+    "candle_rule": "only fully closed candles; the open candle is dropped at download and never used"
+  },
+  "periods": {
+    "warmup_and_first_training": {"start": "20170801", "end": "20190101"},
+    "development_oos": {"start": "20190101", "end": "20250601", "block_months": 6},
+    "holdout": {"start": "20250601", "end": "latest_complete_candle", "status": "LOCKED"},
+    "embargo_days": 7,
+    "ml_training_window_days": 730,
+    "rules_training_window": "expanding from 20180101"
+  },
+  "costs": {
+    "fee_per_side": 0.001,
+    "half_spread": 0.0002,
+    "slippage_per_side": 0.0003,
+    "stop_extra_slippage": 0.0005,
+    "_note": "All-in 0.15%/side as a fraction of notional, applied once on entry and once on exit (no double counting). Stop exits pay an extra 0.05% adverse slippage; gaps through the stop fill at the bar open. No historical order-book/spread data is available for 2017-2025, so these are documented conservative assumptions, not measurements."
+  },
+  "execution": {
+    "entry": "signal on close of bar t -> market entry at open of bar t+1",
+    "intrabar_ambiguity": "if a bar touches both stop and take-profit, the stop is assumed first",
+    "gap_rule": "open at/below stop -> exit at open (minus stop slippage)",
+    "take_profit_fill": "at the take-profit price (never better)",
+    "signal_and_time_exits": "decided on bar close -> filled at next bar open",
+    "one_position_per_pair": true,
+    "stop_bounds_by_timeframe": {"5m": [0.003, 0.02], "15m": [0.004, 0.03], "1h": [0.006, 0.05], "4h": [0.01, 0.08], "1d": [0.02, 0.12]},
+    "min_notional_usdt": 5.0,
+    "lot_step": {"BTC/USDT": 0.00001, "ETH/USDT": 0.0001}
+  },
+  "risk_for_portfolio_simulation": {
+    "starting_balance": 1000,
+    "risk_per_trade": 0.005,
+    "max_open_risk": 0.01,
+    "max_positions": 2,
+    "max_trade_exposure": 0.5,
+    "daily_loss_limit": 0.02,
+    "consecutive_loss_limit": 3,
+    "cooldown_hours": 24,
+    "drawdown_halt": 0.10,
+    "_note": "Edge statistics use every OOS trade; the drawdown gate uses risk-sized equity WITH daily-loss and cooldown rules but WITHOUT the permanent drawdown halt (the halt would otherwise cap measured drawdown by construction). Deployable results with the halt are reported separately."
+  },
+  "budget": {
+    "_rule": "Exactly these configurations, evaluated once each. No additional configurations after results are seen. One documented re-run is allowed only to fix a proven implementation bug.",
+    "families": {
+      "A_trend": {"grid": {"ema_fast_slow": [[20, 50], [10, 30]], "adx_min": [20, 25], "stop_atr": [2.0, 3.0]}, "exit": "ema_fast < ema_slow cross, stop, time limit 100 bars", "take_profit_r": null},
+      "B_mean_reversion": {"grid": {"rsi_low": [25, 30], "bb_std": [2.0, 2.5], "stop_atr": [1.5, 2.5], "regime_filter": ["range_adx_lt_25", "uptrend_close_gt_ema200"]}, "exit": "close > bollinger mid, stop, take-profit 2R, time 24 bars", "take_profit_r": 2.0},
+      "C_breakout": {"grid": {"donchian_n": [20, 55], "volume_z_min": [0.5, 1.5], "stop_atr": [2.0, 3.0]}, "exit": "close < donchian(n/2) low, stop, time 100 bars", "take_profit_r": null},
+      "D_momentum": {"grid": {"roc_n": [12, 48], "roc_z_min": [1.0, 2.0], "stop_atr": [2.0, 3.0]}, "exit": "roc_n < 0, stop, time = roc_n bars", "take_profit_r": null},
+      "E_pullback": {"grid": {"rsi_pullback_max": [40, 50], "take_profit_r": [1.5, 2.5], "stop_atr": [1.5, 2.5]}, "exit": "take-profit, stop, time 48 bars", "take_profit_r": "grid"},
+      "G_higher_timeframe": "families A-E evaluated on 4h and 1d (reported separately as Strategy G)"
+    },
+    "regime_gated_variant": "one extra variant per family x timeframe: walk-forward-selected config, trades only in regimes with >= 20 training trades and positive training expectancy",
+    "adaptive_portfolio": "one per timeframe: union of regime-gated families, one position per pair (first signal wins)",
+    "ml_direct_F1": {"timeframes": ["15m", "1h", "4h"], "horizons": [4, 16], "models": ["logistic_calibrated_classifier", "lightgbm_regressor"], "entry": "classifier: calibrated P(net return > 0) >= 0.55; regressor: predicted net return > 0.001", "exit": "time = horizon bars, stop 2 ATR"},
+    "ml_meta_F2": {"timeframes": ["15m", "1h", "4h"], "models": ["logistic", "random_forest", "lightgbm", "xgboost"], "candidates": "permissive base configs of families A-E (first grid point of each family)", "accept": "calibrated P(win) >= training breakeven win rate + 0.05", "calibration": "isotonic on the last 20% of each training window (chronological)", "catboost": "not evaluated: adds a dependency; only justified if the other tree models show a signal"},
+    "signal_study_S": {"timeframes": ["5m", "15m", "1h", "4h"], "horizons": [1, 4, 8, 16], "models": ["ridge", "lightgbm"], "metric": "OOS Spearman IC per block; cost-hurdle analysis", "role": "diagnostic only, not a strategy", "5m_training_subsample_every": 3},
+    "neural_networks": "not evaluated unless S shows a significant signal (pre-registered decision rule)",
+    "reinforcement_learning": "excluded",
+    "trailing_stops": "excluded from V2 budget"
+  },
+  "statistics": {
+    "bootstrap": {"method": "circular block bootstrap on per-trade net returns", "block": 10, "n": 2000, "seed": 11},
+    "multiple_testing": "Holm-Bonferroni across all strategy candidates (families x timeframes x variants + F1 + F2 + adaptive); deflated Sharpe ratio with N trials = total configurations in budget",
+    "random_benchmark": {"draws": 200, "rule": "same number of trades per OOS block, same exit rules, random entry bars", "seed": 5}
+  },
+  "gates": {
+    "min_oos_trades": 200,
+    "holm_alpha": 0.05,
+    "min_profit_factor": 1.5,
+    "max_drawdown": 0.10,
+    "stress_costs_multiplier": 2.0,
+    "random_benchmark_p": 0.05,
+    "min_positive_block_share": 0.6,
+    "min_regime_trades": 20,
+    "min_regime_expectancy": -0.003,
+    "min_pair_trades": 30,
+    "min_deflated_sharpe_prob": 0.95,
+    "ml_must_beat_unfiltered": true,
+    "max_frozen_candidates": 3,
+    "holdout": {"min_trades": 30, "min_profit_factor": 1.2, "max_drawdown": 0.10, "expectancy_positive": true},
+    "classification": "PASS only if every gate passes; too few trades -> INCONCLUSIVE unless the expectancy CI is wholly below zero (FAIL)"
+  },
+  "holdout_policy": "Opened at most once, only if >= 1 candidate passes ALL development gates, after code/params/costs/gates are frozen and committed. If no candidate passes, the holdout stays sealed for future research.",
+  "account_size_scenarios_usdt": [50, 100, 250, 500, 1000, 5000],
+  "stress_scenarios": ["costs_x2", "slippage_plus_0.1pct", "latency_plus_1_bar", "missed_fills_10pct", "partial_fills_50pct_on_25pct", "stop_slippage_0.3pct", "crash_windows"],
+  "crash_windows": {"2018_bear": ["20180101", "20181231"], "covid_crash": ["20200301", "20200401"], "may_2021": ["20210510", "20210601"], "luna_2022": ["20220501", "20220701"], "ftx_2022": ["20221101", "20221201"]}
+}
