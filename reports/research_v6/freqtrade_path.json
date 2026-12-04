@@ -1,0 +1,48 @@
+{
+  "trades": 172,
+  "first_entry": "2019-01-06 12:00:00+00:00",
+  "last_exit": "2022-09-19 02:15:00+00:00",
+  "net_usdt": 468.65096171999994,
+  "net_return": 0.4686509617199999,
+  "profit_factor": 1.7217482554781227,
+  "win_rate": 0.3313953488372093,
+  "max_drawdown_realized": 0.1009730371207338,
+  "by_pair": {
+    "ADA/USDT": {
+      "trades": 34,
+      "net_usdt": 104.12
+    },
+    "BCH/USDT": {
+      "trades": 23,
+      "net_usdt": 10.2
+    },
+    "LTC/USDT": {
+      "trades": 30,
+      "net_usdt": 49.63
+    },
+    "TRX/USDT": {
+      "trades": 32,
+      "net_usdt": -12.36
+    },
+    "XLM/USDT": {
+      "trades": 23,
+      "net_usdt": 19.58
+    },
+    "XRP/USDT": {
+      "trades": 30,
+      "net_usdt": 297.49
+    }
+  },
+  "exit_reasons": {
+    "strategy_exit_signal": 86,
+    "stop_loss": 83,
+    "time_limit": 3
+  },
+  "halted": "halt:max_drawdown fired (production 10% drawdown limit; requires human review) - no entries afterwards",
+  "parity_vs_research_same_assets_until_halt": {
+    "research_trades": 286,
+    "matched_entries": 164,
+    "matched_share": 0.573,
+    "note": "research trades are standalone per asset (no portfolio limit); Freqtrade enforces <= 2 positions + risk engine, so it takes fewer"
+  }
+}

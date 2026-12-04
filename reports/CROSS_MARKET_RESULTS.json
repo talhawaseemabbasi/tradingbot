@@ -1,0 +1,701 @@
+{
+  "protocol": "config/cross_market_v6.json (cross-market-v6.0), pre-registered in commit a54bf77; eligibility fixed in a5baff8 before scoring",
+  "strategy": {
+    "experiment_registry": "config/experiments/EXP_BO4H_V3_v1/registry.json",
+    "frozen_hash": "19d068d4a5b0289738628d6eeb17311a409a18e23915637e16e1b20283e3d371",
+    "config_hash": "04438780ddb07eabd6e0afdbb9d01d8c174b962d2d66250bd8ed17a2dd02dab9",
+    "family": "C3_breakout",
+    "tf": "4h",
+    "params": {
+      "n": 20,
+      "exit": "donchian_half",
+      "htf_trend": false,
+      "quality_filter": false
+    },
+    "rules": "entry: close > Donchian-20 high + 0.1*ATR14, volume z >= 1.5, ATR14 > ATR50; stop: 2*ATR14/close clipped to the 4h stop bounds; exit: close < Donchian-10 low (next open), stop/gap first, 100-bar time limit; no regime gate; 0.5% risk per trade",
+    "code_sha256_prefix": {
+      "research_v3/strategies_v3.py": "86daa488a86be334",
+      "research_v3/simulator_v3.py": "9f5d7ee292ece218",
+      "research_v3/engine_v3.py": "3f858398f34440ac",
+      "research/engine.py": "f79bc4995d2429e9",
+      "research/simulator.py": "f8b8927e6075c14f",
+      "research/features_v2.py": "c64abc18cd234fcb",
+      "research/regimes_v2.py": "ea22c059941bc887",
+      "user_data/strategies/TradeMindV2Strategy.py": "3646da41885c2977",
+      "EXP_BO4H_V3_v1/registry.json": "af9b26cea5d016a2",
+      "EXP_BO4H_V3_v1/risk.json": "e93203b4cb4aebce"
+    }
+  },
+  "window": {
+    "start": "2019-01-01",
+    "end_exclusive": "2025-06-01",
+    "indicator_warmup_from": "2018-01-01",
+    "holdout_2025_06_01_onwards": "excluded entirely (not downloaded)"
+  },
+  "eligibility": {
+    "generated_at": "2026-12-04T21:19:49+00:00",
+    "assets": {
+      "XRP": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 149222312,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "BCH": {
+        "eligible": true,
+        "first": "2019-11-28 08:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 66.1,
+        "median_daily_quote_volume_usdt": 25159263,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "EOS": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-26 00:00:00+00:00",
+        "longest_continuous_months": 76.8,
+        "median_daily_quote_volume_usdt": 20275824,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "XLM": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 8678878,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "LTC": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 43319022,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "BSV": {
+        "eligible": false,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2019-04-22 08:00:00+00:00",
+        "longest_continuous_months": 3.6,
+        "median_daily_quote_volume_usdt": 2902991,
+        "gaps_over_7d": 0,
+        "reason": "< 36 months of continuous data"
+      },
+      "TRX": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 33355179,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "ADA": {
+        "eligible": true,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 47114590,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "MIOTA": {
+        "eligible": false,
+        "first": "2019-01-01 00:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 76.9,
+        "median_daily_quote_volume_usdt": 3269372,
+        "gaps_over_7d": 0,
+        "reason": "median daily volume < 5M USDT"
+      },
+      "XMR": {
+        "eligible": true,
+        "first": "2019-03-15 04:00:00+00:00",
+        "last": "2024-02-20 00:00:00+00:00",
+        "longest_continuous_months": 59.2,
+        "median_daily_quote_volume_usdt": 10363684,
+        "gaps_over_7d": 0,
+        "reason": null
+      },
+      "DASH": {
+        "eligible": false,
+        "first": "2019-03-28 04:00:00+00:00",
+        "last": "2025-05-31 20:00:00+00:00",
+        "longest_continuous_months": 74.1,
+        "median_daily_quote_volume_usdt": 4193083,
+        "gaps_over_7d": 0,
+        "reason": "median daily volume < 5M USDT"
+      }
+    },
+    "eligible": [
+      "XRP",
+      "BCH",
+      "EOS",
+      "XLM",
+      "LTC",
+      "TRX",
+      "ADA",
+      "XMR"
+    ]
+  },
+  "research_path": {
+    "generated_at": "2026-12-04T21:21:13+00:00",
+    "protocol": "cross-market-v6.0",
+    "strategy_key": "C3_breakout|n=20,exit=donchian_half,htf_trend=False,quality_filter=False",
+    "frozen_hash": "19d068d4a5b0289738628d6eeb17311a409a18e23915637e16e1b20283e3d371",
+    "assets": [
+      "XRP",
+      "BCH",
+      "EOS",
+      "XLM",
+      "LTC",
+      "TRX",
+      "ADA",
+      "XMR"
+    ],
+    "harness_check": {
+      "btc_eth_fixed_config_trades": 157,
+      "btc_eth_fixed_config_mean_r": 0.004669845288332419,
+      "btc_eth_fixed_config_trades_incl_2018": 180,
+      "btc_eth_fixed_config_mean_r_incl_2018": 0.004299609486898568,
+      "stored_v3_config_stats": {
+        "trades": 157,
+        "expectancy_r": 0.004669845288332419,
+        "trade_sharpe": 0.29433674141877364,
+        "profit_factor": 2.996825215587034
+      },
+      "note": "development data already used in V3; reproduces known numbers only (no new information)"
+    },
+    "pooled": {
+      "trades": 649,
+      "wins": 199,
+      "losses": 450,
+      "win_rate": 0.3066255778120185,
+      "profit_factor": 1.7952594348954403,
+      "avg_win_r": 0.017597947162015726,
+      "avg_loss_r": -0.004334862777640323,
+      "mean_r": 0.002390297743147896,
+      "sum_r": 1.5513032353029845,
+      "compounded_return": 3.0583757272708585,
+      "max_drawdown": 0.2345255578101324,
+      "per_trade_sharpe": 0.10404645060274066
+    },
+    "test": {
+      "mean_r": 0.002390297743147896,
+      "ci95": [
+        0.00021870072610854658,
+        0.0053572221718697225
+      ],
+      "p_value_one_sided": 0.05039496050394961,
+      "draws": 10000,
+      "seed": 41,
+      "months": 77,
+      "months_with_trades": 74
+    },
+    "cost_sensitivity": {
+      "1.0x": {
+        "trades": 649,
+        "wins": 199,
+        "losses": 450,
+        "win_rate": 0.3066255778120185,
+        "profit_factor": 1.7952594348954403,
+        "avg_win_r": 0.017597947162015726,
+        "avg_loss_r": -0.004334862777640323,
+        "mean_r": 0.002390297743147896,
+        "sum_r": 1.5513032353029845,
+        "compounded_return": 3.0583757272708585,
+        "max_drawdown": 0.2345255578101324,
+        "per_trade_sharpe": 0.10404645060274066
+      },
+      "2.0x": {
+        "trades": 649,
+        "wins": 189,
+        "losses": 460,
+        "win_rate": 0.29121725731895226,
+        "profit_factor": 1.6173182482798296,
+        "avg_win_r": 0.016918116299683827,
+        "avg_loss_r": -0.004297941419842103,
+        "mean_r": 0.001880540720358822,
+        "sum_r": 1.2204709275128756,
+        "compounded_return": 1.9804345019546115,
+        "max_drawdown": 0.2504262178894834,
+        "per_trade_sharpe": 0.08904574762759111
+      },
+      "3.0x": {
+        "trades": 649,
+        "wins": 181,
+        "losses": 468,
+        "win_rate": 0.27889060092449924,
+        "profit_factor": 1.466683615690055,
+        "avg_win_r": 0.016232358005582308,
+        "avg_loss_r": -0.0042803363152256555,
+        "mean_r": 0.001440461330485041,
+        "sum_r": 0.9348594034847916,
+        "compounded_return": 1.2794351809653342,
+        "max_drawdown": 0.2838886799537734,
+        "per_trade_sharpe": 0.07367822707855488
+      }
+    },
+    "by_asset": {
+      "ADA": {
+        "trades": 83,
+        "wins": 31,
+        "losses": 52,
+        "win_rate": 0.37349397590361444,
+        "profit_factor": 2.2854190533711454,
+        "avg_win_r": 0.01502761373786617,
+        "avg_loss_r": -0.003919968075495175,
+        "mean_r": 0.003156839589736172,
+        "sum_r": 0.26201768594810226,
+        "compounded_return": 0.28991547756740177,
+        "max_drawdown": 0.034968264134848104,
+        "per_trade_sharpe": 0.23805370883033594
+      },
+      "BCH": {
+        "trades": 81,
+        "wins": 23,
+        "losses": 58,
+        "win_rate": 0.2839506172839506,
+        "profit_factor": 1.740692751271827,
+        "avg_win_r": 0.01773428875561362,
+        "avg_loss_r": -0.0040400942540033,
+        "mean_r": 0.00214275524255459,
+        "sum_r": 0.17356317464692178,
+        "compounded_return": 0.16286364000146558,
+        "max_drawdown": 0.06283257934550923,
+        "per_trade_sharpe": 0.0852868146945281
+      },
+      "EOS": {
+        "trades": 85,
+        "wins": 24,
+        "losses": 61,
+        "win_rate": 0.2823529411764706,
+        "profit_factor": 1.3458392397880452,
+        "avg_win_r": 0.015386239754254542,
+        "avg_loss_r": -0.004498013096435989,
+        "mean_r": 0.001116364179053102,
+        "sum_r": 0.09489095521951367,
+        "compounded_return": 0.09368919475656878,
+        "max_drawdown": 0.08717553123684263,
+        "per_trade_sharpe": 0.09860263181355021
+      },
+      "LTC": {
+        "trades": 91,
+        "wins": 28,
+        "losses": 63,
+        "win_rate": 0.3076923076923077,
+        "profit_factor": 0.8693076949744111,
+        "avg_win_r": 0.008204373157758797,
+        "avg_loss_r": -0.0041945885112892696,
+        "mean_r": -0.00037952338235140227,
+        "sum_r": -0.034536627793977606,
+        "compounded_return": -0.03641588697527376,
+        "max_drawdown": 0.11414337004563746,
+        "per_trade_sharpe": -0.05009196239879441
+      },
+      "TRX": {
+        "trades": 83,
+        "wins": 23,
+        "losses": 60,
+        "win_rate": 0.27710843373493976,
+        "profit_factor": 1.3336340668449405,
+        "avg_win_r": 0.0156258822155747,
+        "avg_loss_r": -0.004491428094770423,
+        "mean_r": 0.0010832482562890685,
+        "sum_r": 0.08990960527199268,
+        "compounded_return": 0.08657249185439175,
+        "max_drawdown": 0.07033667437904068,
+        "per_trade_sharpe": 0.08274851410149264
+      },
+      "XLM": {
+        "trades": 85,
+        "wins": 27,
+        "losses": 58,
+        "win_rate": 0.3176470588235294,
+        "profit_factor": 3.179071873448091,
+        "avg_win_r": 0.02960836457685892,
+        "avg_loss_r": -0.00433560634935337,
+        "mean_r": 0.00644659618014936,
+        "sum_r": 0.5479606753126955,
+        "compounded_return": 0.6170720784346524,
+        "max_drawdown": 0.07234294725822521,
+        "per_trade_sharpe": 0.1472353500009627
+      },
+      "XMR": {
+        "trades": 59,
+        "wins": 17,
+        "losses": 42,
+        "win_rate": 0.288135593220339,
+        "profit_factor": 0.690289164864347,
+        "avg_win_r": 0.007867033806721883,
+        "avg_loss_r": -0.004612958960555045,
+        "mean_r": -0.0010170288411701677,
+        "sum_r": -0.0600047016290399,
+        "compounded_return": -0.060309348529601126,
+        "max_drawdown": 0.09429322417070296,
+        "per_trade_sharpe": -0.11649650963037123
+      },
+      "XRP": {
+        "trades": 82,
+        "wins": 26,
+        "losses": 56,
+        "win_rate": 0.3170731707317073,
+        "profit_factor": 2.8422771685899884,
+        "avg_win_r": 0.028334381008504942,
+        "avg_loss_r": -0.004628418533827726,
+        "mean_r": 0.005823200833253364,
+        "sum_r": 0.47750246832677584,
+        "compounded_return": 0.5549114567302122,
+        "max_drawdown": 0.04650481678433238,
+        "per_trade_sharpe": 0.18818598796147104
+      }
+    },
+    "by_year": {
+      "2019": {
+        "trades": 77,
+        "wins": 31,
+        "losses": 46,
+        "win_rate": 0.4025974025974026,
+        "profit_factor": 1.6840001057088312,
+        "avg_win_r": 0.01083856297328862,
+        "avg_loss_r": -0.0043374397278824455,
+        "mean_r": 0.0017723795414201918,
+        "sum_r": 0.13647322468935477,
+        "compounded_return": 0.14215641222987152,
+        "max_drawdown": 0.055664709776286014,
+        "per_trade_sharpe": 0.1851192181634287
+      },
+      "2020": {
+        "trades": 129,
+        "wins": 40,
+        "losses": 89,
+        "win_rate": 0.31007751937984496,
+        "profit_factor": 1.749892539462294,
+        "avg_win_r": 0.017375737647195945,
+        "avg_loss_r": -0.004462742776921733,
+        "mean_r": 0.0023088790600139806,
+        "sum_r": 0.2978453987418035,
+        "compounded_return": 0.32458725488050244,
+        "max_drawdown": 0.09534079156566988,
+        "per_trade_sharpe": 0.14101720327016115
+      },
+      "2021": {
+        "trades": 120,
+        "wins": 34,
+        "losses": 86,
+        "win_rate": 0.2833333333333333,
+        "profit_factor": 1.4205855866027999,
+        "avg_win_r": 0.016654545589155308,
+        "avg_loss_r": -0.004634958495297526,
+        "mean_r": 0.0013970676619641095,
+        "sum_r": 0.16764811943569313,
+        "compounded_return": 0.1694595275997166,
+        "max_drawdown": 0.12450334411147934,
+        "per_trade_sharpe": 0.1012464036834828
+      },
+      "2022": {
+        "trades": 74,
+        "wins": 19,
+        "losses": 55,
+        "win_rate": 0.25675675675675674,
+        "profit_factor": 0.42265443436854927,
+        "avg_win_r": 0.0050583890501823105,
+        "avg_loss_r": -0.004134449677958972,
+        "mean_r": -0.0017741262207335079,
+        "sum_r": -0.13128534033427958,
+        "compounded_return": -0.12399858695273991,
+        "max_drawdown": 0.15132945590823188,
+        "per_trade_sharpe": -0.3406825285711477
+      },
+      "2023": {
+        "trades": 123,
+        "wins": 34,
+        "losses": 89,
+        "win_rate": 0.2764227642276423,
+        "profit_factor": 1.797578622218826,
+        "avg_win_r": 0.020352995480753647,
+        "avg_loss_r": -0.004325430636650249,
+        "mean_r": 0.002496248127510177,
+        "sum_r": 0.30703851968375173,
+        "compounded_return": 0.3234773327897156,
+        "max_drawdown": 0.09520277771438035,
+        "per_trade_sharpe": 0.11406022640615525
+      },
+      "2024": {
+        "trades": 92,
+        "wins": 28,
+        "losses": 64,
+        "win_rate": 0.30434782608695654,
+        "profit_factor": 3.9968080667774233,
+        "avg_win_r": 0.03745339570263183,
+        "avg_loss_r": -0.004099736676400661,
+        "mean_r": 0.008546868830261402,
+        "sum_r": 0.786311932384049,
+        "compounded_return": 1.0047778664379337,
+        "max_drawdown": 0.12095649071369785,
+        "per_trade_sharpe": 0.17726281294312093
+      },
+      "2025": {
+        "trades": 34,
+        "wins": 13,
+        "losses": 21,
+        "win_rate": 0.38235294117647056,
+        "profit_factor": 0.8421438185078285,
+        "avg_win_r": 0.005223512244406531,
+        "avg_loss_r": -0.0038397275464130106,
+        "mean_r": -0.0003743711558055387,
+        "sum_r": -0.012728619297388315,
+        "compounded_return": -0.013099593158965472,
+        "max_drawdown": 0.05917879913098101,
+        "per_trade_sharpe": -0.07119044462117553
+      }
+    },
+    "by_regime": {
+      "bear": {
+        "trades": 43,
+        "wins": 21,
+        "losses": 22,
+        "win_rate": 0.4883720930232558,
+        "profit_factor": 4.282608471991766,
+        "avg_win_r": 0.017703822062430735,
+        "avg_loss_r": -0.00394598361916454,
+        "mean_r": 0.0066271772951029175,
+        "sum_r": 0.28496862368942544,
+        "compounded_return": 0.31799561508789,
+        "max_drawdown": 0.021994060650424196,
+        "per_trade_sharpe": 0.33225865205641697
+      },
+      "bull": {
+        "trades": 384,
+        "wins": 119,
+        "losses": 265,
+        "win_rate": 0.3098958333333333,
+        "profit_factor": 1.5451575924260958,
+        "avg_win_r": 0.015473057032914397,
+        "avg_loss_r": -0.004496808917908388,
+        "mean_r": 0.0016917693324767973,
+        "sum_r": 0.6496394236710902,
+        "compounded_return": 0.8234129641252794,
+        "max_drawdown": 0.1576248172129091,
+        "per_trade_sharpe": 0.10272212774106956
+      },
+      "sideways": {
+        "trades": 184,
+        "wins": 51,
+        "losses": 133,
+        "win_rate": 0.27717391304347827,
+        "profit_factor": 2.214861747711269,
+        "avg_win_r": 0.02371685433578943,
+        "avg_loss_r": -0.00410609505311165,
+        "mean_r": 0.0036057007014207135,
+        "sum_r": 0.6634489290614113,
+        "compounded_return": 0.7719818231357669,
+        "max_drawdown": 0.21945327789697167,
+        "per_trade_sharpe": 0.10472962808683163
+      },
+      "stress": {
+        "trades": 36,
+        "wins": 6,
+        "losses": 30,
+        "win_rate": 0.16666666666666666,
+        "profit_factor": 0.4166869091421872,
+        "avg_win_r": 0.008758175816217927,
+        "avg_loss_r": -0.0042037201668984284,
+        "mean_r": -0.0020434041697123687,
+        "sum_r": -0.07356255010964527,
+        "compounded_return": -0.07193464011833794,
+        "max_drawdown": 0.08294806503181762,
+        "per_trade_sharpe": -0.26569988554689855
+      },
+      "unknown": {
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "win_rate": 1.0,
+        "profit_factor": null,
+        "avg_win_r": 0.013404404495351296,
+        "avg_loss_r": null,
+        "mean_r": 0.013404404495351296,
+        "sum_r": 0.026808808990702593,
+        "compounded_return": 0.026869897374710794,
+        "max_drawdown": 0.0,
+        "per_trade_sharpe": 0.870380366485839
+      }
+    },
+    "concentration": {
+      "top5_share_of_net": 0.6576211019751975,
+      "top10_share_of_net": 0.8590812313854876,
+      "max_asset_share_of_net": 0.3532260249593778,
+      "asset_net_r": {
+        "ADA": 0.26201768594810226,
+        "BCH": 0.17356317464692178,
+        "EOS": 0.09489095521951367,
+        "LTC": -0.034536627793977606,
+        "TRX": 0.08990960527199268,
+        "XLM": 0.5479606753126955,
+        "XMR": -0.0600047016290399,
+        "XRP": 0.47750246832677584
+      },
+      "assets_positive": 6,
+      "assets_total": 8
+    },
+    "effective_sample": {
+      "trades": 649,
+      "time_clusters": 182,
+      "design_effect": 3.565934065934066
+    },
+    "psr_vs_0": 0.9999983939610174,
+    "dsr_vs_registered_sr0_0.528_N302": 0.0,
+    "portfolio": {
+      "trades": 347,
+      "wins": 124,
+      "losses": 223,
+      "win_rate": 0.3573487031700288,
+      "profit_factor": 2.1402795418457656,
+      "avg_win_r": 0.015822593190092066,
+      "avg_loss_r": -0.004110777625849728,
+      "mean_r": 0.0030123865850343696,
+      "sum_r": 1.0452981450069263,
+      "compounded_return": 1.6578331060417053,
+      "max_drawdown": 0.1379238330401219,
+      "per_trade_sharpe": 0.1465128373471226,
+      "annualized_return": 0.16460748033406314,
+      "daily_sharpe_annualized": 1.0378539707777639,
+      "exposure_note": "booked on exit day; 0.5% risk per trade, <= 2 positions, <= 1% open risk"
+    },
+    "benchmarks": {
+      "cash": 0.0,
+      "buy_and_hold": {
+        "XRP": {
+          "return": 5.024944567627494,
+          "max_drawdown": 0.8323958401465106,
+          "from": "2019-01-01",
+          "to": "2025-05-31"
+        },
+        "BCH": {
+          "return": 0.9088358401177499,
+          "max_drawdown": 0.9424882553262983,
+          "from": "2019-11-28",
+          "to": "2025-05-31"
+        },
+        "EOS": {
+          "return": -0.7021463489153681,
+          "max_drawdown": 0.9718043040974347,
+          "from": "2019-01-01",
+          "to": "2025-05-26"
+        },
+        "XLM": {
+          "return": 1.3266672539864328,
+          "max_drawdown": 0.9033553392772069,
+          "from": "2019-01-01",
+          "to": "2025-05-31"
+        },
+        "LTC": {
+          "return": 1.7646124523506987,
+          "max_drawdown": 0.8878287777204745,
+          "from": "2019-01-01",
+          "to": "2025-05-31"
+        },
+        "TRX": {
+          "return": 12.781120331950207,
+          "max_drawdown": 0.7816718587746625,
+          "from": "2019-01-01",
+          "to": "2025-05-31"
+        },
+        "ADA": {
+          "return": 15.33635064316341,
+          "max_drawdown": 0.9183749157113958,
+          "from": "2019-01-01",
+          "to": "2025-05-31"
+        },
+        "XMR": {
+          "return": 1.2783109404990403,
+          "max_drawdown": 0.784297520661157,
+          "from": "2019-03-15",
+          "to": "2024-02-20"
+        }
+      },
+      "equal_weight_buy_and_hold_mean_return": 4.7148369600974585
+    },
+    "random_entry_benchmark": {
+      "draws": 200,
+      "mean_r_random_mean": 0.0007532917564812096,
+      "p_strategy_beats_random": 0.004975124378109453
+    },
+    "trades_file": "reports/research_v6/trades.csv"
+  },
+  "freqtrade_path": {
+    "trades": 172,
+    "first_entry": "2019-01-06 12:00:00+00:00",
+    "last_exit": "2022-09-19 02:15:00+00:00",
+    "net_usdt": 468.65096171999994,
+    "net_return": 0.4686509617199999,
+    "profit_factor": 1.7217482554781227,
+    "win_rate": 0.3313953488372093,
+    "max_drawdown_realized": 0.1009730371207338,
+    "by_pair": {
+      "ADA/USDT": {
+        "trades": 34,
+        "net_usdt": 104.12
+      },
+      "BCH/USDT": {
+        "trades": 23,
+        "net_usdt": 10.2
+      },
+      "LTC/USDT": {
+        "trades": 30,
+        "net_usdt": 49.63
+      },
+      "TRX/USDT": {
+        "trades": 32,
+        "net_usdt": -12.36
+      },
+      "XLM/USDT": {
+        "trades": 23,
+        "net_usdt": 19.58
+      },
+      "XRP/USDT": {
+        "trades": 30,
+        "net_usdt": 297.49
+      }
+    },
+    "exit_reasons": {
+      "strategy_exit_signal": 86,
+      "stop_loss": 83,
+      "time_limit": 3
+    },
+    "halted": "halt:max_drawdown fired (production 10% drawdown limit; requires human review) - no entries afterwards",
+    "parity_vs_research_same_assets_until_halt": {
+      "research_trades": 286,
+      "matched_entries": 164,
+      "matched_share": 0.573,
+      "note": "research trades are standalone per asset (no portfolio limit); Freqtrade enforces <= 2 positions + risk engine, so it takes fewer"
+    }
+  },
+  "classification": {
+    "verdict": "INCONCLUSIVE",
+    "criteria": {
+      "bootstrap p <= 0.01": false,
+      "pooled PF >= 1.3": true,
+      "pooled mean r > 0 at 2x costs": true,
+      ">= 60% of eligible assets with positive net r": true,
+      "top 5 trades < 50% of pooled net profit": false,
+      "no single asset > 40% of pooled net profit": true,
+      "Freqtrade path (listed assets): portfolio net > 0 and PF >= 1.3": true
+    },
+    "failed": [
+      "bootstrap p <= 0.01",
+      "top 5 trades < 50% of pooled net profit"
+    ],
+    "negative_triggered": false
+  },
+  "evidence_label": "historical cross-market research (supporting evidence only; same calendar period as development)"
+}
