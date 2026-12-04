@@ -1,0 +1,65 @@
+{
+  "_comment": "TradeMind V3 research protocol - PREREGISTERED before any V3 experiment. Continuation of V2 (config/research_v2.json): same data, development period, blocks, embargo, cost model, execution rules and gates unless stated. Candidates below were chosen AFTER examining the 71 V2 results; the multiple-testing family therefore includes all V2 hypotheses.",
+  "registered_at": "2026-12-04T19:20:00Z",
+  "inherits": "config/research_v2.json",
+  "holdout": {
+    "start": "2025-06-01T00:00:00Z",
+    "end": "2026-12-04T00:00:00Z",
+    "status": "LOCKED - opened only for a frozen candidate that passes every development gate AND with explicit owner authorization",
+    "prospective_data": "candles after 2026-12-04T00:00:00Z belong to forward (prospective) experiments only"
+  },
+  "development": {"start": "2019-01-01", "end": "2025-06-01", "block_months": 6, "embargo_days": 7, "training_start": "2018-01-01"},
+  "multiple_testing": {
+    "family": "all 71 V2 candidates (V2 recorded p-values) + every V3 candidate below",
+    "m_total": 77,
+    "method": "Holm-Bonferroni, alpha 0.05",
+    "v3_bootstrap": {"method": "circular block bootstrap of per-trade sized returns", "block": 10, "n": 10000, "seed": 23}
+  },
+  "authoritative_evaluation": {
+    "rule": "A candidate is evaluated on (a) the research simulator and (b) the Freqtrade production path (TradeMindV2Strategy, 15m execution, real risk engine with paper limits except the permanent drawdown halt, max stop 5% for 1h / 8% for 4h), walk-forward with the same per-block configs (registry entries with active windows, one continuous backtest). It PASSES only if every gate passes on BOTH; the Holm step uses the larger of the two raw p-values.",
+    "parity_gate": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+  },
+  "candidates": {
+    "BO_V3@1h": {"type": "walk-forward over the V3 breakout grid", "timeframe": "1h"},
+    "BO_V3@4h": {"type": "walk-forward over the V3 breakout grid", "timeframe": "4h"},
+    "PORT_EQ_RISK": {"type": "portfolio", "members": ["C_breakout@1h", "C_breakout@4h", "D_momentum@4h"], "rule": "each member keeps its V2 walk-forward configs; every trade sized at 0.5% risk; production limits (1% aggregate open risk, 2 positions, one position per pair); conflicts resolved by earliest signal, ties by member order 4h breakout > 4h momentum > 1h breakout"},
+    "PORT_4H": {"type": "portfolio", "members": ["C_breakout@4h", "D_momentum@4h"], "rule": "as PORT_EQ_RISK"},
+    "PORT_V3": {"type": "portfolio", "members": ["BO_V3@4h", "BO_V3@1h"], "rule": "as PORT_EQ_RISK"},
+    "PORT_EQ_RISK_RELMOM": {"type": "portfolio", "members": ["C_breakout@1h", "C_breakout@4h", "D_momentum@4h"], "rule": "as PORT_EQ_RISK, plus relative momentum: an entry is taken only if the pair's 30-bar return (on the member's timeframe) is >= the other pair's"}
+  },
+  "v3_breakout_grid": {
+    "family": "C3_breakout",
+    "fixed": {"volume_z_min": 1.5, "stop_atr": 2.0, "false_break_atr": 0.1, "volatility_expansion": "ATR14 > ATR50", "time_limit_bars": 100},
+    "grid": {
+      "n": [20, 55],
+      "exit": ["donchian_half", "trailing_3atr"],
+      "htf_trend": [false, true],
+      "quality_filter": [false, true]
+    },
+    "definitions": {
+      "donchian_half": "close < lowest low of the prior n/2 bars -> exit at next open (V2 rule)",
+      "trailing_3atr": "close < (highest close since entry, previous bars) - 3 x ATR14 at signal -> exit at next open; evaluated on closed bars only",
+      "htf_trend": "higher-timeframe close > its EMA50 (1h->4h, 4h->1d), causal merge",
+      "quality_filter": "skip entries in the 'stress' regime and when ATR14% < 4 x round-trip cost (0.3%), i.e. moves too small relative to costs",
+      "sizing": "ATR-based by construction: 0.5% equity risk / (2 x ATR stop distance + costs), capped by existing exposure limits"
+    },
+    "configs_per_timeframe": 16
+  },
+  "trial_count_for_dsr": "263 (V2) + 32 (V3 grid) + 6 (V3 candidates) = 301",
+  "dsr_correction": "Pre-registered methodological correction: the cross-trial variance of Sharpe estimates is de-noised by subtracting the mean sampling variance (1/n_i) of the trials (floored at 0), because trials with few trades inflate SR0. Applied identically to every candidate; V2 statuses are not re-labelled.",
+  "gates": "identical to config/research_v2.json gates (min 200 OOS trades, Holm alpha 0.05, PF >= 1.5, max DD <= 10%, positive at 2x costs, beats random entries p < 0.05 where computable, >= 60% positive blocks, regime/pair stability, DSR >= 0.95) PLUS the parity gate above",
+  "stop_rule": "If no V3 candidate passes, optimisation stops; only prospective (forward) research continues. No further grid points, families or filters are added to the development data.",
+  "forward_experiments": {
+    "accounts": {
+      "EXP_BO1H_v1": {"strategy": "C_breakout 1h n=55 vz_min=1.5 stop_atr=2.0 (V2 latest walk-forward selection)"},
+      "EXP_BO4H_v1": {"strategy": "C_breakout 4h n=20 vz_min=1.5 stop_atr=3.0 (V2 latest walk-forward selection)"},
+      "EXP_MOM4H_v1": {"strategy": "D_momentum 4h roc_n=48 z_min=2.0 stop_atr=3.0 (V2 latest walk-forward selection)"},
+      "EXP_ADAPT4H_v1": {"strategy": "union of the V2 4h family configs selected for the last block, each restricted to the regimes allowed for that block"}
+    },
+    "virtual_balance_usdt": 100,
+    "execution": "separate Freqtrade dry-run bots (live order book, simulated fills), separate DB/state/risk per account",
+    "min_days": 90,
+    "status": "experimental research accounts - never automatically promoted"
+  },
+  "disclosure": "Before this registration the researcher saw live prices via the paper bot (BTC ~51.7k USDT on 2026-12-04 vs ~105k near the holdout start), revealing the broad market direction during the holdout window. No holdout trades, returns or signals were computed."
+}

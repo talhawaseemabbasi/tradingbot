@@ -1,0 +1,1055 @@
+{
+  "C_breakout@1h": {
+    "id": "C_breakout@1h",
+    "status": "FAIL",
+    "checks": {
+      "sample_size": true,
+      "holm_significant_positive_expectancy": false,
+      "profit_factor": true,
+      "max_drawdown": false,
+      "cost_stress_2x": true,
+      "beats_random_entries": true,
+      "block_stability": "True",
+      "regime_stability": false,
+      "both_pairs_positive": true,
+      "deflated_sharpe": false
+    },
+    "trades": 541,
+    "effective_n_lag1": 383.77986559886995,
+    "raw_bootstrap_p_2000": 0.0014992503748125937,
+    "raw_bootstrap_p_10000": 0.0007999200079992001,
+    "holm_p_v2": 0.08245877061469264,
+    "expectancy_ci95": [
+      0.000847959936894377,
+      0.0032018902346082883
+    ],
+    "expectancy_r": 0.0020086632180148227,
+    "profit_factor": 1.666249561235043,
+    "win_rate": 0.3197781885397412,
+    "max_drawdown": 0.14409669423578084,
+    "net_return": 1.834743332081322,
+    "random_p": 0.004975124378109453,
+    "dsr": {
+      "sr": 0.15584786927879984,
+      "sr0": 0.5682633206767961,
+      "dsr_prob": 1.3409428748676667e-33
+    },
+    "by_regime": {
+      "bear": {
+        "trades": 88,
+        "expectancy_r": 0.0007001350574347222,
+        "expectancy_ret_net": 0.006596445520208216
+      },
+      "bull": {
+        "trades": 237,
+        "expectancy_r": 0.0029277488186552924,
+        "expectancy_ret_net": 0.009964040948829338
+      },
+      "sideways": {
+        "trades": 149,
+        "expectancy_r": 0.002804146747799002,
+        "expectancy_ret_net": 0.010289215203012559
+      },
+      "stress": {
+        "trades": 67,
+        "expectancy_r": -0.001292827157486447,
+        "expectancy_ret_net": -0.009071359984688521
+      }
+    },
+    "by_vol": {
+      "high": {
+        "trades": 77,
+        "expectancy_r": -0.001084174100500929
+      },
+      "low": {
+        "trades": 170,
+        "expectancy_r": 0.0029845568879380397
+      },
+      "normal": {
+        "trades": 294,
+        "expectancy_r": 0.002254399781411986
+      }
+    },
+    "by_pair": {
+      "BTC/USDT": {
+        "trades": 274,
+        "expectancy_r": 0.002013216213611304
+      },
+      "ETH/USDT": {
+        "trades": 267,
+        "expectancy_r": 0.002003990855492591
+      }
+    },
+    "by_block": {
+      "2019-01-01": {
+        "trades": 46,
+        "net": 0.1464354771066434
+      },
+      "2019-07-01": {
+        "trades": 47,
+        "net": -0.022826109322037436
+      },
+      "2020-01-01": {
+        "trades": 40,
+        "net": 0.19495483246476208
+      },
+      "2020-07-01": {
+        "trades": 44,
+        "net": 0.35363517801713296
+      },
+      "2021-01-01": {
+        "trades": 32,
+        "net": 0.11427496385421199
+      },
+      "2021-07-01": {
+        "trades": 43,
+        "net": 0.027215960278907714
+      },
+      "2022-01-01": {
+        "trades": 29,
+        "net": 0.013637034740967557
+      },
+      "2022-07-01": {
+        "trades": 38,
+        "net": 0.0049764791374300454
+      },
+      "2023-01-01": {
+        "trades": 47,
+        "net": 0.22502078701976735
+      },
+      "2023-07-01": {
+        "trades": 51,
+        "net": -0.021345442423900463
+      },
+      "2024-01-01": {
+        "trades": 41,
+        "net": 0.12090245039289527
+      },
+      "2024-07-01": {
+        "trades": 46,
+        "net": 0.009652431578899279
+      },
+      "2025-01-01": {
+        "trades": 37,
+        "net": -0.011141718445108473
+      }
+    },
+    "by_year": {
+      "2019": {
+        "trades": 93,
+        "expectancy_r": 0.0012692885870383953,
+        "net": 0.1202668155755453
+      },
+      "2020": {
+        "trades": 84,
+        "expectancy_r": 0.005855033616910999,
+        "net": 0.617532897365872
+      },
+      "2021": {
+        "trades": 75,
+        "expectancy_r": 0.0018876184465522587,
+        "net": 0.14460102701025024
+      },
+      "2022": {
+        "trades": 67,
+        "expectancy_r": 0.0003259160988566638,
+        "net": 0.018681378297282558
+      },
+      "2023": {
+        "trades": 98,
+        "expectancy_r": 0.001950766713398482,
+        "net": 0.1988721763423562
+      },
+      "2024": {
+        "trades": 87,
+        "expectancy_r": 0.0014947692746745081,
+        "net": 0.13172188460193368
+      },
+      "2025": {
+        "trades": 37,
+        "expectancy_r": -0.00021101860523310066,
+        "net": -0.011141718445108473
+      }
+    },
+    "concentration": {
+      "top1_share_of_net": 0.08234600925717772,
+      "expectancy_without_top1": 0.0018466712584734547,
+      "pf_without_top1": 1.6113865686979911,
+      "top5_share_of_net": 0.32551059680864985,
+      "expectancy_without_top5": 0.001367460320570892,
+      "pf_without_top5": 1.449378268933923,
+      "top10_share_of_net": 0.5652134281582797,
+      "expectancy_without_top10": 0.000889786871655302,
+      "pf_without_top10": 1.2896763627204344,
+      "top5pct_trades": 27,
+      "top5pct_share_of_net": 1.1100216673890584,
+      "expectancy_without_top5pct": -0.0002326052407972039
+    },
+    "cost_sensitivity": {
+      "x0.0": {
+        "expectancy_r": 0.003307425887329999,
+        "pf": 2.1542871302720976,
+        "net": 4.616974995695855
+      },
+      "x0.5": {
+        "expectancy_r": 0.0026122484541416394,
+        "pf": 1.8851273726934898,
+        "net": 2.8962898030946205
+      },
+      "x1.0": {
+        "expectancy_r": 0.0020086632180148227,
+        "pf": 1.666249561235043,
+        "net": 1.8347433320813233
+      },
+      "x1.5": {
+        "expectancy_r": 0.0014924593600161816,
+        "pf": 1.486797690980103,
+        "net": 1.1582061435483801
+      },
+      "x2.0": {
+        "expectancy_r": 0.0010452656035259487,
+        "pf": 1.3363700430137286,
+        "net": 0.703387336787791
+      },
+      "x3.0": {
+        "expectancy_r": 0.00031666333829541654,
+        "pf": 1.0995630537070795,
+        "net": 0.15710078893081492
+      }
+    },
+    "breakeven_cost_per_side": 0.005614376872154024,
+    "parameter_sensitivity": [
+      {
+        "config": "C_breakout_n_20_vz_min_0.5_stop_atr_2.0@1h",
+        "trades": 885,
+        "expectancy_r": 0.0007870153169046375,
+        "pf": 1.3087986184538245,
+        "net": 0.9224974078497208
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_0.5_stop_atr_3.0@1h",
+        "trades": 854,
+        "expectancy_r": 0.0006383660342370819,
+        "pf": 1.3252369561800166,
+        "net": 0.6845092662192684
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_1.5_stop_atr_2.0@1h",
+        "trades": 736,
+        "expectancy_r": 0.0011120963885717227,
+        "pf": 1.453636996424377,
+        "net": 1.1828545381499533
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_1.5_stop_atr_3.0@1h",
+        "trades": 716,
+        "expectancy_r": 0.0008244570720916075,
+        "pf": 1.427786963266704,
+        "net": 0.7668487106889639
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_0.5_stop_atr_2.0@1h",
+        "trades": 562,
+        "expectancy_r": 0.0019861694880550645,
+        "pf": 1.620151694288348,
+        "net": 1.9031141654052188
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_0.5_stop_atr_3.0@1h",
+        "trades": 532,
+        "expectancy_r": 0.0014775356555627693,
+        "pf": 1.5555851482378311,
+        "net": 1.1347154438431026
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_1.5_stop_atr_2.0@1h",
+        "trades": 522,
+        "expectancy_r": 0.002222708936988014,
+        "pf": 1.6977365091597256,
+        "net": 2.038706314765966
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_1.5_stop_atr_3.0@1h",
+        "trades": 496,
+        "expectancy_r": 0.0016681327609707707,
+        "pf": 1.6317496784703305,
+        "net": 1.2261384465728957
+      }
+    ],
+    "blocks_abstained": 0,
+    "blocks_traded": 13,
+    "trades_needed_for_significance_at_m": 681.6154310391606,
+    "m_tests_assumed": 80,
+    "observed_trades_per_month": 7.049674657534246
+  },
+  "C_breakout@4h": {
+    "id": "C_breakout@4h",
+    "status": "INCONCLUSIVE",
+    "checks": {
+      "sample_size": false,
+      "holm_significant_positive_expectancy": false,
+      "profit_factor": true,
+      "max_drawdown": true,
+      "cost_stress_2x": true,
+      "beats_random_entries": true,
+      "block_stability": "True",
+      "regime_stability": true,
+      "both_pairs_positive": true,
+      "deflated_sharpe": false
+    },
+    "trades": 149,
+    "effective_n_lag1": 113.08825706812175,
+    "raw_bootstrap_p_2000": 0.001999000499750125,
+    "raw_bootstrap_p_10000": 0.0025997400259974,
+    "holm_p_v2": 0.10794602698650674,
+    "expectancy_ci95": [
+      0.0011406256620050484,
+      0.004656505798530717
+    ],
+    "expectancy_r": 0.002804865371460661,
+    "profit_factor": 2.3072486338810423,
+    "win_rate": 0.40939597315436244,
+    "max_drawdown": 0.0337541620814546,
+    "net_return": 0.5029620444503444,
+    "random_p": 0.029850746268656716,
+    "dsr": {
+      "sr": 0.23944072700153626,
+      "sr0": 0.5682633206767961,
+      "dsr_prob": 1.5854267901330277e-08
+    },
+    "by_regime": {
+      "bear": {
+        "trades": 14,
+        "expectancy_r": 0.0002479406109291458,
+        "expectancy_ret_net": 0.010756959961794035
+      },
+      "bull": {
+        "trades": 76,
+        "expectancy_r": 0.0028637066911578243,
+        "expectancy_ret_net": 0.01999776453524323
+      },
+      "sideways": {
+        "trades": 54,
+        "expectancy_r": 0.004051685564531075,
+        "expectancy_ret_net": 0.040357472791961564
+      },
+      "stress": {
+        "trades": 5,
+        "expectancy_r": -0.004395791443608454,
+        "expectancy_ret_net": -0.06298100179728032
+      }
+    },
+    "by_vol": {
+      "high": {
+        "trades": 33,
+        "expectancy_r": 0.0006447368235721957
+      },
+      "low": {
+        "trades": 13,
+        "expectancy_r": 0.01115291134139467
+      },
+      "normal": {
+        "trades": 103,
+        "expectancy_r": 0.002443308521666265
+      }
+    },
+    "by_pair": {
+      "BTC/USDT": {
+        "trades": 77,
+        "expectancy_r": 0.003365937404370211
+      },
+      "ETH/USDT": {
+        "trades": 72,
+        "expectancy_r": 0.0022048300029323914
+      }
+    },
+    "by_block": {
+      "2019-07-01": {
+        "trades": 11,
+        "net": -0.0214661020742809
+      },
+      "2020-01-01": {
+        "trades": 16,
+        "net": 0.042769818628820566
+      },
+      "2020-07-01": {
+        "trades": 16,
+        "net": 0.18802274382458362
+      },
+      "2021-01-01": {
+        "trades": 9,
+        "net": -0.020773731437072063
+      },
+      "2021-07-01": {
+        "trades": 12,
+        "net": 0.018605549004463207
+      },
+      "2022-01-01": {
+        "trades": 4,
+        "net": 0.005268323408371023
+      },
+      "2022-07-01": {
+        "trades": 12,
+        "net": 0.006287449525098632
+      },
+      "2023-01-01": {
+        "trades": 12,
+        "net": 0.12096373551775597
+      },
+      "2023-07-01": {
+        "trades": 21,
+        "net": -0.005150344747739788
+      },
+      "2024-01-01": {
+        "trades": 11,
+        "net": 0.05823273813842422
+      },
+      "2024-07-01": {
+        "trades": 13,
+        "net": 0.04011348004848592
+      },
+      "2025-01-01": {
+        "trades": 12,
+        "net": 0.0010478768829302876
+      }
+    },
+    "by_year": {
+      "2019": {
+        "trades": 11,
+        "expectancy_r": -0.0019623600474160782,
+        "net": -0.0214661020742809
+      },
+      "2020": {
+        "trades": 30,
+        "expectancy_r": 0.005051283602955531,
+        "net": 0.1601271994832958
+      },
+      "2021": {
+        "trades": 23,
+        "expectancy_r": 0.0028111720308092504,
+        "net": 0.06511546773337562
+      },
+      "2022": {
+        "trades": 16,
+        "expectancy_r": 0.0007319577268227791,
+        "net": 0.011588897250981667
+      },
+      "2023": {
+        "trades": 33,
+        "expectancy_r": 0.003409600020572547,
+        "net": 0.11519038583012553
+      },
+      "2024": {
+        "trades": 24,
+        "expectancy_r": 0.004070368445702766,
+        "net": 0.10068213596639453
+      },
+      "2025": {
+        "trades": 12,
+        "expectancy_r": 0.00011653908891764852,
+        "net": 0.0010478768829302876
+      }
+    },
+    "concentration": {
+      "top1_share_of_net": 0.1598579355041181,
+      "expectancy_without_top1": 0.0023724075823512375,
+      "pf_without_top1": 2.09827456607824,
+      "top5_share_of_net": 0.5772524352044566,
+      "expectancy_without_top5": 0.0012269218805506035,
+      "pf_without_top5": 1.5526361765555114,
+      "top10_share_of_net": 0.8854747813108486,
+      "expectancy_without_top10": 0.0003443377351724017,
+      "pf_without_top10": 1.1497129356763205,
+      "top5pct_trades": 7,
+      "top5pct_share_of_net": 0.7157893321684552,
+      "expectancy_without_top5pct": 0.0008364699042229626
+    },
+    "cost_sensitivity": {
+      "x0.0": {
+        "expectancy_r": 0.003385568739438156,
+        "pf": 2.618593723062427,
+        "net": 0.6351452135290161
+      },
+      "x0.5": {
+        "expectancy_r": 0.003083400647974866,
+        "pf": 2.455152282803317,
+        "net": 0.5650417824020753
+      },
+      "x1.0": {
+        "expectancy_r": 0.002804865371460661,
+        "pf": 2.3072486338810423,
+        "net": 0.502962044450344
+      },
+      "x1.5": {
+        "expectancy_r": 0.0025469633511225366,
+        "pf": 2.1726665968536056,
+        "net": 0.44758346778476943
+      },
+      "x2.0": {
+        "expectancy_r": 0.0023072331791168564,
+        "pf": 2.0500560592578245,
+        "net": 0.3978638830590431
+      },
+      "x3.0": {
+        "expectancy_r": 0.001874424657652649,
+        "pf": 1.8353065179140222,
+        "net": 0.31222626755191674
+      }
+    },
+    "breakeven_cost_per_side": 0.014777413214351325,
+    "parameter_sensitivity": [
+      {
+        "config": "C_breakout_n_20_vz_min_0.5_stop_atr_2.0@4h",
+        "trades": 200,
+        "expectancy_r": 0.003428821108301574,
+        "pf": 2.3281815084635316,
+        "net": 0.9389669739772697
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_0.5_stop_atr_3.0@4h",
+        "trades": 187,
+        "expectancy_r": 0.002811720420295265,
+        "pf": 2.4672576302090343,
+        "net": 0.6709829299019363
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_1.5_stop_atr_2.0@4h",
+        "trades": 157,
+        "expectancy_r": 0.004669845288332419,
+        "pf": 2.9968252155870334,
+        "net": 1.039152857161246
+      },
+      {
+        "config": "C_breakout_n_20_vz_min_1.5_stop_atr_3.0@4h",
+        "trades": 151,
+        "expectancy_r": 0.003547199255500853,
+        "pf": 2.980080709294988,
+        "net": 0.6899368492528675
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_0.5_stop_atr_2.0@4h",
+        "trades": 141,
+        "expectancy_r": 0.005605318161310385,
+        "pf": 2.914127996965346,
+        "net": 1.1475441071366173
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_0.5_stop_atr_3.0@4h",
+        "trades": 124,
+        "expectancy_r": 0.004906084164456642,
+        "pf": 3.1546253521937695,
+        "net": 0.8124567675670176
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_1.5_stop_atr_2.0@4h",
+        "trades": 125,
+        "expectancy_r": 0.005921064863217567,
+        "pf": 3.064691053166773,
+        "net": 1.046607334351895
+      },
+      {
+        "config": "C_breakout_n_55_vz_min_1.5_stop_atr_3.0@4h",
+        "trades": 113,
+        "expectancy_r": 0.005075754733758879,
+        "pf": 3.237229488898581,
+        "net": 0.7520378496525042
+      }
+    ],
+    "blocks_abstained": 1,
+    "blocks_traded": 12,
+    "trades_needed_for_significance_at_m": 288.7653683402836,
+    "m_tests_assumed": 80,
+    "observed_trades_per_month": 2.144472813238771
+  },
+  "ADAPTIVE@4h": {
+    "id": "ADAPTIVE@4h",
+    "status": "FAIL",
+    "checks": {
+      "sample_size": true,
+      "holm_significant_positive_expectancy": false,
+      "profit_factor": true,
+      "max_drawdown": true,
+      "cost_stress_2x": true,
+      "beats_random_entries": true,
+      "block_stability": "True",
+      "regime_stability": true,
+      "both_pairs_positive": true,
+      "deflated_sharpe": false
+    },
+    "trades": 292,
+    "effective_n_lag1": 235.09575024862926,
+    "raw_bootstrap_p_2000": 0.01249375312343828,
+    "raw_bootstrap_p_10000": 0.014498550144985502,
+    "holm_p_v2": 0.6121939030484758,
+    "expectancy_ci95": [
+      0.0002751417431036918,
+      0.002611523896938747
+    ],
+    "expectancy_r": 0.0013841995795335236,
+    "profit_factor": 1.6318289279658456,
+    "win_rate": 0.4315068493150685,
+    "max_drawdown": 0.06400376816052712,
+    "net_return": 0.47912451614691887,
+    "random_p": 0.004975124378109453,
+    "dsr": {
+      "sr": 0.1477185312540841,
+      "sr0": 0.5682633206767961,
+      "dsr_prob": 1.393958529581286e-21
+    },
+    "by_regime": {
+      "bull": {
+        "trades": 214,
+        "expectancy_r": 0.001222225256373482,
+        "expectancy_ret_net": 0.01018585778506176
+      },
+      "sideways": {
+        "trades": 78,
+        "expectancy_r": 0.0018285906712803045,
+        "expectancy_ret_net": 0.011754821762577581
+      }
+    },
+    "by_vol": {
+      "high": {
+        "trades": 68,
+        "expectancy_r": 0.0008542185019887581
+      },
+      "low": {
+        "trades": 59,
+        "expectancy_r": 0.002683548214945657
+      },
+      "normal": {
+        "trades": 165,
+        "expectancy_r": 0.0011380004509500585
+      }
+    },
+    "by_pair": {
+      "BTC/USDT": {
+        "trades": 150,
+        "expectancy_r": 0.0014025835866042342
+      },
+      "ETH/USDT": {
+        "trades": 142,
+        "expectancy_r": 0.0013647798537546043
+      }
+    },
+    "by_block": {
+      "2019-07-01": {
+        "trades": 4,
+        "net": 0.002390146811324767
+      },
+      "2020-01-01": {
+        "trades": 24,
+        "net": 0.029627946712404984
+      },
+      "2020-07-01": {
+        "trades": 24,
+        "net": 0.07497482670086808
+      },
+      "2021-01-01": {
+        "trades": 37,
+        "net": 0.09031910971575474
+      },
+      "2021-07-01": {
+        "trades": 36,
+        "net": 0.0015570025262781062
+      },
+      "2022-01-01": {
+        "trades": 13,
+        "net": 0.01147479138572316
+      },
+      "2022-07-01": {
+        "trades": 22,
+        "net": -0.03365785360687579
+      },
+      "2023-01-01": {
+        "trades": 37,
+        "net": 0.09025221583659815
+      },
+      "2023-07-01": {
+        "trades": 23,
+        "net": 0.07169956833648028
+      },
+      "2024-01-01": {
+        "trades": 35,
+        "net": 0.02937765898620226
+      },
+      "2024-07-01": {
+        "trades": 28,
+        "net": 0.012915036158707593
+      },
+      "2025-01-01": {
+        "trades": 9,
+        "net": 0.025241694030460282
+      }
+    },
+    "by_year": {
+      "2019": {
+        "trades": 4,
+        "expectancy_r": 0.000600089246042074,
+        "net": 0.002390146811324767
+      },
+      "2020": {
+        "trades": 47,
+        "expectancy_r": 0.0021493239527273383,
+        "net": 0.10468762397220899
+      },
+      "2021": {
+        "trades": 74,
+        "expectancy_r": 0.0012408473701096523,
+        "net": 0.09412873305737413
+      },
+      "2022": {
+        "trades": 35,
+        "expectancy_r": -0.0006419449760861634,
+        "net": -0.02256927906978279
+      },
+      "2023": {
+        "trades": 60,
+        "expectancy_r": 0.0026971003016614276,
+        "net": 0.16842282908997408
+      },
+      "2024": {
+        "trades": 63,
+        "expectancy_r": 0.000706280938114191,
+        "net": 0.04267210867297533
+      },
+      "2025": {
+        "trades": 9,
+        "expectancy_r": 0.002787927337273047,
+        "net": 0.025241694030460282
+      }
+    },
+    "concentration": {
+      "top1_share_of_net": 0.18197415730874972,
+      "expectancy_without_top1": 0.0011362021306880734,
+      "pf_without_top1": 1.5168523912359702,
+      "top5_share_of_net": 0.634214244256288,
+      "expectancy_without_top5": 0.0005151414037475302,
+      "pf_without_top5": 1.2311140219167265,
+      "top10_share_of_net": 0.9237967999811755,
+      "expectancy_without_top10": 0.00010922087846861159,
+      "pf_without_top10": 1.048147386175461,
+      "top5pct_trades": 15,
+      "top5pct_share_of_net": 1.1146978547695834,
+      "expectancy_without_top5pct": -0.0001673620899814898
+    },
+    "cost_sensitivity": {
+      "x0.0": {
+        "expectancy_r": 0.001969442414071132,
+        "pf": 1.9241717729807677,
+        "net": 0.7485084117660785
+      },
+      "x0.5": {
+        "expectancy_r": 0.0016616949286550225,
+        "pf": 1.7687393967959752,
+        "net": 0.6014006937893099
+      },
+      "x1.0": {
+        "expectancy_r": 0.0013841995795335236,
+        "pf": 1.6318289279658456,
+        "net": 0.4791245161469171
+      },
+      "x1.5": {
+        "expectancy_r": 0.0011320752973761007,
+        "pf": 1.510134628100128,
+        "net": 0.37595308812559725
+      },
+      "x2.0": {
+        "expectancy_r": 0.0009015503944989455,
+        "pf": 1.401353098634001,
+        "net": 0.287795131881893
+      },
+      "x3.0": {
+        "expectancy_r": 0.0004939458827635472,
+        "pf": 1.2149729553843835,
+        "net": 0.14525541122858399
+      }
+    },
+    "breakeven_cost_per_side": 0.006965693852253024,
+    "parameter_sensitivity": [],
+    "blocks_abstained": null,
+    "blocks_traded": 12,
+    "trades_needed_for_significance_at_m": 758.7019324334774,
+    "m_tests_assumed": 80,
+    "observed_trades_per_month": 4.194657857479943
+  },
+  "D_momentum@4h": {
+    "id": "D_momentum@4h",
+    "status": "FAIL",
+    "checks": {
+      "sample_size": true,
+      "holm_significant_positive_expectancy": false,
+      "profit_factor": true,
+      "max_drawdown": true,
+      "cost_stress_2x": true,
+      "beats_random_entries": true,
+      "block_stability": "True",
+      "regime_stability": true,
+      "both_pairs_positive": true,
+      "deflated_sharpe": false
+    },
+    "trades": 255,
+    "effective_n_lag1": 180.83072397134933,
+    "raw_bootstrap_p_2000": 0.00849575212393803,
+    "raw_bootstrap_p_10000": 0.008899110088991101,
+    "holm_p_v2": 0.4417791104447776,
+    "expectancy_ci95": [
+      0.0002720952985428223,
+      0.002060754225647178
+    ],
+    "expectancy_r": 0.0011450745587431278,
+    "profit_factor": 1.6249639218489302,
+    "win_rate": 0.4745098039215686,
+    "max_drawdown": 0.0443045945362306,
+    "net_return": 0.3313917793282659,
+    "random_p": 0.004975124378109453,
+    "dsr": {
+      "sr": 0.17155087002288946,
+      "sr0": 0.5682633206767961,
+      "dsr_prob": 1.1482593656770924e-13
+    },
+    "by_regime": {
+      "bear": {
+        "trades": 5,
+        "expectancy_r": -0.0020780620636239194,
+        "expectancy_ret_net": -0.01886667353501905
+      },
+      "bull": {
+        "trades": 173,
+        "expectancy_r": 0.0013422177680277607,
+        "expectancy_ret_net": 0.009874625914198555
+      },
+      "sideways": {
+        "trades": 74,
+        "expectancy_r": 0.0009283094590790729,
+        "expectancy_ret_net": 0.0032587606089986895
+      },
+      "stress": {
+        "trades": 3,
+        "expectancy_r": 0.0004952496523210585,
+        "expectancy_ret_net": 0.0016215676513680795
+      }
+    },
+    "by_vol": {
+      "high": {
+        "trades": 63,
+        "expectancy_r": 0.00010513240295301631
+      },
+      "low": {
+        "trades": 52,
+        "expectancy_r": 0.0020780052406155955
+      },
+      "normal": {
+        "trades": 140,
+        "expectancy_r": 0.001266531418438904
+      }
+    },
+    "by_pair": {
+      "BTC/USDT": {
+        "trades": 125,
+        "expectancy_r": 0.0011528333109759121
+      },
+      "ETH/USDT": {
+        "trades": 130,
+        "expectancy_r": 0.001137614220057758
+      }
+    },
+    "by_block": {
+      "2019-07-01": {
+        "trades": 6,
+        "net": 0.006421871089653086
+      },
+      "2020-01-01": {
+        "trades": 33,
+        "net": 0.04806230939007605
+      },
+      "2020-07-01": {
+        "trades": 35,
+        "net": 0.14934747519248504
+      },
+      "2021-01-01": {
+        "trades": 34,
+        "net": 0.0655911296089855
+      },
+      "2021-07-01": {
+        "trades": 28,
+        "net": 0.0007684354037917895
+      },
+      "2022-01-01": {
+        "trades": 9,
+        "net": -0.009440498367754069
+      },
+      "2022-07-01": {
+        "trades": 12,
+        "net": -0.022457331122748836
+      },
+      "2023-01-01": {
+        "trades": 29,
+        "net": 0.040448850215197174
+      },
+      "2023-07-01": {
+        "trades": 19,
+        "net": 0.0363631364116892
+      },
+      "2024-01-01": {
+        "trades": 27,
+        "net": -0.01572707825320485
+      },
+      "2024-07-01": {
+        "trades": 22,
+        "net": -0.0010854398511526142
+      },
+      "2025-01-01": {
+        "trades": 1,
+        "net": 0.0031602077094099457
+      }
+    },
+    "by_year": {
+      "2019": {
+        "trades": 6,
+        "expectancy_r": 0.0010701433354991933,
+        "net": 0.006421871089653086
+      },
+      "2020": {
+        "trades": 67,
+        "expectancy_r": 0.0027862897910923136,
+        "net": 0.20226255663003045
+      },
+      "2021": {
+        "trades": 63,
+        "expectancy_r": 0.0010692847771946795,
+        "net": 0.06847243701344419
+      },
+      "2022": {
+        "trades": 21,
+        "expectancy_r": -0.001527132016847277,
+        "net": -0.031685821092694355
+      },
+      "2023": {
+        "trades": 48,
+        "expectancy_r": 0.0015967595762957079,
+        "net": 0.07828283368495725
+      },
+      "2024": {
+        "trades": 49,
+        "expectancy_r": -0.00033077754117874633,
+        "net": -0.01679544730687954
+      },
+      "2025": {
+        "trades": 1,
+        "expectancy_r": 0.0031602077094099548,
+        "net": 0.0031602077094099457
+      }
+    },
+    "concentration": {
+      "top1_share_of_net": 0.11116426305413421,
+      "expectancy_without_top1": 0.0010217902097086392,
+      "pf_without_top1": 1.555490268041172,
+      "top5_share_of_net": 0.4818974134586679,
+      "expectancy_without_top5": 0.0006051314124808382,
+      "pf_without_top5": 1.3237954244049455,
+      "top10_share_of_net": 0.7641648572870715,
+      "expectancy_without_top10": 0.000281071222875195,
+      "pf_without_top10": 1.1473884556996738,
+      "top5pct_trades": 13,
+      "top5pct_share_of_net": 0.909677180426654,
+      "expectancy_without_top5pct": 0.00010898232440364824
+    },
+    "cost_sensitivity": {
+      "x0.0": {
+        "expectancy_r": 0.0017445152569997035,
+        "pf": 1.9886788707640124,
+        "net": 0.5487659316583333
+      },
+      "x0.5": {
+        "expectancy_r": 0.001428768548146486,
+        "pf": 1.794655425064219,
+        "net": 0.43023837448802604
+      },
+      "x1.0": {
+        "expectancy_r": 0.0011450745587431278,
+        "pf": 1.6249639218489302,
+        "net": 0.33139177932826636
+      },
+      "x1.5": {
+        "expectancy_r": 0.00088824320012192,
+        "pf": 1.4759462552116958,
+        "net": 0.24773226771040036
+      },
+      "x2.0": {
+        "expectancy_r": 0.0006542510021098933,
+        "pf": 1.3440943972433885,
+        "net": 0.17604035163137088
+      },
+      "x3.0": {
+        "expectancy_r": 0.0002426418800400223,
+        "pf": 1.1232967906484992,
+        "net": 0.0596678897090932
+      }
+    },
+    "breakeven_cost_per_side": 0.005675168527859569,
+    "parameter_sensitivity": [
+      {
+        "config": "D_momentum_roc_n_12_z_min_1.0_stop_atr_2.0@4h",
+        "trades": 302,
+        "expectancy_r": 0.001073379347838862,
+        "pf": 1.5816155584499785,
+        "net": 0.3738108971602194
+      },
+      {
+        "config": "D_momentum_roc_n_12_z_min_1.0_stop_atr_3.0@4h",
+        "trades": 300,
+        "expectancy_r": 0.0007158697450610546,
+        "pf": 1.5239740602027152,
+        "net": 0.23535375724508723
+      },
+      {
+        "config": "D_momentum_roc_n_12_z_min_2.0_stop_atr_2.0@4h",
+        "trades": 124,
+        "expectancy_r": 0.0009805307932628255,
+        "pf": 1.508070358267904,
+        "net": 0.12641972750730668
+      },
+      {
+        "config": "D_momentum_roc_n_12_z_min_2.0_stop_atr_3.0@4h",
+        "trades": 122,
+        "expectancy_r": 0.0008390059290042333,
+        "pf": 1.5897933541002045,
+        "net": 0.10620327536315988
+      },
+      {
+        "config": "D_momentum_roc_n_48_z_min_1.0_stop_atr_2.0@4h",
+        "trades": 156,
+        "expectancy_r": 0.003366970542736868,
+        "pf": 2.197452548090265,
+        "net": 0.665423267620552
+      },
+      {
+        "config": "D_momentum_roc_n_48_z_min_1.0_stop_atr_3.0@4h",
+        "trades": 144,
+        "expectancy_r": 0.002221214831181245,
+        "pf": 1.9637887577558186,
+        "net": 0.36707641746326747
+      },
+      {
+        "config": "D_momentum_roc_n_48_z_min_2.0_stop_atr_2.0@4h",
+        "trades": 67,
+        "expectancy_r": 0.003962317418325261,
+        "pf": 2.4801058659378947,
+        "net": 0.29612057406015735
+      },
+      {
+        "config": "D_momentum_roc_n_48_z_min_2.0_stop_atr_3.0@4h",
+        "trades": 61,
+        "expectancy_r": 0.003898023245508558,
+        "pf": 3.0975751601371813,
+        "net": 0.2643397170402937
+      }
+    ],
+    "blocks_abstained": 1,
+    "blocks_traded": 12,
+    "trades_needed_for_significance_at_m": 562.5424523292851,
+    "m_tests_assumed": 80,
+    "observed_trades_per_month": 3.65968882602546
+  }
+}

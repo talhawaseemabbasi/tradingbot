@@ -25,7 +25,7 @@ import numpy as np
 from freqtrade.enums import RunMode
 from freqtrade.exchange import timeframe_to_seconds
 from freqtrade.persistence import Order, Trade
-from freqtrade.strategy import IStrategy, stoploss_from_open
+from freqtrade.strategy import IStrategy, stoploss_from_absolute
 from pandas import DataFrame
 
 from trademind import features as F
@@ -542,8 +542,11 @@ class TradeMindBaseStrategy(IStrategy):
     def custom_stoploss(self, pair: str, trade: Trade, current_time: datetime, current_rate: float,
                         current_profit: float, after_fill: bool, **kwargs: Any) -> float | None:
         try:
-            return stoploss_from_open(-self._trade_stop_frac(trade), current_profit,
-                                      is_short=trade.is_short, leverage=trade.leverage)
+            # Absolute stop price = entry price x (1 - stop distance), exactly what the risk engine sized for.
+            # (V3 fix: stoploss_from_open() treats the fee-inclusive current_profit as a price ratio, which placed
+            # every stop ~2 x fee = ~30 bp tighter than intended - found by the V3 execution-parity reconciliation.)
+            stop_rate = trade.open_rate * (1 - self._trade_stop_frac(trade))
+            return stoploss_from_absolute(stop_rate, current_rate, is_short=trade.is_short, leverage=trade.leverage)
         except Exception:
             logger.exception("custom_stoploss failed; keeping existing stop")
             return None

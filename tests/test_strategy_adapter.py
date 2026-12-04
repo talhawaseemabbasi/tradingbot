@@ -359,3 +359,23 @@ def test_exchange_connectivity_loss_is_recorded_once(tmp_path: Path) -> None:
     stake(s)
     kinds = [r["kind"] for r in s.risk.store.query("SELECT kind FROM events ORDER BY id")]
     assert kinds.count("exchange_connectivity") == 1 and "exchange_connectivity_restored" in kinds
+
+
+@pytest.mark.parametrize("current_rate,current_profit", [(102.0, 0.017), (100.0, -0.003), (99.5, -0.008), (110.0, 0.097)])
+def test_stop_price_is_exactly_entry_times_one_minus_stop(tmp_path: Path, current_rate: float, current_profit: float) -> None:
+    """V3 parity fix: the stop must sit at open*(1-stop_frac) regardless of fee-inclusive current_profit.
+    stoploss_from_open() with fee-inclusive profit placed stops ~2 fees (~30 bp) too tight."""
+    s = make(tmp_path)
+    t = _fake_trade(30, stop=0.01)
+    sl = s.custom_stoploss(pair="BTC/USDT", trade=t, current_time=NOW, current_rate=current_rate,
+                           current_profit=current_profit, after_fill=False)
+    implied_stop_price = current_rate * (1 - sl)
+    assert implied_stop_price == pytest.approx(99.0, abs=1e-9)
+
+
+def test_price_already_through_stop_exits_immediately(tmp_path: Path) -> None:
+    s = make(tmp_path)
+    t = _fake_trade(30, stop=0.01)
+    assert s.custom_stoploss(pair="BTC/USDT", trade=t, current_time=NOW, current_rate=97.0, current_profit=-0.033,
+                             after_fill=False) == 0  # stop at current price
+    assert s.custom_exit(pair="BTC/USDT", trade=t, current_time=NOW, current_rate=97.0, current_profit=-0.033) == "stop_gap_exit"
