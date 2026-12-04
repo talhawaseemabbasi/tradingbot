@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import report  # noqa: E402
+
 from trademind.research.simulator import CostModel, reprice  # noqa: E402
 
 RUNS = {"ft_prefix": ROOT / "reports/runs/crosscheck/results", "ft_A": ROOT / "reports/runs/parity/A_pure_execution/results",

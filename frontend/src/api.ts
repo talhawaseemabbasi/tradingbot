@@ -1,6 +1,6 @@
 /**
  * Typed, READ-ONLY client for the TradeMind monitoring API (docs/API_CONTRACT.md: the v1 table and the
- * "V2 endpoints" section).
+ * "V2 endpoints" section; V3 research-experiment endpoints in backend/trademind/api/v3.py).
  *
  * Only GET requests exist here, by design. The backend exposes no write endpoints, and this
  * dashboard must never place/cancel orders, change risk limits, toggle live mode or touch the
@@ -407,6 +407,125 @@ export interface ReportsV2 extends ListResponse<PeriodSummary | null> {
   evidence: EvidenceValue | null;
 }
 
+// ------------------------------------------------------------------ V3 contract types (research experiments)
+
+/** Strategy entry of an experiment account's frozen manifest. */
+export interface ExperimentStrategy {
+  id?: unknown;
+  family?: unknown;
+  tf?: unknown;
+  params?: unknown;
+  allowed_regimes?: unknown;
+  [key: string]: unknown;
+}
+
+export interface ExperimentPosition {
+  pair: string | null;
+  enter_tag: string | null;
+  open_date: string | null;
+  open_rate: number | null;
+  stake_amount: number | null;
+}
+
+/** A closed trade of an experiment account; `close_profit` is a fraction. */
+export interface ExperimentTrade {
+  pair: string | null;
+  enter_tag: string | null;
+  exit_reason: string | null;
+  open_date: string | null;
+  close_date: string | null;
+  close_profit: number | null;
+  close_profit_abs: number | null;
+}
+
+export interface ExperimentOutage {
+  from: string | null;
+  to: string | null;
+  hours: number | null;
+}
+
+export type ExperimentStatusValue = 'running' | 'stale' | 'halted' | 'not_started' | (string & {});
+
+/**
+ * One V3 forward experiment account (separate Freqtrade dry-run bot, 100 USDT virtual).
+ * Fractions: win_rate, realized_return, max_drawdown_*, uptime_fraction. Money in USDT.
+ */
+export interface ExperimentAccount {
+  experiment_id: string | null;
+  evidence: EvidenceValue | null;
+  counts_as_production_validation: boolean | null;
+  status: ExperimentStatusValue | null;
+  strategies: ExperimentStrategy[] | null;
+  virtual_balance_usdt: number | null;
+  started_at: string | null;
+  config_hash: string | null;
+  config_intact: boolean | null;
+  code_changed_since_start: boolean | null;
+  days_elapsed: number | null;
+  days_remaining_to_minimum: number | null;
+  closed_trades: number | null;
+  wins: number | null;
+  losses: number | null;
+  win_rate: number | null;
+  profit_factor: number | null;
+  expectancy_usdt: number | null;
+  mean_trade_return: number | null;
+  trade_return_sd: number | null;
+  realized_usdt: number | null;
+  realized_return: number | null;
+  max_drawdown_realized: number | null;
+  fees_usdt: number | null;
+  statistically_meaningful: boolean | null;
+  open_positions: ExperimentPosition[] | null;
+  recent_trades: ExperimentTrade[] | null;
+  equity: number | null;
+  unrealized_usdt: number | null;
+  max_drawdown_sampled: number | null;
+  heartbeat_age_s: number | null;
+  halts: string[] | null;
+  kill_switch: boolean | null;
+  process_blocks: string[] | null;
+  downtime_hours: number | null;
+  uptime_fraction: number | null;
+  outages: ExperimentOutage[] | null;
+  verdict: string | null;
+  errors: string[] | null;
+}
+
+/** GET /api/v3/experiments */
+export interface ExperimentsV3 extends WithMode {
+  generated_at: string | null;
+  evidence: EvidenceValue | null;
+  note: string | null;
+  experiments: ExperimentAccount[] | null;
+}
+
+/**
+ * One evidence cell of the comparison: `available: false` carries a `reason` (and sometimes a
+ * `status`); `available: true` carries that evidence type's own metrics.
+ */
+export interface EvidenceCellValue {
+  available?: unknown;
+  reason?: unknown;
+  status?: unknown;
+  [key: string]: unknown;
+}
+
+/** One candidate row; every key other than candidate / name is an evidence type (see `labels`). */
+export interface ComparisonRow {
+  candidate?: unknown;
+  name?: unknown;
+  [evidenceKey: string]: unknown;
+}
+
+/** GET /api/v3/comparison */
+export interface ComparisonV3 extends WithMode {
+  note: string | null;
+  /** Evidence type key -> human-readable column header. */
+  labels: Record<string, unknown> | null;
+  rows: ComparisonRow[] | null;
+}
+
 // ------------------------------------------------------------------ errors
 
 /** 401 from the API: the token is missing or wrong. */
@@ -561,6 +680,11 @@ export const api = {
     getObject<DeploymentV2>('/api/v2/deployment', token, signal),
   reportsV2: (token: string, limit: number, signal?: AbortSignal) =>
     getList<PeriodSummary | null>(`/api/v2/reports?limit=${limit}`, token, signal) as Promise<ReportsV2>,
+
+  // V3 (research experiments; evidence "experimental paper", never production validation)
+  experimentsV3: (token: string, signal?: AbortSignal) =>
+    getObject<ExperimentsV3>('/api/v3/experiments', token, signal),
+  comparisonV3: (token: string, signal?: AbortSignal) => getObject<ComparisonV3>('/api/v3/comparison', token, signal),
 } as const;
 
 /** HTTP status of a failed request, if there was a response at all. */

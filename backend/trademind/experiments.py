@@ -46,8 +46,8 @@ def manifests(root: Path) -> dict[str, dict[str, Any]]:
     for d in sorted((root / "config" / "experiments").glob("EXP_*")):
         try:
             out[d.name] = json.loads((d / "MANIFEST.json").read_text())
-        except Exception:
-            continue
+        except Exception as e:  # keep the account visible: config_intact becomes False and the watchdog alerts
+            out[d.name] = {"manifest_error": f"{type(e).__name__}: {e}"}
     return out
 
 
@@ -144,7 +144,7 @@ def account_status(root: Path, exp_id: str, now: datetime | None = None) -> dict
         "experiment_id": exp_id, "evidence": EVIDENCE, "counts_as_production_validation": False,
         "strategies": [{k: e[k] for k in ("id", "family", "tf", "params", "allowed_regimes")} for e in man.get("entries", [])],
         "virtual_balance_usdt": balance, "started_at": led["started_at"] if led else None,
-        "config_hash": man.get("config_hash"), "errors": [],
+        "config_hash": man.get("config_hash"), "errors": [f"manifest unreadable: {man['manifest_error']}"] if "manifest_error" in man else [],
     }
     cur_hash = _cfg_hash(root, exp_id)
     out["config_intact"] = bool(led) and cur_hash == led["config_hash"] == man.get("config_hash")

@@ -27,10 +27,10 @@ How often the training-window selection changed configuration between consecutiv
 
 | Candidate | Blocks traded | Distinct configs | Switches | Most selected |
 |---|---|---|---|---|
-| A_trend@15m | 4 | 2 | 1 | `ema=(10, 30),adx_min=20,stop_atr=3.0` (2×) |
+| A_trend@15m | 4 | 2 | 1 | `ema=(20, 50),adx_min=20,stop_atr=3.0` (2×) |
 | A_trend@1d | 0 | 0 | 0 | (abstained in every block) |
 | A_trend@1h | 12 | 4 | 4 | `ema=(20, 50),adx_min=20,stop_atr=3.0` (8×) |
-| A_trend@4h | 4 | 2 | 1 | `ema=(20, 50),adx_min=20,stop_atr=2.0` (2×) |
+| A_trend@4h | 4 | 2 | 1 | `ema=(10, 30),adx_min=20,stop_atr=2.0` (2×) |
 | B_mean_reversion@15m | 3 | 2 | 1 | `rsi_low=25,bb_std=2.0,stop_atr=2.5,regime_filter=uptrend_close_gt_ema200` (2×) |
 | B_mean_reversion@1d | 0 | 0 | 0 | (abstained in every block) |
 | B_mean_reversion@1h | 0 | 0 | 0 | (abstained in every block) |
@@ -43,7 +43,7 @@ How often the training-window selection changed configuration between consecutiv
 | D_momentum@1d | 7 | 1 | 0 | `roc_n=12,z_min=1.0,stop_atr=3.0` (7×) |
 | D_momentum@1h | 12 | 4 | 5 | `roc_n=48,z_min=1.0,stop_atr=3.0` (5×) |
 | D_momentum@4h | 12 | 3 | 2 | `roc_n=12,z_min=1.0,stop_atr=2.0` (10×) |
-| E_pullback@15m | 2 | 2 | 1 | `rsi_pb=40,tp_r=2.5,stop_atr=2.5` (1×) |
+| E_pullback@15m | 2 | 2 | 1 | `rsi_pb=40,tp_r=2.5,stop_atr=1.5` (1×) |
 | E_pullback@1d | 1 | 1 | 0 | `rsi_pb=50,tp_r=2.5,stop_atr=2.5` (1×) |
 | E_pullback@1h | 10 | 2 | 1 | `rsi_pb=40,tp_r=2.5,stop_atr=1.5` (6×) |
 | E_pullback@4h | 9 | 3 | 4 | `rsi_pb=50,tp_r=1.5,stop_atr=2.5` (4×) |

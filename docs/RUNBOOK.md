@@ -81,6 +81,18 @@ this. Reconcile by hand, then `make risk-reset KIND=reconciliation` (interactive
 Keep exchange login (with 2FA) available independently of this machine. You can always cancel orders and
 close positions in the exchange UI. The bot reconciles on its next start and halts if anything doesn't match.
 
+## 9. Forward experiment accounts (V3)
+* Daily: `make daily` (all heartbeats, halts, data freshness, backups) and `make experiments` (status table).
+* An experiment reported `stale`: run `docker compose logs --tail 100 tradebot-exp-<name>`, then `docker compose up -d tradebot-exp-<name>`.
+  Downtime is measured automatically from equity-sample gaps. Also add host-level outages to `reports/ops/OUTAGES.md`.
+* An experiment reported `halted` (for example, its 10% drawdown halt): this is a research outcome. Record it
+  (`docker compose exec -T tradebot-scheduler python scripts/experiments.py event <ID> note "<what happened>"`) and do **not**
+  reset it just to keep the experiment going without deciding, and writing down, why.
+* Never edit `config/experiments/<ID>/*`: the bot refuses changed entries (frozen hash). To change an experiment, create a
+  new version (`<ID>_v2`) with its own start time. Code fixes that affect experiments: restart the containers and
+  record `scripts/experiments.py event <ID> code_update "<commit>: <reason>"` for each experiment.
+* Experiment results never approve a strategy and never count toward the live requirements.
+
 ## Backups
 
 ```bash

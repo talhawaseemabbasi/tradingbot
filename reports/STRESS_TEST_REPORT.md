@@ -117,7 +117,7 @@ Account-size scenarios (deployable rules: lot rounding down, 5 USDT minimum, dai
 ## Software stress (automated tests, offline fixtures)
 
 Covered by the test suite: exchange API failure (orderbook errors → entries blocked, connectivity event), stale data, invalid/stale model, corrupted kill-switch file (treated as engaged), corrupted model-promotion state (nothing approved), unknown order states, pending/partial entries, duplicate-order retries, restarts with unresolved intents (dry-run cancels; live halts for review), exchange reconciliation failures (unknown orders, unexpected/missing balances, unreachable exchange → critical halt), consecutive losses (cooldown), daily loss and drawdown halts surviving restart, database snapshot/restore, scheduler job failures, live activation tampering.
-Latest run: 877 tests, 0 failed, 0 skipped.
+Latest run: 906 tests, 0 failed, 0 skipped.
 
 Not performed: exchange testnet runs (need owner-created testnet keys), real network-partition tests against an exchange, multi-day soak tests, load tests.
 

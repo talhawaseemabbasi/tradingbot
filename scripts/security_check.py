@@ -41,7 +41,7 @@ def secret_scan(files: list[Path]) -> list[dict[str, str]]:
             continue
         try:
             text = f.read_text(errors="ignore")
-        except Exception:
+        except OSError:  # unreadable file (permissions, vanished): nothing to scan
             continue
         for name, pat in PATTERNS.items():
             for m in pat.finditer(text):

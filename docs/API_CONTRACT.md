@@ -45,3 +45,10 @@ All require the bearer token and are GET-only. Performance responses carry `evid
 | `GET /api/v2/reports?limit=30` | `{"mode","evidence","items":[summary objects: {"period","start","end","starting_balance","ending_balance","realized","unrealized","fees","trades","wins","losses","win_rate","profit_factor","max_drawdown","strategies","risk_status"}]}` |
 
 Rate limit: `429` after `TRADEMIND_API_RATE_PER_MIN` (default 240) requests per client per minute.
+
+## V3 endpoints (read-only, bearer token)
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/v3/experiments` | Forward experiment accounts (`evidence: "experimental paper"`, `counts_as_production_validation: false`). Per account: status (`running`/`stale`/`halted`/`not_started`), frozen strategies, start time, days elapsed / remaining to the 90-day minimum, closed and open trades, win rate, profit factor, expectancy, realized P&L, equity, max drawdown, fees, downtime / uptime / outages, config integrity, verdict, errors. Undefined statistics are `null`. |
+| `GET /api/v3/comparison` | One row per strategy, with separate evidence columns: `historical_backtest`, `locked_holdout`, `experimental_shadow`, `experimental_paper`, `approved_prospective_paper`, `real_money`. Each column is `{available: false, reason}` or its own metrics. Labels are in `labels`. Values are never mixed across columns and never estimated. |

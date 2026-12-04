@@ -1,9 +1,9 @@
-# TradeMind AI V2 — persistent progress checklist
+# TradeMind AI — persistent progress checklist (V2 + V3)
 
 Single source of truth for what is done, running, pending or blocked; updated as work proceeds so an interrupted
 session can resume. `[x]` done · `[~]` running · `[ ]` pending · `[!]` blocked (reason given).
 
-Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c`.
+Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c` · tag `v2-final` · V3 protocol + stop fix `be20688` · V3 experiments/parity `7c759c6`.
 
 ## Phase 1 — finish and audit V1
 - [x] Extended data download 2017-08-17 → latest closed candle (5m/15m/1h/4h/1d), manifest OK (0 duplicates; outages flagged)
@@ -31,7 +31,26 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - [x] Security: secret scan, hardening, pip-audit (0), npm audit (dev-only findings), rate limiting
 - [x] Live guard: 20 requirements + independent review + code/risk/registry/gate fingerprints
 - [x] Dashboard V2 (8 pages, 51 frontend tests) verified against the live API
-- [!] Exchange testnet run — needs owner-created testnet keys (not requested by design)
+- [!] Exchange testnet run — needs owner-created testnet keys (not requested by design); checker ready (`make testnet-check`, docs/TESTNET_SETUP.md)
+
+## V3 — profitability validation and real-money preparation
+- [x] V3 baseline: V2 tagged `v2-final`; 877 tests + 51 frontend tests preserved
+- [x] Protocol pre-registered BEFORE any V3 experiment (config/research_v3.json, `be20688`): cumulative Holm m=77, dual evaluation (research + Freqtrade), parity gate, bounded C3 grid (16/tf), 4 portfolios, DSR de-noising correction, stop rule, forward experiments
+- [x] Failure diagnostics of the 4 promising V2 candidates → reports/V3_FAILURE_DIAGNOSTICS.md
+- [x] Execution parity: found+fixed fee-biased stop placement (~30 bp too tight); after fix 99.2% entries matched, mean return within 1% → reports/EXECUTION_PARITY_REPORT.md
+- [x] Forward experiments EXP_BO1H_v1, EXP_BO4H_v1, EXP_MOM4H_v1, EXP_ADAPT4H_v1 started 2026-12-04T19:10:29Z (separate Freqtrade dry-run bots, 100 USDT each, frozen hashes) → reports/FORWARD_EXPERIMENTS.md
+- [~] Forward experiments: minimum 90 days (earliest evaluation 2027-03-04) and 30 closed trades each
+- [x] V3 research, research-simulator side (BO_V3@1h/4h, PORT_EQ_RISK, PORT_4H, PORT_V3, PORT_EQ_RISK_RELMOM)
+- [x] V3 research, Freqtrade production-path side (walk-forward replay via registry active windows)
+- [x] Holdout boundary audit: all checks OK → reports/research_v3/holdout_audit.json (holdout NOT opened)
+- [x] Exchange reliability: Freqtrade order-path audit + adversarial tests → docs/EXCHANGE_RELIABILITY.md; testnet checker + docs/TESTNET_SETUP.md
+- [x] Automation: scheduler experiment watchdog/report jobs, backups of all accounts, `make daily`, `make experiments`
+- [x] API `/api/v3/experiments`, `/api/v3/comparison`; dashboard Experiments page
+- [x] AI policy: no new ML in V3; FreqAI stays in the isolated shadow bot (never trades)
+- [x] V3 reports: V3_RESEARCH_PROTOCOL, V3_FAILURE_DIAGNOSTICS, EXECUTION_PARITY_REPORT, BREAKOUT_RESEARCH_REPORT, PORTFOLIO_RESEARCH_REPORT, FORWARD_EXPERIMENTS, VALIDATION_GATE.json (V3 section), LIVE_READINESS_REPORT (V3 update), README V3 block; `make report` now regenerates all of them
+- [x] Full test suite after V3: 906 Python tests pass (local .venv and Docker), 80 frontend tests pass, ruff clean, security check PASS (0 secret findings)
+- [!] Testnet execution run - needs owner-created Binance spot-testnet keys in `.env.testnet` (never pasted into chat); then `make testnet-check`
+- [x] Real-money verdict after V3: NOT READY (live eligibility NOT ELIGIBLE; 6 of 20 requirements FAIL, 10 PENDING)
 
 ## Documentation and reports
 - [x] docs/: ARCHITECTURE, INSTALLATION, STRATEGIES, AI_MODELS, RESEARCH_PROTOCOL, RISK_MANAGEMENT, SECURITY, PAPER_TRADING, LIVE_TRADING, LIVE_CHECKLIST, RUNBOOK, TROUBLESHOOTING, DEPLOYMENT
@@ -44,3 +63,10 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - 10:42 — paper stack running in Docker (tradebot, ai-shadow, scheduler, api).
 - 10:50 — kill-switch drill on live paper bot (SUSPEND verified); found+fixed SQLite host/VM boundary defect.
 - 10:58 — Phase 1 complete; 877 tests pass locally and in Docker; final verdicts generated (real-money readiness FAIL).
+- 2026-12-04 11:04 → 18:55 UTC — Docker Desktop stopped (outage ~7 h 51 m, recorded in reports/ops/OUTAGES.md).
+- 19:00 — V3 protocol pre-registered (`be20688`) before any V3 experiment; stop-placement defect fixed.
+- 19:10 — 4 forward experiment accounts started; main paper bots restarted with the stop fix.
+- 19:19–19:28 — V3 research (research simulator + Freqtrade production path) run on development data only.
+- 19:28 — PROTOCOL_CHANGES #8 (two implementation defects in V3 scoring fixed; no status changed). Result: NO_V3_CANDIDATE_PASSED_DEVELOPMENT; stop rule applies; holdout sealed (boundary audit OK).
+- 19:33 — initial backups of paper, AI shadow and all 4 experiment DBs; `make daily` all bots OK.
+- 19:36 — corrupt experiment manifests now stay visible to monitoring (watchdog alerts); 906 tests pass (local + Docker); reports regenerated.

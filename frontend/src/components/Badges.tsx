@@ -7,6 +7,7 @@ const EVIDENCE_CLASS: Record<EvidenceKind, string> = {
   backtest: 'bg-violet-100 text-violet-900 ring-violet-600/40 dark:bg-violet-950 dark:text-violet-200 dark:ring-violet-400/50',
   'backtest+paper':
     'bg-violet-100 text-violet-900 ring-violet-600/40 dark:bg-violet-950 dark:text-violet-200 dark:ring-violet-400/50',
+  experimental: 'bg-teal-100 text-teal-900 ring-teal-600/40 dark:bg-teal-950 dark:text-teal-200 dark:ring-teal-400/50',
   unknown: 'bg-amber-400 text-zinc-950 ring-amber-600/60',
 };
 
@@ -15,12 +16,13 @@ const EVIDENCE_ICON: Record<EvidenceKind, string> = {
   live: '●',
   backtest: '◷',
   'backtest+paper': '◷',
+  experimental: '△',
   unknown: '?',
 };
 
 /**
  * Prominent evidence label for every performance figure: PAPER (simulated fills),
- * LIVE (real money), Historical backtest, or EVIDENCE UNKNOWN.
+ * LIVE (real money), Historical backtest, EXPERIMENTAL PAPER, or EVIDENCE UNKNOWN.
  */
 export function EvidenceBadge({ info, mode }: { info: EvidenceInfo; mode?: unknown }) {
   const conflict = mode !== undefined && evidenceConflictsWithMode(info.raw, mode);

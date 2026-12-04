@@ -5,9 +5,11 @@ import {
   errorStatus,
   REQUEST_TIMEOUT_MS,
   UnauthorizedError,
+  type ComparisonV3,
   type Decision,
   type DeploymentV2,
   type EventItem,
+  type ExperimentsV3,
   type HealthBasic,
   type ListResponse,
   type ModelStatus,
@@ -67,6 +69,8 @@ export interface DashboardData {
   system: SystemV2;
   deployment: DeploymentV2;
   reports: ReportsV2;
+  experiments: ExperimentsV3;
+  comparison: ComparisonV3;
 }
 
 export type DashboardState = { [K in DataKey]: Slot<DashboardData[K]> };
@@ -89,6 +93,8 @@ const FETCHERS: Fetchers = {
   system: (t, s) => api.systemV2(t, s),
   deployment: (t, s) => api.deploymentV2(t, s),
   reports: (t, s) => api.reportsV2(t, 30, s),
+  experiments: (t, s) => api.experimentsV3(t, s),
+  comparison: (t, s) => api.comparisonV3(t, s),
 };
 
 function emptyState(): DashboardState {

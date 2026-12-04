@@ -263,6 +263,11 @@ def test_experiment_status_metrics_and_downtime(tmp_path: Path) -> None:
     reg = root / "config" / "experiments" / "EXP_BO1H_v1" / "registry.json"
     reg.write_text(reg.read_text().replace('"n": 55', '"n": 20'))
     assert not X.account_status(root, "EXP_BO1H_v1")["config_intact"]
+    # a corrupt manifest keeps the account visible (and not intact) instead of silently dropping it from monitoring
+    (root / "config" / "experiments" / "EXP_BO4H_v1" / "MANIFEST.json").write_text("{not json")
+    ids = [e["experiment_id"] for e in X.summary(root)["experiments"]]
+    bad = X.account_status(root, "EXP_BO4H_v1")
+    assert "EXP_BO4H_v1" in ids and not bad["config_intact"] and bad["errors"][0].startswith("manifest unreadable")
 
 
 def datetime_now():  # type: ignore[no-untyped-def]

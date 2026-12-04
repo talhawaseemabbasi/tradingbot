@@ -8,6 +8,8 @@ describe('hash routing', () => {
     expect(pageFromHash('#/risk/')).toBe('risk');
     expect(pageFromHash('#/Deployment')).toBe('deployment');
     expect(pageFromHash('#/system?x=1')).toBe('system');
+    expect(pageFromHash('#/experiments')).toBe('experiments');
+    expect(pageFromHash('#Experiments/')).toBe('experiments');
   });
 
   it('falls back to the overview for empty or unknown hashes', () => {
@@ -31,7 +33,10 @@ describe('hash routing', () => {
       'risk',
       'system',
       'deployment',
+      'experiments',
     ]);
+    expect(hashForPage('experiments')).toBe('#/experiments');
+    expect(PAGES.find((p) => p.id === 'experiments')?.label).toBe('Experiments');
   });
 });
 
@@ -45,6 +50,17 @@ describe('endpoints per page', () => {
     expect(keysForPage('risk')).toEqual(['health', 'riskV2', 'decisions', 'events']);
     expect(keysForPage('system')).toEqual(['health', 'system', 'logs']);
     expect(keysForPage('deployment')).toEqual(['health', 'deployment', 'reports']);
+    expect(keysForPage('experiments')).toEqual(['health', 'experiments', 'comparison']);
+  });
+
+  it('polls the V3 research endpoints only on the experiments page', () => {
+    expect(ENDPOINTS.experiments).toBe('/api/v3/experiments');
+    expect(ENDPOINTS.comparison).toBe('/api/v3/comparison');
+    for (const p of PAGES) {
+      if (p.id === 'experiments') continue;
+      expect(keysForPage(p.id)).not.toContain('experiments');
+      expect(keysForPage(p.id)).not.toContain('comparison');
+    }
   });
 
   it('has a GET endpoint path for every key, all under /api', () => {

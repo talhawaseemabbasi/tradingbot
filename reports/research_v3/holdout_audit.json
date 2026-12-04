@@ -1,0 +1,88 @@
+{
+  "holdout_start": "2025-06-01 00:00:00+00:00",
+  "checks": {
+    "dev_data_unchanged_since_v2": {
+      "ok": true,
+      "files": {
+        "BTC_USDT-15m.feather": true,
+        "BTC_USDT-1d.feather": true,
+        "BTC_USDT-1h.feather": true,
+        "BTC_USDT-4h.feather": true,
+        "BTC_USDT-5m.feather": true,
+        "ETH_USDT-15m.feather": true,
+        "ETH_USDT-1d.feather": true,
+        "ETH_USDT-1h.feather": true,
+        "ETH_USDT-4h.feather": true,
+        "ETH_USDT-5m.feather": true
+      }
+    },
+    "research_markets_truncated": {
+      "ok": true,
+      "last_candle": {
+        "1h": "2025-05-31 23:00:00+00:00",
+        "4h": "2025-05-31 20:00:00+00:00"
+      }
+    },
+    "research_trades_before_holdout": {
+      "ok": true,
+      "files": 253,
+      "max_entry": "2025-05-31 16:00:00+00:00",
+      "max_exit": "2025-05-31 20:00:00+00:00"
+    },
+    "freqtrade_v3_backtests_before_holdout": {
+      "ok": true,
+      "runs": {
+        "BO_V3@1h": {
+          "trades": 514,
+          "max_close": "2025-05-30 00:45:00+00:00",
+          "ok": true
+        },
+        "PORT_V3": {
+          "trades": 501,
+          "max_close": "2025-05-30 00:45:00+00:00",
+          "ok": true
+        },
+        "PORT_4H": {
+          "trades": 274,
+          "max_close": "2025-05-28 16:00:00+00:00",
+          "ok": true
+        },
+        "BO_V3@4h": {
+          "trades": 143,
+          "max_close": "2025-05-28 16:00:00+00:00",
+          "ok": true
+        },
+        "PORT_EQ_RISK_RELMOM": {
+          "trades": 432,
+          "max_close": "2025-05-30 00:45:00+00:00",
+          "ok": true
+        },
+        "PORT_EQ_RISK": {
+          "trades": 567,
+          "max_close": "2025-05-30 00:45:00+00:00",
+          "ok": true
+        }
+      }
+    },
+    "holdout_not_opened": {
+      "ok": true,
+      "v2_gate_holdout": "SEALED (no candidate qualified)",
+      "holdout_result_files": []
+    },
+    "forward_experiments_prospective": {
+      "ok": true,
+      "starts": {
+        "EXP_BO1H_v1": "2026-12-04T19:10:29+00:00",
+        "EXP_BO4H_v1": "2026-12-04T19:10:29+00:00",
+        "EXP_MOM4H_v1": "2026-12-04T19:10:29+00:00",
+        "EXP_ADAPT4H_v1": "2026-12-04T19:10:29+00:00"
+      }
+    }
+  },
+  "disclosures": [
+    "The development data files on disk also contain holdout-period candles (downloaded in V1/V2). Research code truncates at 2025-06-01 before computing anything; check 2 verifies this for V3.",
+    "The live experiment bots warm up their indicators on recent candles (startup history reaching back into the holdout window). That is not a holdout evaluation: no strategy is selected or scored on those candles, and forward evidence counts only trades opened after each experiment's start time.",
+    "During V3, the agent saw a BTC price of about 51.7k on 2026-12-04 (vs about 105k at the holdout start), as disclosed in config/research_v3.json. No holdout performance figure was computed or viewed."
+  ],
+  "all_ok": true
+}

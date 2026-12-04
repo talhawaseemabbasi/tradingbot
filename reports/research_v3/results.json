@@ -1,0 +1,491 @@
+{
+  "generated_at": "2026-12-04T19:28:49.235285+00:00",
+  "protocol": "config/research_v3.json",
+  "candidates": {
+    "BO_V3@1h": {
+      "kind": "v3_breakout_walk_forward",
+      "tf": "1h",
+      "trades": 533,
+      "expectancy_r": 0.0018850438797288172,
+      "raw_p_research": 0.0004999500049995,
+      "raw_p_used": 0.0005999400059994001,
+      "holm_p": 0.035996400359964,
+      "research": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": true,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.035996400359964,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.9230769230769231,
+        "dsr": {
+          "sr": 0.15202724914620583,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 5.1720535142451616e-27,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": true,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.035996400359964,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.9230769230769231,
+        "dsr": {
+          "sr": 0.15730305918585316,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 7.64217285102348e-26,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 514,
+        "expectancy_r": 0.0019677911617882785,
+        "raw_p": 0.0005999400059994001,
+        "profit_factor": 1.6525874367611126,
+        "max_drawdown": 0.14278174780850872
+      },
+      "parity": {
+        "research_trades": 533,
+        "freqtrade_trades": 514,
+        "matched_within_one_bar": 504,
+        "matched_share": 0.9455909943714822,
+        "research_mean_ret": 0.006053275498543504,
+        "freqtrade_mean_ret": 0.006461550666017083,
+        "mean_ratio": 1.067446982641351,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "FAIL"
+    },
+    "BO_V3@4h": {
+      "kind": "v3_breakout_walk_forward",
+      "tf": "4h",
+      "trades": 143,
+      "expectancy_r": 0.004502376344200341,
+      "raw_p_research": 0.0004999500049995,
+      "raw_p_used": 0.0004999500049995,
+      "holm_p": 0.030496950304969503,
+      "research": {
+        "status": "INCONCLUSIVE",
+        "checks": {
+          "sample_size": false,
+          "holm_significant_positive_expectancy": true,
+          "profit_factor": true,
+          "max_drawdown": true,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": true,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.030496950304969503,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.8333333333333334,
+        "dsr": {
+          "sr": 0.27189222571446064,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 2.874513216332515e-06,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "INCONCLUSIVE",
+        "checks": {
+          "sample_size": false,
+          "holm_significant_positive_expectancy": true,
+          "profit_factor": true,
+          "max_drawdown": true,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": true,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.030496950304969503,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.8333333333333334,
+        "dsr": {
+          "sr": 0.27375022015925105,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 3.1178913146215226e-06,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 143,
+        "expectancy_r": 0.004529269279068123,
+        "raw_p": 0.0004999500049995,
+        "profit_factor": 2.7977353586877287,
+        "max_drawdown": 0.03626165651159482
+      },
+      "parity": {
+        "research_trades": 143,
+        "freqtrade_trades": 143,
+        "matched_within_one_bar": 143,
+        "matched_share": 1.0,
+        "research_mean_ret": 0.02669381955679124,
+        "freqtrade_mean_ret": 0.026899159246079097,
+        "mean_ratio": 1.0076924056840573,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "INCONCLUSIVE"
+    },
+    "PORT_EQ_RISK": {
+      "kind": "v3_portfolio",
+      "tf": "mixed",
+      "trades": 587,
+      "expectancy_r": 0.0017928301408396536,
+      "raw_p_research": 0.0020997900209979003,
+      "raw_p_used": 0.0029997000299970002,
+      "holm_p": 0.16498350164983502,
+      "research": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.16498350164983502,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.6923076923076923,
+        "dsr": {
+          "sr": 0.1515021904981181,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 5.057884914520408e-31,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.16498350164983502,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.6153846153846154,
+        "dsr": {
+          "sr": 0.14428284665312224,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 1.2242575527761066e-29,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 567,
+        "expectancy_r": 0.0016228391081411933,
+        "raw_p": 0.0029997000299970002,
+        "profit_factor": 1.601178998176724,
+        "max_drawdown": 0.1252642155498034
+      },
+      "parity": {
+        "research_trades": 587,
+        "freqtrade_trades": 567,
+        "matched_within_one_bar": 548,
+        "matched_share": 0.9335604770017035,
+        "research_mean_ret": 0.007465336983406199,
+        "freqtrade_mean_ret": 0.00727941321068839,
+        "mean_ratio": 0.9750950595892621,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "FAIL"
+    },
+    "PORT_4H": {
+      "kind": "v3_portfolio",
+      "tf": "mixed",
+      "trades": 286,
+      "expectancy_r": 0.0015824045582841387,
+      "raw_p_research": 0.0030996900309969004,
+      "raw_p_used": 0.0052994700529947,
+      "holm_p": 0.28617138286171384,
+      "research": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": true,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": true,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.28617138286171384,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.75,
+        "dsr": {
+          "sr": 0.18664729777480765,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 1.5927288670810386e-14,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": true,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": true,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.28617138286171384,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.75,
+        "dsr": {
+          "sr": 0.1877821093732571,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 5.111227733136191e-14,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 274,
+        "expectancy_r": 0.0016368369891717762,
+        "raw_p": 0.0052994700529947,
+        "profit_factor": 1.8634208237421912,
+        "max_drawdown": 0.042620283187865
+      },
+      "parity": {
+        "research_trades": 286,
+        "freqtrade_trades": 274,
+        "matched_within_one_bar": 263,
+        "matched_share": 0.9195804195804196,
+        "research_mean_ret": 0.011980471977664262,
+        "freqtrade_mean_ret": 0.013637495138638444,
+        "mean_ratio": 1.1383103406997193,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "FAIL"
+    },
+    "PORT_V3": {
+      "kind": "v3_portfolio",
+      "tf": "mixed",
+      "trades": 529,
+      "expectancy_r": 0.0017907560386367382,
+      "raw_p_research": 0.0012998700129987,
+      "raw_p_used": 0.0012998700129987,
+      "holm_p": 0.0766923307669233,
+      "research": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.0766923307669233,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.7692307692307693,
+        "dsr": {
+          "sr": 0.14666759956313913,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 3.443820383160975e-27,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.0766923307669233,
+        "random_p": 0.004975124378109453,
+        "positive_block_share": 0.9230769230769231,
+        "dsr": {
+          "sr": 0.17129743785312987,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 5.185512372438857e-24,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 501,
+        "expectancy_r": 0.002178078123677478,
+        "raw_p": 0.0004999500049995,
+        "profit_factor": 1.7351007165042327,
+        "max_drawdown": 0.12288176720353834
+      },
+      "parity": {
+        "research_trades": 529,
+        "freqtrade_trades": 501,
+        "matched_within_one_bar": 487,
+        "matched_share": 0.9206049149338374,
+        "research_mean_ret": 0.006057816119223775,
+        "freqtrade_mean_ret": 0.008430300345367877,
+        "mean_ratio": 1.391640185085067,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "FAIL"
+    },
+    "PORT_EQ_RISK_RELMOM": {
+      "kind": "v3_portfolio",
+      "tf": "mixed",
+      "trades": 397,
+      "expectancy_r": 0.0012952149444026705,
+      "raw_p_research": 0.010498950104989501,
+      "raw_p_used": 0.010498950104989501,
+      "holm_p": 0.5354464553544646,
+      "research": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": false,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.5354464553544646,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.6923076923076923,
+        "dsr": {
+          "sr": 0.13045629825159216,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 3.503065879756211e-21,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        }
+      },
+      "freqtrade": {
+        "status": "FAIL",
+        "checks": {
+          "sample_size": true,
+          "holm_significant_positive_expectancy": false,
+          "profit_factor": true,
+          "max_drawdown": false,
+          "cost_stress_2x": true,
+          "beats_random_entries": true,
+          "block_stability": "True",
+          "regime_stability": false,
+          "both_pairs_positive": true,
+          "deflated_sharpe": false
+        },
+        "holm_p": 0.5354464553544646,
+        "random_p": 0.009950248756218905,
+        "positive_block_share": 0.6153846153846154,
+        "dsr": {
+          "sr": 0.1474988275978587,
+          "sr0": 0.5284662394172646,
+          "dsr_prob": 1.2745464362609178e-21,
+          "raw_trial_var": 0.040208162050640886,
+          "noise_var": 0.006921282664701859,
+          "denoised_var": 0.03328687938593903,
+          "n_trials": 301
+        },
+        "trades": 432,
+        "expectancy_r": 0.0014990118335369963,
+        "raw_p": 0.0021997800219978004,
+        "profit_factor": 1.5691432111038839,
+        "max_drawdown": 0.10504513106738417
+      },
+      "parity": {
+        "research_trades": 397,
+        "freqtrade_trades": 432,
+        "matched_within_one_bar": 362,
+        "matched_share": 0.9118387909319899,
+        "research_mean_ret": 0.00616445390318131,
+        "freqtrade_mean_ret": 0.006879861653401451,
+        "mean_ratio": 1.1160537107513997,
+        "passed": true,
+        "rule": "Freqtrade mean per-trade return >= 70% of the research-simulator mean for the same candidate, and >= 80% of research entries matched within one strategy bar; otherwise FAIL (unexplained execution difference)."
+      },
+      "status": "FAIL"
+    }
+  },
+  "holm_family_size": 77,
+  "dev_pass": [],
+  "overall": "NO_V3_CANDIDATE_PASSED_DEVELOPMENT",
+  "stop_rule": "If no V3 candidate passes, optimisation stops; only prospective (forward) research continues. No further grid points, families or filters are added to the development data.",
+  "holdout": "SEALED - not opened (requires a DEV_PASS candidate, frozen implementation AND explicit owner authorization)"
+}

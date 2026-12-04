@@ -1,13 +1,13 @@
 import { PAGES, hashForPage, type PageId } from '../routing';
 
 /**
- * Page navigation: plain links to "#/<page>" (hash routing). A 4-column grid on narrow screens so
- * every page is visible at 375 px without horizontal scrolling; a single row from `lg`.
+ * Page navigation: plain links to "#/<page>" (hash routing). A 3-column grid on narrow screens (5 from
+ * `sm`) so every page is visible at 375 px without horizontal scrolling; a single row from `lg`.
  */
 export function Nav({ active }: { active: PageId }) {
   return (
     <nav aria-label="Pages" className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-      <ul className="mx-auto grid max-w-[1600px] grid-cols-4 gap-1 px-2 py-1.5 sm:px-4 lg:flex lg:flex-wrap lg:gap-1.5 lg:px-6">
+      <ul className="mx-auto grid max-w-[1600px] grid-cols-3 gap-1 sm:grid-cols-5 px-2 py-1.5 sm:px-4 lg:flex lg:flex-wrap lg:gap-1.5 lg:px-6">
         {PAGES.map((p) => {
           const current = p.id === active;
           return (

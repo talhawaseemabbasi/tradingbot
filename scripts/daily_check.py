@@ -48,7 +48,7 @@ def main() -> int:
             [(f"experiment {d.name}", f"experiments/{d.name}") for d in sorted((ROOT / "user_data/state/experiments").glob("EXP_*"))]:
         age, halts, kill = heartbeat(ROOT / "user_data/state" / rel)
         ok = age is not None and age < 600 and not halts and not kill
-        line(ok, label, f"heartbeat {('%.0fs ago' % age) if age is not None else 'missing'}"
+        line(ok, label, f"heartbeat {f'{age:.0f}s ago' if age is not None else 'missing'}"
                         f"{'; HALTS ' + ','.join(halts) if halts else ''}{'; KILL SWITCH ENGAGED' if kill else ''}")
     print("Scheduler")
     try:

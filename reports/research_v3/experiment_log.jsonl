@@ -1,0 +1,38 @@
+{"ts": "2026-12-04T19:18:30.122431+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=False,quality_filter=False@1h", "kind": "v3_config", "trades": 736, "expectancy_r": 0.0011120963885717227}
+{"ts": "2026-12-04T19:18:30.137478+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=False,quality_filter=True@1h", "kind": "v3_config", "trades": 189, "expectancy_r": 0.0004850677526053469}
+{"ts": "2026-12-04T19:18:30.152292+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=True,quality_filter=False@1h", "kind": "v3_config", "trades": 582, "expectancy_r": 0.0013571949691034881}
+{"ts": "2026-12-04T19:18:30.167290+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=True,quality_filter=True@1h", "kind": "v3_config", "trades": 171, "expectancy_r": 0.0003769765946522111}
+{"ts": "2026-12-04T19:18:30.182487+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=False,quality_filter=False@1h", "kind": "v3_config", "trades": 694, "expectancy_r": 0.0012643892689005356}
+{"ts": "2026-12-04T19:18:30.197315+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=False,quality_filter=True@1h", "kind": "v3_config", "trades": 186, "expectancy_r": 0.0003735223688079108}
+{"ts": "2026-12-04T19:18:30.213617+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=True,quality_filter=False@1h", "kind": "v3_config", "trades": 554, "expectancy_r": 0.0015517775518179135}
+{"ts": "2026-12-04T19:18:30.230209+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=True,quality_filter=True@1h", "kind": "v3_config", "trades": 169, "expectancy_r": 0.0002473261295134231}
+{"ts": "2026-12-04T19:18:30.246162+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=False,quality_filter=False@1h", "kind": "v3_config", "trades": 522, "expectancy_r": 0.0022227089369880144}
+{"ts": "2026-12-04T19:18:30.262066+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=False,quality_filter=True@1h", "kind": "v3_config", "trades": 155, "expectancy_r": 0.0018003643857028063}
+{"ts": "2026-12-04T19:18:30.277747+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=True,quality_filter=False@1h", "kind": "v3_config", "trades": 466, "expectancy_r": 0.002583365320898114}
+{"ts": "2026-12-04T19:18:30.293791+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=True,quality_filter=True@1h", "kind": "v3_config", "trades": 148, "expectancy_r": 0.0017654998469748154}
+{"ts": "2026-12-04T19:18:30.309136+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=False,quality_filter=False@1h", "kind": "v3_config", "trades": 544, "expectancy_r": 0.0016167171083298398}
+{"ts": "2026-12-04T19:18:30.324865+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=False,quality_filter=True@1h", "kind": "v3_config", "trades": 162, "expectancy_r": 0.0007672426400015628}
+{"ts": "2026-12-04T19:18:30.340634+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=True,quality_filter=False@1h", "kind": "v3_config", "trades": 489, "expectancy_r": 0.0018628865872734686}
+{"ts": "2026-12-04T19:18:30.356638+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=True,quality_filter=True@1h", "kind": "v3_config", "trades": 155, "expectancy_r": 0.0006928494742145105}
+{"ts": "2026-12-04T19:18:32.992086+00:00", "id": "BO_V3@1h", "kind": "v3_candidate", "trades": 533, "expectancy_r": 0.0018850438797288172, "p_value": 0.0004999500049995}
+{"ts": "2026-12-04T19:18:33.144627+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=False,quality_filter=False@4h", "kind": "v3_config", "trades": 157, "expectancy_r": 0.004669845288332419}
+{"ts": "2026-12-04T19:18:33.151773+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=False,quality_filter=True@4h", "kind": "v3_config", "trades": 147, "expectancy_r": 0.003804886904916062}
+{"ts": "2026-12-04T19:18:33.158086+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=True,quality_filter=False@4h", "kind": "v3_config", "trades": 129, "expectancy_r": 0.00457178825875179}
+{"ts": "2026-12-04T19:18:33.165226+00:00", "id": "C3_breakout|n=20,exit=donchian_half,htf_trend=True,quality_filter=True@4h", "kind": "v3_config", "trades": 124, "expectancy_r": 0.003401602480593768}
+{"ts": "2026-12-04T19:18:33.171735+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=False,quality_filter=False@4h", "kind": "v3_config", "trades": 159, "expectancy_r": 0.0033778901945752653}
+{"ts": "2026-12-04T19:18:33.178452+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=False,quality_filter=True@4h", "kind": "v3_config", "trades": 148, "expectancy_r": 0.0027938127168041574}
+{"ts": "2026-12-04T19:18:33.184715+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=True,quality_filter=False@4h", "kind": "v3_config", "trades": 133, "expectancy_r": 0.003128119964603802}
+{"ts": "2026-12-04T19:18:33.191976+00:00", "id": "C3_breakout|n=20,exit=trailing_3atr,htf_trend=True,quality_filter=True@4h", "kind": "v3_config", "trades": 127, "expectancy_r": 0.002397446034226657}
+{"ts": "2026-12-04T19:18:33.198392+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=False,quality_filter=False@4h", "kind": "v3_config", "trades": 125, "expectancy_r": 0.005921064863217567}
+{"ts": "2026-12-04T19:18:33.205098+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=False,quality_filter=True@4h", "kind": "v3_config", "trades": 117, "expectancy_r": 0.004912224913257481}
+{"ts": "2026-12-04T19:18:33.211385+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=True,quality_filter=False@4h", "kind": "v3_config", "trades": 109, "expectancy_r": 0.005872293615281197}
+{"ts": "2026-12-04T19:18:33.218584+00:00", "id": "C3_breakout|n=55,exit=donchian_half,htf_trend=True,quality_filter=True@4h", "kind": "v3_config", "trades": 103, "expectancy_r": 0.004553215401626307}
+{"ts": "2026-12-04T19:18:33.224749+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=False,quality_filter=False@4h", "kind": "v3_config", "trades": 132, "expectancy_r": 0.0038321970314258076}
+{"ts": "2026-12-04T19:18:33.231815+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=False,quality_filter=True@4h", "kind": "v3_config", "trades": 125, "expectancy_r": 0.0032207442019574397}
+{"ts": "2026-12-04T19:18:33.238399+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=True,quality_filter=False@4h", "kind": "v3_config", "trades": 117, "expectancy_r": 0.003422575814591036}
+{"ts": "2026-12-04T19:18:33.245559+00:00", "id": "C3_breakout|n=55,exit=trailing_3atr,htf_trend=True,quality_filter=True@4h", "kind": "v3_config", "trades": 112, "expectancy_r": 0.0026254434320601558}
+{"ts": "2026-12-04T19:18:34.221240+00:00", "id": "BO_V3@4h", "kind": "v3_candidate", "trades": 143, "expectancy_r": 0.004502376344200341, "p_value": 0.0004999500049995}
+{"ts": "2026-12-04T19:18:38.519201+00:00", "id": "PORT_EQ_RISK", "kind": "v3_candidate", "trades": 587, "expectancy_r": 0.0017928301408396536, "p_value": 0.0020997900209979003}
+{"ts": "2026-12-04T19:18:40.442185+00:00", "id": "PORT_4H", "kind": "v3_candidate", "trades": 286, "expectancy_r": 0.0015824045582841387, "p_value": 0.0030996900309969004}
+{"ts": "2026-12-04T19:18:44.300623+00:00", "id": "PORT_V3", "kind": "v3_candidate", "trades": 529, "expectancy_r": 0.0017907560386367382, "p_value": 0.0012998700129987}
+{"ts": "2026-12-04T19:18:48.326160+00:00", "id": "PORT_EQ_RISK_RELMOM", "kind": "v3_candidate", "trades": 397, "expectancy_r": 0.0012952149444026705, "p_value": 0.010498950104989501}

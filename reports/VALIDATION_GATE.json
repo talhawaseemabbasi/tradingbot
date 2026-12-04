@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T10:59:18.352860+00:00",
-  "git_head": "78881b4",
-  "code_fingerprint": "e46923d85700495d2607848c79503e7e754227bdd30ec4e113526e6c267caea4",
+  "generated_at": "2026-12-04T19:36:34.544480+00:00",
+  "git_head": "unknown",
+  "code_fingerprint": "913feb7f6449d6328792e64a0456b076cb67fb5ed2129336aa79b02cf8360b46",
   "verdicts": {
     "software_correctness": "PASS",
     "research_validity": "PASS",
@@ -9,7 +9,9 @@
     "risk_management": "PASS",
     "security": "PASS",
     "paper_trading_validation": "INCONCLUSIVE",
-    "real_money_readiness": "FAIL"
+    "real_money_readiness": "FAIL",
+    "execution_parity": "PASS",
+    "forward_experiments": "INCONCLUSIVE (running since 2026-12-04T19:10:29+00:00, day 0.0 of 90, 0 closed trades)"
   },
   "research": {
     "overall": "NO_CANDIDATE_PASSED_DEVELOPMENT",
@@ -42,19 +44,19 @@
       "id": 1,
       "name": "passing research validation report",
       "status": "FAIL",
-      "evidence": "research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT"
+      "evidence": "research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT; V3 results.json overall=NO_V3_CANDIDATE_PASSED_DEVELOPMENT"
     },
     {
       "id": 2,
       "name": "positive independently evaluated OOS net returns",
       "status": "FAIL",
-      "evidence": "no candidate passed; holdout sealed"
+      "evidence": "no V2 or V3 candidate passed development gates; holdout sealed"
     },
     {
       "id": 3,
       "name": "statistically credible positive expectancy",
       "status": "FAIL",
-      "evidence": "Holm-adjusted bootstrap p >= 0.05 for every candidate"
+      "evidence": "Holm-adjusted (cumulative m=77) p >= 0.05 or other gates failed for every V2 and V3 candidate"
     },
     {
       "id": 4,
@@ -90,13 +92,13 @@
       "id": 9,
       "name": "successful prospective paper validation",
       "status": "PENDING",
-      "evidence": "continuous paper days=0.01 (needs >= 90 with a validated strategy)"
+      "evidence": "no approved strategy -> no approved prospective paper trial; 4 EXPERIMENTAL paper accounts running since 2026-12-04T19:10:29+00:00 (day 0.0/90) do not count as approved validation"
     },
     {
       "id": 10,
       "name": "successful exchange reconciliation testing",
       "status": "PENDING",
-      "evidence": "offline tests only; testnet/live reconciliation not run"
+      "evidence": "offline adversarial tests pass (tests/test_exchange_reliability.py, failed=0); testnet: PENDING (owner-created testnet keys needed); live reconciliation drill not run"
     },
     {
       "id": 11,
@@ -161,22 +163,102 @@
   ],
   "live_eligibility": "NOT ELIGIBLE",
   "outstanding": [
-    "1. passing research validation report \u2014 FAIL: research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT",
-    "2. positive independently evaluated OOS net returns \u2014 FAIL: no candidate passed; holdout sealed",
-    "3. statistically credible positive expectancy \u2014 FAIL: Holm-adjusted bootstrap p >= 0.05 for every candidate",
-    "4. acceptable profit factor \u2014 FAIL: see STRATEGY_COMPARISON.md",
-    "5. acceptable maximum drawdown \u2014 FAIL: see STRATEGY_COMPARISON.md",
-    "6. successful stress testing \u2014 FAIL: only meaningful for a passing candidate",
-    "9. successful prospective paper validation \u2014 PENDING: continuous paper days=0.01 (needs >= 90 with a validated strategy)",
-    "10. successful exchange reconciliation testing \u2014 PENDING: offline tests only; testnet/live reconciliation not run",
-    "12. verified exchange authorization and account eligibility \u2014 PENDING: owner: config/compliance.json",
-    "13. verified Pakistan compliance (PVARA) \u2014 PENDING: owner: verify licence on the regulator's register",
-    "14. independent human/qualified external review \u2014 PENDING: reports/INDEPENDENT_REVIEW.json absent",
-    "15. explicit owner authorization \u2014 PENDING: make live typed confirmation (not given)",
-    "16. predefined capital limit \u2014 PENDING: config/risk.live.json absent",
-    "17. verified API permissions \u2014 PENDING: owner",
-    "18. withdrawal permissions disabled \u2014 PENDING: owner",
-    "20. secure production configuration \u2014 PENDING: config.live.json absent"
+    "1. passing research validation report - FAIL: research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT; V3 results.json overall=NO_V3_CANDIDATE_PASSED_DEVELOPMENT",
+    "2. positive independently evaluated OOS net returns - FAIL: no V2 or V3 candidate passed development gates; holdout sealed",
+    "3. statistically credible positive expectancy - FAIL: Holm-adjusted (cumulative m=77) p >= 0.05 or other gates failed for every V2 and V3 candidate",
+    "4. acceptable profit factor - FAIL: see STRATEGY_COMPARISON.md",
+    "5. acceptable maximum drawdown - FAIL: see STRATEGY_COMPARISON.md",
+    "6. successful stress testing - FAIL: only meaningful for a passing candidate",
+    "9. successful prospective paper validation - PENDING: no approved strategy -> no approved prospective paper trial; 4 EXPERIMENTAL paper accounts running since 2026-12-04T19:10:29+00:00 (day 0.0/90) do not count as approved validation",
+    "10. successful exchange reconciliation testing - PENDING: offline adversarial tests pass (tests/test_exchange_reliability.py, failed=0); testnet: PENDING (owner-created testnet keys needed); live reconciliation drill not run",
+    "12. verified exchange authorization and account eligibility - PENDING: owner: config/compliance.json",
+    "13. verified Pakistan compliance (PVARA) - PENDING: owner: verify licence on the regulator's register",
+    "14. independent human/qualified external review - PENDING: reports/INDEPENDENT_REVIEW.json absent",
+    "15. explicit owner authorization - PENDING: make live typed confirmation (not given)",
+    "16. predefined capital limit - PENDING: config/risk.live.json absent",
+    "17. verified API permissions - PENDING: owner",
+    "18. withdrawal permissions disabled - PENDING: owner",
+    "20. secure production configuration - PENDING: config.live.json absent"
   ],
-  "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS."
+  "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS.",
+  "v3": {
+    "protocol": "config/research_v3.json (pre-registered, commit be20688)",
+    "research_overall": "NO_V3_CANDIDATE_PASSED_DEVELOPMENT",
+    "dev_pass": [],
+    "holm_family_size": 77,
+    "candidates": {
+      "BO_V3@1h": {
+        "status": "FAIL",
+        "holm_p": 0.035996400359964,
+        "trades": 533,
+        "parity_passed": true
+      },
+      "BO_V3@4h": {
+        "status": "INCONCLUSIVE",
+        "holm_p": 0.030496950304969503,
+        "trades": 143,
+        "parity_passed": true
+      },
+      "PORT_EQ_RISK": {
+        "status": "FAIL",
+        "holm_p": 0.16498350164983502,
+        "trades": 587,
+        "parity_passed": true
+      },
+      "PORT_4H": {
+        "status": "FAIL",
+        "holm_p": 0.28617138286171384,
+        "trades": 286,
+        "parity_passed": true
+      },
+      "PORT_V3": {
+        "status": "FAIL",
+        "holm_p": 0.0766923307669233,
+        "trades": 529,
+        "parity_passed": true
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "status": "FAIL",
+        "holm_p": 0.5354464553544646,
+        "trades": 397,
+        "parity_passed": true
+      }
+    },
+    "stop_rule": "If no V3 candidate passes, optimisation stops; only prospective (forward) research continues. No further grid points, families or filters are added to the development data.",
+    "execution_parity_after_stop_fix": {
+      "matched_share": 0.9917582417582418,
+      "mean_ratio_cost_matched": 0.9911538280790969
+    },
+    "holdout": {
+      "status": "SEALED - not opened",
+      "boundary_audit_ok": true
+    },
+    "forward_experiments": {
+      "evidence": "experimental paper (never production validation)",
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "accounts": {
+        "EXP_ADAPT4H_v1": {
+          "status": "running",
+          "days": 0.02,
+          "closed_trades": 0
+        },
+        "EXP_BO1H_v1": {
+          "status": "running",
+          "days": 0.02,
+          "closed_trades": 0
+        },
+        "EXP_BO4H_v1": {
+          "status": "running",
+          "days": 0.02,
+          "closed_trades": 0
+        },
+        "EXP_MOM4H_v1": {
+          "status": "running",
+          "days": 0.02,
+          "closed_trades": 0
+        }
+      }
+    },
+    "testnet": "PENDING (owner-created testnet keys needed)"
+  }
 }

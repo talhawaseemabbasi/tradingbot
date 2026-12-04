@@ -7,6 +7,7 @@ import { PanelErrorBoundary } from './components/Panel';
 import { TopBar } from './components/TopBar';
 import type { ModeResolution } from './format';
 import { DeploymentPage } from './pages/DeploymentPage';
+import { ExperimentsPage } from './pages/ExperimentsPage';
 import { ModelsPage } from './pages/ModelsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PerformancePage } from './pages/PerformancePage';
@@ -68,6 +69,8 @@ function renderPage(page: PageId, state: DashboardState): ReactNode {
       return <SystemPage state={state} />;
     case 'deployment':
       return <DeploymentPage state={state} />;
+    case 'experiments':
+      return <ExperimentsPage state={state} />;
   }
 }
 

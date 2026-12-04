@@ -24,8 +24,8 @@ are inline SVG. Dark-mode-first (`<html class="dark">`, Tailwind `darkMode: 'cla
 ## Evidence labels
 
 Every performance figure carries a badge derived from the API's `evidence` field:
-`PAPER (simulated fills)`, `LIVE (real money)`, `Historical backtest`, or `EVIDENCE UNKNOWN` for
-anything unexpected. V1 endpoints without `evidence` use the response's `mode` (same rule as the
+`PAPER (simulated fills)`, `LIVE (real money)`, `Historical backtest`, `EXPERIMENTAL PAPER (simulated
+fills)` (V3 research accounts), or `EVIDENCE UNKNOWN` for anything unexpected. V1 endpoints without `evidence` use the response's `mode` (same rule as the
 backend). Research / validation results on the Deployment and AI-model pages are labelled
 "Historical backtest" and drawn in a separate dashed-violet section, apart from account performance.
 
@@ -43,6 +43,7 @@ Only the active page's endpoints are polled (every 15 s), plus `/api/health` for
 | Risk centre | `#/risk` | `/api/v2/risk`, `/api/decisions`, `/api/events` |
 | System health | `#/system` | `/api/v2/system`, `/api/logs` |
 | Deployment centre | `#/deployment` | `/api/v2/deployment`, `/api/v2/reports` |
+| Experiments | `#/experiments` | `/api/v3/experiments`, `/api/v3/comparison` |
 
 Derived figures (shown with their formula): allocated capital = sum of open-position stakes;
 available capital = equity − unrealized − allocated (the backend defines equity = start + realized +
@@ -51,6 +52,18 @@ last heartbeat. Each is shown as `—` unless every input is present.
 
 Thresholds: heartbeat warn > 180 s, error > 600 s; limit utilisation warn ≥ 50 %, error ≥ 80 %;
 market data stale beyond 2 candles of its timeframe (same rule as the backend data-quality check).
+
+## Experiments page
+
+Shows the V3 forward research accounts (separate dry-run bots, 100 USDT virtual each) under a fixed
+"NOT production validation" banner (text from the API's `note` when present), and an evidence
+comparison with one column per evidence type, headed by the API's own `labels` map. A cell whose
+`available` is not `true` shows "unavailable" plus the API's `reason`; numbers are never combined
+across columns. For an account that has not started, or whose response lists `errors`, the backend's
+trade aggregates (computed from an empty trade list as `0`) are shown as unavailable; a not-started
+account's `config_intact: false` is reported as "not started", not as a config change. Observation
+progress uses only the API's `days_elapsed` and `days_remaining_to_minimum`. Pure helpers live in
+`src/experiments.ts`.
 
 ## Auth and errors
 

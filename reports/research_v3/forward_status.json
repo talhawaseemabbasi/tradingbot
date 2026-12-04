@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-12-04T19:25:03+00:00",
+  "evidence": "experimental paper",
+  "note": "Experimental research accounts (simulated fills, 100 USDT virtual each). They do not count as approved production validation and never promote a strategy automatically.",
+  "experiments": [
+    {
+      "experiment_id": "EXP_ADAPT4H_v1",
+      "evidence": "experimental paper",
+      "counts_as_production_validation": false,
+      "strategies": [
+        {
+          "id": "exp_adapt4h_a",
+          "family": "A_trend",
+          "tf": "4h",
+          "params": {
+            "ema": [
+              20,
+              50
+            ],
+            "adx_min": 20,
+            "stop_atr": 2.0
+          },
+          "allowed_regimes": [
+            "sideways"
+          ]
+        },
+        {
+          "id": "exp_adapt4h_c",
+          "family": "C_breakout",
+          "tf": "4h",
+          "params": {
+            "n": 20,
+            "vz_min": 1.5,
+            "stop_atr": 3.0
+          },
+          "allowed_regimes": [
+            "bull",
+            "sideways"
+          ]
+        },
+        {
+          "id": "exp_adapt4h_d",
+          "family": "D_momentum",
+          "tf": "4h",
+          "params": {
+            "roc_n": 48,
+            "z_min": 2.0,
+            "stop_atr": 3.0
+          },
+          "allowed_regimes": [
+            "bull"
+          ]
+        },
+        {
+          "id": "exp_adapt4h_e",
+          "family": "E_pullback",
+          "tf": "4h",
+          "params": {
+            "rsi_pb": 50,
+            "tp_r": 2.5,
+            "stop_atr": 2.5
+          },
+          "allowed_regimes": [
+            "bull"
+          ]
+        }
+      ],
+      "virtual_balance_usdt": 100.0,
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "config_hash": "99dea7a2a5563d7a38f29734fd60c7cd75e5976d26cec7461cb4dee95658409f",
+      "errors": [],
+      "config_intact": true,
+      "code_changed_since_start": false,
+      "days_elapsed": 0.01,
+      "days_remaining_to_minimum": 89.99,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_usdt": null,
+      "mean_trade_return": null,
+      "trade_return_sd": null,
+      "realized_usdt": 0.0,
+      "realized_return": 0.0,
+      "max_drawdown_realized": 0.0,
+      "fees_usdt": 0.0,
+      "statistically_meaningful": false,
+      "open_positions": [],
+      "recent_trades": [],
+      "equity": 99.0,
+      "unrealized_usdt": 0.0,
+      "max_drawdown_sampled": 0.0,
+      "heartbeat_age_s": 2,
+      "halts": [],
+      "kill_switch": false,
+      "downtime_hours": 0.0,
+      "uptime_fraction": 1.0,
+      "outages": [],
+      "process_blocks": [],
+      "status": "running",
+      "verdict": "INCONCLUSIVE - minimum observation period not reached"
+    },
+    {
+      "experiment_id": "EXP_BO1H_v1",
+      "evidence": "experimental paper",
+      "counts_as_production_validation": false,
+      "strategies": [
+        {
+          "id": "exp_bo1h",
+          "family": "C_breakout",
+          "tf": "1h",
+          "params": {
+            "n": 55,
+            "vz_min": 1.5,
+            "stop_atr": 2.0
+          },
+          "allowed_regimes": []
+        }
+      ],
+      "virtual_balance_usdt": 100.0,
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "config_hash": "befbe78e6d6b00a68b216ddcf57de5b9d8c2d720e8ae875eef9f3a976e6e7b04",
+      "errors": [],
+      "config_intact": true,
+      "code_changed_since_start": false,
+      "days_elapsed": 0.01,
+      "days_remaining_to_minimum": 89.99,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_usdt": null,
+      "mean_trade_return": null,
+      "trade_return_sd": null,
+      "realized_usdt": 0.0,
+      "realized_return": 0.0,
+      "max_drawdown_realized": 0.0,
+      "fees_usdt": 0.0,
+      "statistically_meaningful": false,
+      "open_positions": [],
+      "recent_trades": [],
+      "equity": 99.0,
+      "unrealized_usdt": 0.0,
+      "max_drawdown_sampled": 0.0,
+      "heartbeat_age_s": 2,
+      "halts": [],
+      "kill_switch": false,
+      "downtime_hours": 0.0,
+      "uptime_fraction": 1.0,
+      "outages": [],
+      "process_blocks": [],
+      "status": "running",
+      "verdict": "INCONCLUSIVE - minimum observation period not reached"
+    },
+    {
+      "experiment_id": "EXP_BO4H_v1",
+      "evidence": "experimental paper",
+      "counts_as_production_validation": false,
+      "strategies": [
+        {
+          "id": "exp_bo4h",
+          "family": "C_breakout",
+          "tf": "4h",
+          "params": {
+            "n": 20,
+            "vz_min": 1.5,
+            "stop_atr": 3.0
+          },
+          "allowed_regimes": []
+        }
+      ],
+      "virtual_balance_usdt": 100.0,
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "config_hash": "f6c83f43acfe922899f1e45b2b068165a2668876c629f8bfbf6613fbb55e8248",
+      "errors": [],
+      "config_intact": true,
+      "code_changed_since_start": false,
+      "days_elapsed": 0.01,
+      "days_remaining_to_minimum": 89.99,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_usdt": null,
+      "mean_trade_return": null,
+      "trade_return_sd": null,
+      "realized_usdt": 0.0,
+      "realized_return": 0.0,
+      "max_drawdown_realized": 0.0,
+      "fees_usdt": 0.0,
+      "statistically_meaningful": false,
+      "open_positions": [],
+      "recent_trades": [],
+      "equity": 99.0,
+      "unrealized_usdt": 0.0,
+      "max_drawdown_sampled": 0.0,
+      "heartbeat_age_s": 2,
+      "halts": [],
+      "kill_switch": false,
+      "downtime_hours": 0.0,
+      "uptime_fraction": 1.0,
+      "outages": [],
+      "process_blocks": [],
+      "status": "running",
+      "verdict": "INCONCLUSIVE - minimum observation period not reached"
+    },
+    {
+      "experiment_id": "EXP_MOM4H_v1",
+      "evidence": "experimental paper",
+      "counts_as_production_validation": false,
+      "strategies": [
+        {
+          "id": "exp_mom4h",
+          "family": "D_momentum",
+          "tf": "4h",
+          "params": {
+            "roc_n": 48,
+            "z_min": 2.0,
+            "stop_atr": 3.0
+          },
+          "allowed_regimes": []
+        }
+      ],
+      "virtual_balance_usdt": 100.0,
+      "started_at": "2026-12-04T19:10:29+00:00",
+      "config_hash": "4c90ae6173be9884600803484178a1fa1c1c0fd958e733653c41e7e0a1493f88",
+      "errors": [],
+      "config_intact": true,
+      "code_changed_since_start": false,
+      "days_elapsed": 0.01,
+      "days_remaining_to_minimum": 89.99,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "expectancy_usdt": null,
+      "mean_trade_return": null,
+      "trade_return_sd": null,
+      "realized_usdt": 0.0,
+      "realized_return": 0.0,
+      "max_drawdown_realized": 0.0,
+      "fees_usdt": 0.0,
+      "statistically_meaningful": false,
+      "open_positions": [],
+      "recent_trades": [],
+      "equity": 99.0,
+      "unrealized_usdt": 0.0,
+      "max_drawdown_sampled": 0.0,
+      "heartbeat_age_s": 2,
+      "halts": [],
+      "kill_switch": false,
+      "downtime_hours": 0.0,
+      "uptime_fraction": 1.0,
+      "outages": [],
+      "process_blocks": [],
+      "status": "running",
+      "verdict": "INCONCLUSIVE - minimum observation period not reached"
+    }
+  ]
+}

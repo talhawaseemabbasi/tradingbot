@@ -21,6 +21,8 @@ export const DATA_KEYS = [
   'system',
   'deployment',
   'reports',
+  'experiments',
+  'comparison',
 ] as const;
 
 export type DataKey = (typeof DATA_KEYS)[number];
@@ -42,6 +44,8 @@ export const ENDPOINTS: Record<DataKey, string> = {
   system: '/api/v2/system',
   deployment: '/api/v2/deployment',
   reports: '/api/v2/reports?limit=30',
+  experiments: '/api/v3/experiments',
+  comparison: '/api/v3/comparison',
 };
 
 export interface PageDef {
@@ -62,6 +66,7 @@ export const PAGES = [
   { id: 'risk', label: 'Risk centre', short: 'Risk', keys: ['riskV2', 'decisions', 'events'] },
   { id: 'system', label: 'System health', short: 'System', keys: ['system', 'logs'] },
   { id: 'deployment', label: 'Deployment centre', short: 'Deploy', keys: ['deployment', 'reports'] },
+  { id: 'experiments', label: 'Experiments', short: 'Experiments', keys: ['experiments', 'comparison'] },
 ] as const satisfies readonly PageDef[];
 
 export type PageId = (typeof PAGES)[number]['id'];

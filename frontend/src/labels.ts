@@ -7,7 +7,7 @@ import { isFiniteNumber, type Level } from './format';
 
 // ---------------------------------------------------------------- evidence
 
-export type EvidenceKind = 'paper' | 'live' | 'backtest' | 'backtest+paper' | 'unknown';
+export type EvidenceKind = 'paper' | 'live' | 'backtest' | 'backtest+paper' | 'experimental' | 'unknown';
 
 export interface EvidenceInfo {
   kind: EvidenceKind;
@@ -37,6 +37,11 @@ const EVIDENCE: Record<Exclude<EvidenceKind, 'unknown'>, { label: string; detail
     detail:
       'Research / validation results from historical data combined with paper-trading state. None of it is real-money performance.',
   },
+  experimental: {
+    label: 'EXPERIMENTAL PAPER (simulated fills)',
+    detail:
+      'Research account with simulated fills and a virtual balance. Not production validation and never promotes a strategy automatically.',
+  },
 };
 
 function norm(v: unknown): string | null {
@@ -52,6 +57,7 @@ export function evidenceInfo(v: unknown): EvidenceInfo {
   else if (n === 'live') kind = 'live';
   else if (n === 'backtest' || n === 'historical backtest') kind = 'backtest';
   else if (n === 'backtest+paper' || n === 'paper+backtest') kind = 'backtest+paper';
+  else if (n === 'experimental paper' || n === 'experimental_paper') kind = 'experimental';
   if (kind === 'unknown') {
     return {
       kind,

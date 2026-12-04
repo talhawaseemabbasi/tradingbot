@@ -29,6 +29,18 @@ describe('evidence labels', () => {
     });
   });
 
+  it('labels V3 research accounts as experimental paper, not as paper or unknown', () => {
+    expect(evidenceInfo('experimental paper')).toMatchObject({
+      kind: 'experimental',
+      label: 'EXPERIMENTAL PAPER (simulated fills)',
+      raw: 'experimental paper',
+    });
+    expect(evidenceInfo('experimental_paper').kind).toBe('experimental');
+    expect(evidenceInfo('experimental paper').detail).toMatch(/not production validation/i);
+    expect(evidenceInfo('experimental').kind).toBe('unknown');
+    expect(evidenceConflictsWithMode('experimental paper', 'paper')).toBe(false);
+  });
+
   it('never assumes a reassuring label for missing or unexpected values', () => {
     for (const v of [null, undefined, '', 'demo', 'testnet', 1, {}]) {
       const info = evidenceInfo(v);

@@ -7,9 +7,12 @@ ifeq ($(RUNTIME),docker)
   RUN := docker compose run --rm --no-deps --entrypoint ""
   PY  := $(RUN) tradebot python
   FT  := $(RUN) tradebot freqtrade
+  # report generation also rewrites README.md's status block; only this one-off container gets README mounted
+  REPORT_PY := $(RUN) -v ./README.md:/workspace/README.md tradebot python
 else
   PY  := PYTHONPATH=backend .venv/bin/python
   FT  := PYTHONPATH=backend .venv/bin/freqtrade
+  REPORT_PY := $(PY)
 endif
 HOSTPY := PYTHONPATH=backend python3
 
@@ -24,7 +27,7 @@ EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-e
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \
         train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
-        compose-check frontend experiments experiments-verify daily
+        compose-check frontend experiments experiments-verify daily testnet-plan testnet-check
 
 help:  ## list commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -56,8 +59,9 @@ holdout:  ## evaluate the LOCKED holdout once the design is frozen (access is lo
 analysis:  ## Freqtrade lookahead-analysis + recursive-analysis
 	$(PY) scripts/research.py analysis
 
-report validate:  ## metrics, regimes, bootstrap CIs and preregistered gates -> reports/
+report validate:  ## V1 metrics + V2/V3 reports, VALIDATION_GATE.json, LIVE_READINESS_REPORT.md, README status -> reports/
 	$(PY) scripts/report.py
+	$(REPORT_PY) scripts/report_v3.py
 
 research:  ## V2 pre-registered research (strategy families, ML, signal study, gates, stress) -> reports/research_v2
 	$(PY) scripts/research_v2.py run
@@ -145,6 +149,13 @@ daily:  ## ONE daily monitoring command: containers, heartbeats, halts, data fre
 	@docker ps -a --filter name=tradebot --format 'table {{.Names}}\t{{.Status}}'
 	@docker compose exec -T tradebot-scheduler python scripts/daily_check.py; rc=$$?; \
 	docker compose exec -T tradebot-scheduler python scripts/experiments.py status; exit $$rc
+
+testnet-plan:  ## list the Binance SPOT TESTNET execution checks (no network)
+	$(HOSTPY) scripts/testnet_check.py plan
+
+testnet-check:  ## run the TESTNET checks (needs .env.testnet with TESTNET keys you created; tiny test orders, no real money)
+	@test -x .venv/bin/python || (echo "run 'make setup-local' first (the checker runs on the host so .env.testnet is never mounted into containers)"; exit 2)
+	.venv/bin/python scripts/testnet_check.py run --execute
 
 compose-check:  ## validate docker compose config
 	docker compose config --quiet && echo OK

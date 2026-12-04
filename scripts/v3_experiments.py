@@ -209,5 +209,5 @@ if __name__ == "__main__":
     if a.cmd == "build":
         build(a.force)
     probs = verify()
-    print("verify:", "OK" if not probs else probs)
+    print("verify:", probs or "OK")
     sys.exit(1 if probs else 0)

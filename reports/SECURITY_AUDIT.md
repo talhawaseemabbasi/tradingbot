@@ -51,10 +51,40 @@ Automated scan results: `reports/security_status.json` (`make security`).
   inside the running `tradebot` container (`make status/kill/unkill/paper-report`), the API mounts only the state
   directory writable (needed for SQLite's lock file; code is SELECT-only), regression test added, RUNBOOK warning.
 
+## 3b. V3 findings (2026-12-04)
+
+* **Fee-biased stop placement (HIGH, fixed in `be20688`).** `custom_stoploss` used `stoploss_from_open()`
+  with Freqtrade's fee-inclusive `current_profit`, so every stop sat about 2 × fee (~30 bp) tighter than the distance the risk
+  engine sized for. With a median 1.7% stop, that is about 17% tighter. The loss per stop-out was *not* larger than planned,
+  but stops triggered more often, and the production results understated the researched strategy. It was found by the
+  V3 trade-by-trade execution reconciliation. The fix uses `stoploss_from_absolute(open × (1 − stop))`. Regression tests cover four price/profit
+  combinations and price already through the stop. Parity after the fix: 99.2% of entries matched, 0.0 bp stop
+  difference (`reports/EXECUTION_PARITY_REPORT.md`).
+* **New surfaces added in V3, and their controls:**
+  * Four experiment containers (`tradebot-exp-*`). They expose no ports and no API server, run dry-run only, refuse to start live
+    (process block, tested), mount config read-only, and each has its own state directory and kill switch.
+    `make emergency-stop` also stops them.
+  * `/api/v3/experiments`, `/api/v3/comparison`. These are read-only, require the bearer token and are redacted. Write methods
+    return 405 (tested).
+  * `scripts/testnet_check.py`. Keys are read only from the environment or the gitignored `.env.testnet`, the checker runs on
+    the host (never mounted into containers), keys are never printed, and a sandbox guard refuses mainnet endpoints (tested).
+  * Frozen experiment registries are hash-checked. The bot refuses edited entries, and the scheduler alerts on config changes.
+* **Freqtrade order-path audit (pinned 2026.11).** `create_order` is not retried, which is good: no duplicates. But a
+  timeout leaves the order outcome unknown, and no deterministic client order id is sent. TradeMind fails closed: after 30
+  minutes the intent becomes `unresolved`, all entries are blocked, and live reconciliation halts on unknown orders or
+  balances. A test pins this upstream behaviour (`docs/EXCHANGE_RELIABILITY.md`).
+* **Operational:** a 7 h 51 min outage on 2026-12-04, caused by Docker Desktop stopping on the host, is recorded in
+  `reports/ops/OUTAGES.md`. The containers restarted automatically when Docker came back.
+
 ## 4. Open risks
 1. No independent external review (requirement #14).
 2. No exchange testnet run and no live reconciliation against a real account (needs owner keys).
-3. No exchange `clientOrderId` support in Freqtrade strategies. Duplicate protection relies on intents and reconciliation.
+3. No deterministic exchange `clientOrderId` (Freqtrade sends none). Duplicate protection relies on intents and reconciliation;
+   an ambiguous order timeout blocks entries until a human resolves it (safe, but needs attention).
+7. Exchange stop orders are stop-*limit* (limit ratio 0.99). In a fast gap the stop may not fill; the bot-side
+   `stop_gap_exit` market exit is the second layer, and it requires the bot to be running.
+8. Single host: a Docker Desktop or host stop halts all bots (observed once, ~8 h). Exchange stop orders stay in place, but
+   no new protective actions happen while the host is down.
 4. Paper fills can be optimistic relative to the research cost model.
 5. Dashboard dev-tooling vulnerabilities (not shipped).
 6. A laptop deployment sleeps or loses network. Use an always-on host before any live pilot.
