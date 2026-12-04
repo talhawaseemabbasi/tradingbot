@@ -15,7 +15,7 @@ SENSITIVE_KEYS = re.compile(
 _PATTERNS = [
     re.compile(r"(?i)(bearer\s+)[A-Za-z0-9\-._~+/]+=*"),
     re.compile(r"(?i)((?:api[_-]?key|secret|password|token|passphrase)\s*[=:]\s*)[\"']?[^\s\"',}]+"),
-    re.compile(r"\b\d{6,12}:[A-Za-z0-9_-]{30,}\b"),  # Telegram bot token shape
+    re.compile(r"(?<!\d)\d{6,12}:[A-Za-z0-9_-]{30,}(?![A-Za-z0-9_-])"),  # Telegram bot token shape, also inside /bot<token>/ URLs
 ]
 REDACTED = "***REDACTED***"
 

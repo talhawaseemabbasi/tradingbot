@@ -49,7 +49,23 @@ def make_root(tmp_path: Path) -> Path:
     (root / "reports" / "INDEPENDENT_REVIEW.json").write_text(json.dumps(
         {"verdict": "approved", "reviewer": "independent reviewer", "code_fingerprint": fp}))
     (root / "reports" / "paper_evidence.json").write_text(json.dumps({"continuous_days": 90, "unresolved_incidents": False}))
+    (root / "reports" / "testnet").mkdir()
+    (root / "reports" / "testnet" / "testnet_check.json").write_text(json.dumps(
+        {"completed": True, "all_passed": True, "checks": {k: {"ok": True} for k in G.REQUIRED_TESTNET_CHECKS}}))
     return root
+
+
+def test_live_requires_a_complete_passing_testnet_run(tmp_path: Path) -> None:
+    root = make_root(tmp_path)
+    tn = root / "reports" / "testnet" / "testnet_check.json"
+    tn.unlink()
+    assert any("testnet execution checks not run" in f for f in G.preflight(root / "config.live.json", root, ENV, NOW).failures)
+    checks = {k: {"ok": True} for k in G.REQUIRED_TESTNET_CHECKS if k != "journal_cancels_orphan_open_order"}
+    tn.write_text(json.dumps({"completed": True, "all_passed": True, "checks": checks}))
+    res = G.preflight(root / "config.live.json", root, ENV, NOW)
+    assert not res.ok and any("journal_cancels_orphan_open_order" in f for f in res.failures)
+    tn.write_text(json.dumps({"completed": False, "all_passed": False, "checks": {}}))
+    assert not G.preflight(root / "config.live.json", root, ENV, NOW).ok
 
 
 def test_valid_setup_passes(tmp_path: Path) -> None:
@@ -239,3 +255,12 @@ def test_makefile_default_target_is_not_live() -> None:
 
     ports = re.findall(r'^\s*-\s*"([^"]+:\d+:\d+)"\s*$', compose, flags=re.M)
     assert ports and all(p.startswith("127.0.0.1:") for p in ports), ports  # never published publicly
+
+
+def test_testnet_checker_covers_every_check_the_live_guard_requires() -> None:
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import testnet_check
+
+    assert {n for n, _ in testnet_check.CHECKS} >= G.REQUIRED_TESTNET_CHECKS

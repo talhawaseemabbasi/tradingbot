@@ -1,0 +1,1650 @@
+{
+  "git_head": "de40e27",
+  "boundaries": {
+    "v2_protocol": {
+      "file": "config/research_v2.json",
+      "registered_at_field": "2026-12-04T10:30:00Z",
+      "first_commit": "d138e5d 2026-12-04T15:14:17+05:00",
+      "periods": {
+        "warmup_and_first_training": {
+          "start": "20170801",
+          "end": "20190101"
+        },
+        "development_oos": {
+          "start": "20190101",
+          "end": "20250601",
+          "block_months": 6
+        },
+        "holdout": {
+          "start": "20250601",
+          "end": "latest_complete_candle",
+          "status": "LOCKED"
+        },
+        "embargo_days": 7,
+        "ml_training_window_days": 730,
+        "rules_training_window": "expanding from 20180101"
+      }
+    },
+    "v3_protocol": {
+      "file": "config/research_v3.json",
+      "first_commit": "be20688 2026-12-05T00:00:38+05:00",
+      "holdout": {
+        "start": "2025-06-01T00:00:00Z",
+        "end": "2026-12-04T00:00:00Z",
+        "status": "LOCKED - opened only for a frozen candidate that passes every development gate AND with explicit owner authorization",
+        "prospective_data": "candles after 2026-12-04T00:00:00Z belong to forward (prospective) experiments only"
+      },
+      "prospective_data": null,
+      "disclosure": "Before this registration the researcher saw live prices via the paper bot (BTC ~51.7k USDT on 2026-12-04 vs ~105k near the holdout start), revealing the broad market direction during the holdout window. No holdout trades, returns or signals were computed."
+    },
+    "v1_protocol": {
+      "file": "config/research.json",
+      "data_start": "20210801",
+      "development": {
+        "start": "20220101",
+        "end": "20250601"
+      },
+      "holdout": {
+        "start": "20250601",
+        "end": "20261201"
+      }
+    },
+    "development": {
+      "warmup_start": "20170801",
+      "rules_training_start": "2018-01-01",
+      "oos_start": "2019-01-01T00:00:00+00:00",
+      "oos_end_exclusive": "2025-06-01T00:00:00+00:00",
+      "embargo_days": 7,
+      "ml_training_window_days": 730,
+      "blocks": [
+        {
+          "test_start": "2019-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2019-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2018-12-25T00:00:00+00:00",
+          "ml_training": "2017-01-01T00:00:00+00:00 <= date and label_time < 2018-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2019-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2020-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2019-06-24T00:00:00+00:00",
+          "ml_training": "2017-07-01T00:00:00+00:00 <= date and label_time < 2019-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2020-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2020-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2019-12-25T00:00:00+00:00",
+          "ml_training": "2018-01-01T00:00:00+00:00 <= date and label_time < 2019-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2020-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2021-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2020-06-24T00:00:00+00:00",
+          "ml_training": "2018-07-02T00:00:00+00:00 <= date and label_time < 2020-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2021-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2021-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2020-12-25T00:00:00+00:00",
+          "ml_training": "2019-01-02T00:00:00+00:00 <= date and label_time < 2020-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2021-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2022-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2021-06-24T00:00:00+00:00",
+          "ml_training": "2019-07-02T00:00:00+00:00 <= date and label_time < 2021-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2022-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2022-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2021-12-25T00:00:00+00:00",
+          "ml_training": "2020-01-02T00:00:00+00:00 <= date and label_time < 2021-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2022-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2023-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2022-06-24T00:00:00+00:00",
+          "ml_training": "2020-07-01T00:00:00+00:00 <= date and label_time < 2022-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2023-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2023-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2022-12-25T00:00:00+00:00",
+          "ml_training": "2021-01-01T00:00:00+00:00 <= date and label_time < 2022-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2023-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2024-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2023-06-24T00:00:00+00:00",
+          "ml_training": "2021-07-01T00:00:00+00:00 <= date and label_time < 2023-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2024-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2024-07-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2023-12-25T00:00:00+00:00",
+          "ml_training": "2022-01-01T00:00:00+00:00 <= date and label_time < 2023-12-25T00:00:00+00:00"
+        },
+        {
+          "test_start": "2024-07-01T00:00:00+00:00",
+          "test_end_exclusive": "2025-01-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2024-06-24T00:00:00+00:00",
+          "ml_training": "2022-07-02T00:00:00+00:00 <= date and label_time < 2024-06-24T00:00:00+00:00"
+        },
+        {
+          "test_start": "2025-01-01T00:00:00+00:00",
+          "test_end_exclusive": "2025-06-01T00:00:00+00:00",
+          "rules_training": "2018-01-01T00:00:00+00:00 <= entry_time and exit_time < 2024-12-25T00:00:00+00:00",
+          "ml_training": "2023-01-02T00:00:00+00:00 <= date and label_time < 2024-12-25T00:00:00+00:00"
+        }
+      ]
+    },
+    "holdout": {
+      "start": "2025-06-01T00:00:00+00:00",
+      "end_exclusive": "2026-12-04T00:00:00+00:00",
+      "v3_registered_end": "2026-12-04T00:00:00Z",
+      "v3_status": "LOCKED - opened only for a frozen candidate that passes every development gate AND with explicit owner authorization",
+      "prospective_after": "2026-12-04T00:00:00+00:00"
+    },
+    "consistent": true
+  },
+  "raw_data": {
+    "dir": "user_data/data/binance",
+    "files": {
+      "BTC_USDT-15m.feather": {
+        "rows": 325516,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T20:00:00+00:00",
+        "rows_at_or_after_holdout_start": 52977,
+        "rows_at_or_after_prospective_start": 81,
+        "file_sha256": "b9c3faacd1129923fe0bfe03769eabc5b2c8cf10b07daa08e8c6cf3d429c0065",
+        "dev_slice_matches_v2_hash": true
+      },
+      "BTC_USDT-1d.feather": {
+        "rows": 3396,
+        "first": "2017-08-17T00:00:00+00:00",
+        "last": "2026-12-03T00:00:00+00:00",
+        "rows_at_or_after_holdout_start": 551,
+        "rows_at_or_after_prospective_start": 0,
+        "file_sha256": "4e855cc14446ccf04340f759d36ab5c5db50781f09b896bd653040b6784c8d2a",
+        "dev_slice_matches_v2_hash": true
+      },
+      "BTC_USDT-1h.feather": {
+        "rows": 81392,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T19:00:00+00:00",
+        "rows_at_or_after_holdout_start": 13244,
+        "rows_at_or_after_prospective_start": 20,
+        "file_sha256": "c808a81b6a1808671d07b1eb19edd573ce6496f927d28cd0f72ab0fbdf300583",
+        "dev_slice_matches_v2_hash": true
+      },
+      "BTC_USDT-4h.feather": {
+        "rows": 20364,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T16:00:00+00:00",
+        "rows_at_or_after_holdout_start": 3311,
+        "rows_at_or_after_prospective_start": 5,
+        "file_sha256": "d567b0e33c378a71157c4f44ca63b9b3678797c2462196ea620be64a93e32783",
+        "dev_slice_matches_v2_hash": true
+      },
+      "BTC_USDT-5m.feather": {
+        "rows": 976523,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T19:45:00+00:00",
+        "rows_at_or_after_holdout_start": 158926,
+        "rows_at_or_after_prospective_start": 238,
+        "file_sha256": "8586cee2c4755a131ed2264cd592bd39b2d4514ac289415a939d068fba4b63bd",
+        "dev_slice_matches_v2_hash": true
+      },
+      "ETH_USDT-15m.feather": {
+        "rows": 325516,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T20:00:00+00:00",
+        "rows_at_or_after_holdout_start": 52977,
+        "rows_at_or_after_prospective_start": 81,
+        "file_sha256": "02589c70970f47849d019503f9568e36c5afb586435594cc9bf2d147aeec45b8",
+        "dev_slice_matches_v2_hash": true
+      },
+      "ETH_USDT-1d.feather": {
+        "rows": 3396,
+        "first": "2017-08-17T00:00:00+00:00",
+        "last": "2026-12-03T00:00:00+00:00",
+        "rows_at_or_after_holdout_start": 551,
+        "rows_at_or_after_prospective_start": 0,
+        "file_sha256": "e0b5b1065d2f553bc52352369e1e25ab73d612fc8432c582081c6d51b8fe4dc9",
+        "dev_slice_matches_v2_hash": true
+      },
+      "ETH_USDT-1h.feather": {
+        "rows": 81392,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T19:00:00+00:00",
+        "rows_at_or_after_holdout_start": 13244,
+        "rows_at_or_after_prospective_start": 20,
+        "file_sha256": "94a20fddd0558f45022ec5ff659b398cd37d25063b47a73ebffb22575ac950ba",
+        "dev_slice_matches_v2_hash": true
+      },
+      "ETH_USDT-4h.feather": {
+        "rows": 20364,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T16:00:00+00:00",
+        "rows_at_or_after_holdout_start": 3311,
+        "rows_at_or_after_prospective_start": 5,
+        "file_sha256": "5a0dbff3ce721a8864a88e6e034b9029813b2fdc5c2a4a20a5965a6f216b737d",
+        "dev_slice_matches_v2_hash": true
+      },
+      "ETH_USDT-5m.feather": {
+        "rows": 976523,
+        "first": "2017-08-17T04:00:00+00:00",
+        "last": "2026-12-04T19:45:00+00:00",
+        "rows_at_or_after_holdout_start": 158926,
+        "rows_at_or_after_prospective_start": 238,
+        "file_sha256": "acb69a5f0605b6fba4136ef5754d24b168b3c5460c1d25689c16c170ba52b471",
+        "dev_slice_matches_v2_hash": true
+      }
+    },
+    "dev_slices_unchanged": true,
+    "files_hashed_in_v2": [
+      "BTC_USDT-15m.feather",
+      "BTC_USDT-1d.feather",
+      "BTC_USDT-1h.feather",
+      "BTC_USDT-4h.feather",
+      "BTC_USDT-5m.feather",
+      "ETH_USDT-15m.feather",
+      "ETH_USDT-1d.feather",
+      "ETH_USDT-1h.feather",
+      "ETH_USDT-4h.feather",
+      "ETH_USDT-5m.feather"
+    ]
+  },
+  "code_evidence": {
+    "checks": [
+      {
+        "id": "v2_market_truncated",
+        "claim": "V2 research markets are built with end=DEV_END (2025-06-01)",
+        "expect": "present",
+        "evidence": [
+          "scripts/research_v2.py:100: _markets[tf] = E.build_market(tf, PAIRS, DATA, end=DEV_END)  # holdout candles never loaded here"
+        ],
+        "ok": true
+      },
+      {
+        "id": "v3_market_truncated",
+        "claim": "V3 research markets are built with end=DEV_END",
+        "expect": "present",
+        "evidence": [
+          "scripts/research_v3.py:58: _markets[tf] = E.build_market(tf, R2.PAIRS, R2.DATA, end=DEV_END)  # holdout candles never loaded"
+        ],
+        "ok": true
+      },
+      {
+        "id": "truncate_before_indicators",
+        "claim": "build_market.raw() drops rows >= end BEFORE indicators/features/regimes/HTF/BTC context are computed",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/engine.py:65: return d[d[\"date\"] < cut].reset_index(drop=True) if cut is not None else d"
+        ],
+        "ok": true
+      },
+      {
+        "id": "rules_wf_embargo",
+        "claim": "walk-forward and regime-gate training use only trades that CLOSED before block start - 7 days",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/engine.py:151: tr = t[(t[\"entry_time\"] >= ts) & (t[\"exit_time\"] < b0 - emb)]",
+          "backend/trademind/research/engine.py:195: tr = t[(t[\"entry_time\"] >= ts) & (t[\"exit_time\"] < b0 - emb)]"
+        ],
+        "ok": true
+      },
+      {
+        "id": "ml_meta_embargo",
+        "claim": "ML meta-labelling trains on candidate trades that closed before block start - 7 days",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/ml_v2.py:153: tr = cands.index[(cands[\"signal_time\"] >= b0 - win) & (cands[\"exit_time\"] < b0 - emb)]"
+        ],
+        "ok": true
+      },
+      {
+        "id": "ml_label_tail_nan",
+        "claim": "forward-return labels of the last h+1 bars of each (truncated) frame are NaN, so no label reads past 2025-06-01",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/ml_v2.py:194: r[-(1 + h):] = np.nan",
+          "backend/trademind/research/ml_v2.py:271: y[-(1 + h):] = np.nan"
+        ],
+        "ok": true
+      },
+      {
+        "id": "ml_label_time_embargo",
+        "claim": "direct ML / signal study train only on rows whose label is fully known before block start - 7 days",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/ml_v2.py:212: m_tr = (d[\"date\"] >= b0 - win) & (d[\"label_time\"] < b0 - emb) & d[\"y\"].notna()",
+          "backend/trademind/research/ml_v2.py:276: Xtr = pd.concat([X[(d[\"date\"] >= b0 - win) & (d[\"label_time\"] < b0 - emb) & d[\"y\"].notna()].iloc[::subsample]",
+          "backend/trademind/research/ml_v2.py:278: ytr = np.concatenate([d.loc[(d[\"date\"] >= b0 - win) & (d[\"label_time\"] < b0 - emb) & d[\"y\"].notna(), \"y\"]"
+        ],
+        "ok": true
+      },
+      {
+        "id": "ml_label_time_def",
+        "claim": "label_time = candle time + (h + 2) bars (entry next open + h bars + close)",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/ml_v2.py:207: d[\"label_time\"] = fr[\"date\"] + (h + 2) * (fr[\"date\"].iloc[1] - fr[\"date\"].iloc[0])",
+          "backend/trademind/research/ml_v2.py:273: d = pd.DataFrame({\"date\": fr[\"date\"], \"y\": y, \"label_time\": fr[\"date\"] + (h + 2) * step})"
+        ],
+        "ok": true
+      },
+      {
+        "id": "features_no_negative_shift",
+        "claim": "no negative shift (look-ahead) in research features",
+        "expect": "absent",
+        "evidence": [],
+        "ok": true
+      },
+      {
+        "id": "regimes_no_negative_shift",
+        "claim": "no negative shift (look-ahead) in regime labels",
+        "expect": "absent",
+        "evidence": [],
+        "ok": true
+      },
+      {
+        "id": "features_no_full_sample_fit",
+        "claim": "no full-sample fitted transform in research features",
+        "expect": "absent",
+        "evidence": [],
+        "ok": true
+      },
+      {
+        "id": "regimes_rolling_rank",
+        "claim": "regime volatility percentile is a trailing rolling rank (causal), not a full-sample quantile",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/regimes_v2.py:33: rank = rv.rolling(540, min_periods=180).rank(pct=True)"
+        ],
+        "ok": true
+      },
+      {
+        "id": "ml_preprocessing_fit_on_training_rows",
+        "expect": "present",
+        "evidence": [
+          "backend/trademind/research/ml_v2.py:73: \"\"\"Median imputation + (for linear models) standardisation, fit on the training rows only.\"\"\"",
+          "backend/trademind/research/ml_v2.py:77: self.med = X.median()",
+          "backend/trademind/research/ml_v2.py:78: self.scaler = StandardScaler().fit(X.fillna(self.med)) if scale else None"
+        ],
+        "claim": "ML imputation medians and scaler are fitted inside Prepared on the rows passed in (the training fold)",
+        "ok": true
+      },
+      {
+        "id": "research_never_reads_model_store",
+        "expect": "absent",
+        "evidence": [],
+        "claim": "V2/V3 research code never reads user_data/models, FreqAI models or pickled objects (searched 14 files for /user_data/models|models_dir|freqaimodel|joblib|pickle|\\.pkl/)",
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "research_trade_caches": {
+    "dirs": {
+      "user_data/research_cache/v2": {
+        "parquet_files": 247,
+        "rows": 138863,
+        "max_by_column": {
+          "entry_time": "2025-05-31T16:00:00+00:00",
+          "exit_time": "2025-05-31T20:00:00+00:00",
+          "signal_time": "2025-05-31T16:00:00+00:00"
+        }
+      },
+      "user_data/research_cache/v3": {
+        "parquet_files": 6,
+        "rows": 2475,
+        "max_by_column": {
+          "entry_time": "2025-05-27T09:00:00+00:00",
+          "exit_time": "2025-05-30T01:00:00+00:00",
+          "signal_time": "2025-05-27T09:00:00+00:00"
+        }
+      }
+    },
+    "max_by_column_all": {
+      "entry_time": "2025-05-31T16:00:00+00:00",
+      "exit_time": "2025-05-31T20:00:00+00:00",
+      "signal_time": "2025-05-31T16:00:00+00:00"
+    },
+    "files_with_timestamps_at_or_after_holdout": [],
+    "ok": true
+  },
+  "backtest_exports": {
+    "exports": [
+      {
+        "export": "reports/runs/analysis/trunc_full/backtest-result-2026-12-04_10-57-29.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2024-03-01 00:00:00",
+        "backtest_end": "2024-05-01 00:00:00",
+        "timerange": "20240301-20240501",
+        "trades": 4,
+        "max_open_date": "2024-04-08T14:30:00+00:00",
+        "max_close_date": "2024-04-08T16:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/analysis/trunc_short/backtest-result-2026-12-04_10-57-45.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2024-03-01 00:00:00",
+        "backtest_end": "2024-04-20 00:00:00",
+        "timerange": "20240301-20240420",
+        "trades": 4,
+        "max_open_date": "2024-04-08T14:30:00+00:00",
+        "max_close_date": "2024-04-08T16:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/crosscheck/results/backtest-result-2026-12-04_10-40-10.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2021-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20210101-20250601",
+        "trades": 365,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/buy_and_hold/backtest-result-2026-12-04_10-16-47.zip",
+        "strategy": "BuyAndHoldStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 2,
+        "max_open_date": "2022-01-01T00:15:00+00:00",
+        "max_close_date": "2025-06-01T00:00:00+00:00",
+        "boundary_force_exits": 2,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/ema/backtest-result-2026-12-04_10-16-55.zip",
+        "strategy": "EmaBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 75,
+        "max_open_date": "2022-07-29T16:00:00+00:00",
+        "max_close_date": "2022-07-29T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/ema_diag_nohalt/backtest-result-2026-12-04_10-56-03.zip",
+        "strategy": "EmaBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 501,
+        "max_open_date": "2025-01-19T01:15:00+00:00",
+        "max_close_date": "2025-01-19T03:15:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/ema_slippage_stress/backtest-result-2026-12-04_10-55-16.zip",
+        "strategy": "EmaBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 53,
+        "max_open_date": "2022-07-06T04:15:00+00:00",
+        "max_close_date": "2022-07-06T04:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/ema_stress_fee/backtest-result-2026-12-04_10-55-01.zip",
+        "strategy": "EmaBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 44,
+        "max_open_date": "2022-05-31T17:15:00+00:00",
+        "max_close_date": "2022-05-31T17:15:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/lgbm/backtest-result-2026-12-04_10-21-25.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 39,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/lgbm_diag_nohalt/backtest-result-2026-12-04_10-56-25.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 39,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/lgbm_missed_fills/backtest-result-2026-12-04_10-55-52.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 40,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/lgbm_slippage_stress/backtest-result-2026-12-04_10-55-43.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 37,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/lgbm_stress_fee/backtest-result-2026-12-04_10-55-34.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 40,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/random/backtest-result-2026-12-04_10-17-03.zip",
+        "strategy": "RandomBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 104,
+        "max_open_date": "2022-07-28T12:30:00+00:00",
+        "max_close_date": "2022-07-28T12:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/random_diag_nohalt/backtest-result-2026-12-04_10-56-16.zip",
+        "strategy": "RandomBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 622,
+        "max_open_date": "2024-09-22T01:45:00+00:00",
+        "max_close_date": "2024-09-22T02:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/random_slippage_stress/backtest-result-2026-12-04_10-55-25.zip",
+        "strategy": "RandomBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 64,
+        "max_open_date": "2022-06-01T05:00:00+00:00",
+        "max_close_date": "2022-06-01T05:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/random_stress_fee/backtest-result-2026-12-04_10-55-09.zip",
+        "strategy": "RandomBaselineStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 58,
+        "max_open_date": "2022-04-21T15:00:00+00:00",
+        "max_close_date": "2022-04-21T15:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/development/rf/backtest-result-2026-12-04_10-54-52.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 11,
+        "max_open_date": "2024-06-06T08:00:00+00:00",
+        "max_close_date": "2024-06-06T08:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/exp_smoke/EXP_ADAPT4H_v1/results/backtest-result-2026-12-04_19-09-55.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 49,
+        "max_open_date": "2025-05-22T04:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/exp_smoke/EXP_BO1H_v1/results/backtest-result-2026-12-04_19-09-13.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 98,
+        "max_open_date": "2025-02-17T11:00:00+00:00",
+        "max_close_date": "2025-02-17T18:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/exp_smoke/EXP_BO4H_v1/results/backtest-result-2026-12-04_19-09-27.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 36,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/exp_smoke/EXP_MOM4H_v1/results/backtest-result-2026-12-04_19-09-38.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 15,
+        "max_open_date": "2025-05-09T08:00:00+00:00",
+        "max_close_date": "2025-05-17T08:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/parity/A_pure_execution/results/backtest-result-2026-12-04_18-59-15.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2021-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20210101-20250601",
+        "trades": 363,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/parity/B_production_rules/results/backtest-result-2026-12-04_18-59-41.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2021-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20210101-20250601",
+        "trades": 354,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/reference_prerefactor/lgbm/backtest-result-2026-12-03_21-10-00.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2022-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20220101-20250601",
+        "trades": 39,
+        "max_open_date": "2025-05-21T17:45:00+00:00",
+        "max_close_date": "2025-05-21T18:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/smoke/backtest-result-2026-12-03_20-47-42.zip",
+        "strategy": "EmaBaselineStrategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2024-03-01 00:00:00",
+        "timerange": "20240101-20240301",
+        "trades": 43,
+        "max_open_date": "2024-02-28T22:45:00+00:00",
+        "max_close_date": "2024-02-29T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/smoke/backtest-result-2026-12-03_20-48-08.zip",
+        "strategy": "TradeMindStrategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2024-02-01 00:00:00",
+        "timerange": "20240101-20240201",
+        "trades": 5,
+        "max_open_date": "2024-01-11T15:45:00+00:00",
+        "max_close_date": "2024-01-11T15:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/BO_V3@1h/results/backtest-result-2026-12-04_19-20-34.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 514,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/BO_V3@4h/results/backtest-result-2026-12-04_19-21-21.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 143,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/PORT_4H/results/backtest-result-2026-12-04_19-24-24.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 274,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/PORT_EQ_RISK/results/backtest-result-2026-12-04_19-23-12.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 567,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/PORT_EQ_RISK_RELMOM/results/backtest-result-2026-12-04_19-27-43.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 432,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v3_ft/PORT_V3/results/backtest-result-2026-12-04_19-26-07.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2019-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20190101-20250601",
+        "trades": 501,
+        "max_open_date": "2025-05-27T09:00:00+00:00",
+        "max_close_date": "2025-05-30T00:45:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_ADAPT4H_v1_new/backtest-result-2026-12-04_20-06-13.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 49,
+        "max_open_date": "2025-05-22T04:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_ADAPT4H_v1_old/backtest-result-2026-12-04_20-05-59.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 49,
+        "max_open_date": "2025-05-22T04:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_BO1H_v1_new/backtest-result-2026-12-04_20-05-06.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 98,
+        "max_open_date": "2025-02-17T11:00:00+00:00",
+        "max_close_date": "2025-02-17T18:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_BO1H_v1_old/backtest-result-2026-12-04_20-04-54.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 98,
+        "max_open_date": "2025-02-17T11:00:00+00:00",
+        "max_close_date": "2025-02-17T18:30:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_BO4H_V3_v1_new/backtest-result-2026-12-04_20-06-25.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 37,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_BO4H_v1_new/backtest-result-2026-12-04_20-05-28.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 36,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_BO4H_v1_old/backtest-result-2026-12-04_20-05-17.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 36,
+        "max_open_date": "2025-05-21T16:00:00+00:00",
+        "max_close_date": "2025-05-28T16:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_MOM4H_v1_new/backtest-result-2026-12-04_20-05-46.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 15,
+        "max_open_date": "2025-05-09T08:00:00+00:00",
+        "max_close_date": "2025-05-17T08:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      },
+      {
+        "export": "reports/runs/v4_equiv/EXP_MOM4H_v1_old/backtest-result-2026-12-04_20-05-37.zip",
+        "strategy": "TradeMindV2Strategy",
+        "backtest_start": "2024-01-01 00:00:00",
+        "backtest_end": "2025-06-01 00:00:00",
+        "timerange": "20240101-20250601",
+        "trades": 15,
+        "max_open_date": "2025-05-09T08:00:00+00:00",
+        "max_close_date": "2025-05-17T08:00:00+00:00",
+        "boundary_force_exits": 0,
+        "touches_holdout": false
+      }
+    ],
+    "n_exports": 42,
+    "n_readable": 42,
+    "latest_backtest_end": "2025-06-01 00:00:00",
+    "latest_trade_close": "2025-06-01T00:00:00+00:00",
+    "latest_trade_open": "2025-05-27T09:00:00+00:00",
+    "boundary_force_exits": {
+      "reports/runs/development/buy_and_hold/backtest-result-2026-12-04_10-16-47.zip": 2
+    },
+    "exports_touching_holdout": [],
+    "ok": true
+  },
+  "timeranges": {
+    "timeranges": {
+      "20170801-": {
+        "files": 1,
+        "examples": [
+          "reports/runs/data_v2_download.log"
+        ],
+        "commands": [
+          "download-data"
+        ],
+        "reaches_holdout": false
+      },
+      "20190101-20250601": {
+        "files": 2,
+        "examples": [
+          "reports/runs/v3_ft/run.sh",
+          "scripts/research_v3.py"
+        ],
+        "commands": [
+          "(unspecified)",
+          "backtesting"
+        ],
+        "reaches_holdout": false
+      },
+      "20210101-20250601": {
+        "files": 1,
+        "examples": [
+          "reports/runs/parity/run.sh"
+        ],
+        "commands": [
+          "(unspecified)"
+        ],
+        "reaches_holdout": false
+      },
+      "20220101-20250601": {
+        "files": 18,
+        "examples": [
+          "reports/runs/development/buy_and_hold/run.json",
+          "reports/runs/development/ema/run.json",
+          "reports/runs/development/ema_diag_nohalt/run.json",
+          "reports/runs/development/ema_slippage_stress/run.json"
+        ],
+        "commands": [
+          "(unspecified)",
+          "backtesting"
+        ],
+        "reaches_holdout": false
+      },
+      "20240101-20240201": {
+        "files": 1,
+        "examples": [
+          "reports/runs/phase1/analysis.log"
+        ],
+        "commands": [
+          "recursive-analysis"
+        ],
+        "reaches_holdout": false
+      },
+      "20240101-20240401": {
+        "files": 1,
+        "examples": [
+          "reports/runs/phase1/analysis.log"
+        ],
+        "commands": [
+          "lookahead-analysis"
+        ],
+        "reaches_holdout": false
+      },
+      "20240101-20250601": {
+        "files": 2,
+        "examples": [
+          "reports/runs/exp_smoke/run.sh",
+          "reports/runs/v4_equiv/run.sh"
+        ],
+        "commands": [
+          "(unspecified)"
+        ],
+        "reaches_holdout": false
+      },
+      "20240301-20240401": {
+        "files": 1,
+        "examples": [
+          "reports/runs/phase1/analysis.log"
+        ],
+        "commands": [
+          "lookahead-analysis"
+        ],
+        "reaches_holdout": false
+      },
+      "20240301-20240420": {
+        "files": 2,
+        "examples": [
+          "reports/runs/analysis/trunc_short/run.json",
+          "reports/runs/phase1/analysis.log"
+        ],
+        "commands": [
+          "(unspecified)",
+          "backtesting"
+        ],
+        "reaches_holdout": false
+      },
+      "20240301-20240501": {
+        "files": 2,
+        "examples": [
+          "reports/runs/analysis/trunc_full/run.json",
+          "reports/runs/phase1/analysis.log"
+        ],
+        "commands": [
+          "(unspecified)",
+          "backtesting"
+        ],
+        "reaches_holdout": false
+      }
+    },
+    "flagged": [],
+    "ok": true,
+    "note": "open-ended ranges are flagged unless used only by download-data (data download is not an evaluation)"
+  },
+  "result_json_scan": {
+    "files_scanned": 284,
+    "window": "dates strictly inside (2025-06-01, 2026-12-04) or intraday on 2025-06-01",
+    "metadata_timestamps": [],
+    "other_hits": [],
+    "ok": true
+  },
+  "models": {
+    "model_dirs": {
+      "bt-analysis-829373413c": {
+        "sub_train_dirs": 1,
+        "first_train_end": "2024-03-01T00:00:00+00:00",
+        "last_train_end": "2024-03-01T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-analysis-829373413c",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-development-23522b259d-lgbm": {
+        "sub_train_dirs": 358,
+        "first_train_end": "2022-01-01T00:00:00+00:00",
+        "last_train_end": "2025-05-31T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-development-23522b259d-lgbm",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-development-23522b259d-rf": {
+        "sub_train_dirs": 358,
+        "first_train_end": "2022-01-01T00:00:00+00:00",
+        "last_train_end": "2025-05-31T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-development-23522b259d-rf",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-development-7f581bea81-lgbm": {
+        "sub_train_dirs": 358,
+        "first_train_end": "2022-01-01T00:00:00+00:00",
+        "last_train_end": "2025-05-31T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-development-7f581bea81-lgbm",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-development-7f581bea81-rf": {
+        "sub_train_dirs": 202,
+        "first_train_end": "2022-01-01T00:00:00+00:00",
+        "last_train_end": "2025-05-31T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-development-7f581bea81-rf",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-trunc-full-829373413c": {
+        "sub_train_dirs": 18,
+        "first_train_end": "2024-03-01T00:00:00+00:00",
+        "last_train_end": "2024-04-26T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-trunc-full-829373413c",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "bt-trunc-short-829373413c": {
+        "sub_train_dirs": 16,
+        "first_train_end": "2024-03-01T00:00:00+00:00",
+        "last_train_end": "2024-04-19T00:00:00+00:00",
+        "freqai": {
+          "identifier": "bt-trunc-short-829373413c",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "preflight-lookahead-model": {
+        "sub_train_dirs": 1,
+        "first_train_end": "2024-03-01T00:00:00+00:00",
+        "last_train_end": "2024-03-01T00:00:00+00:00",
+        "freqai": {
+          "identifier": "preflight-lookahead-model",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "smoke-lgbm-1": {
+        "sub_train_dirs": 10,
+        "first_train_end": "2024-01-01T00:00:00+00:00",
+        "last_train_end": "2024-01-29T00:00:00+00:00",
+        "freqai": {
+          "identifier": "smoke-lgbm-1",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": false
+      },
+      "trademind-ai-shadow-v1": {
+        "sub_train_dirs": 1,
+        "first_train_end": "2026-12-04T18:54:48+00:00",
+        "last_train_end": "2026-12-04T18:54:48+00:00",
+        "freqai": {
+          "identifier": "trademind-ai-shadow-v1",
+          "train_period_days": 90,
+          "backtest_period_days": 7,
+          "live_retrain_hours": 24
+        },
+        "train_end_at_or_after_holdout": true
+      }
+    },
+    "dirs_trained_on_holdout_window_data": [
+      "trademind-ai-shadow-v1"
+    ],
+    "ai_shadow_registry": {
+      "file": "user_data/models/trademind-ai-shadow-v1/trademind_registry.jsonl",
+      "entries": [
+        {
+          "ts": "2026-12-04T10:42:40.472561+00:00",
+          "pair": "BTC/USDT",
+          "decision": "rejected",
+          "runmode": "live",
+          "train_window": [
+            "2026-09-05 10:45:00+00:00",
+            "2026-12-04T10:30:00+00:00"
+          ],
+          "eval_start": "2026-11-27T10:30:00+00:00",
+          "label": [
+            "&-fwd_ret"
+          ],
+          "label_horizon_candles": 4,
+          "eval_rows": 668,
+          "ic": -0.09766464207546076,
+          "mae": 0.005916419541752253,
+          "naive_mae": 0.005588248427109179,
+          "signal_rows": 46
+        },
+        {
+          "ts": "2026-12-04T10:42:48.778825+00:00",
+          "pair": "ETH/USDT",
+          "decision": "rejected",
+          "runmode": "live",
+          "train_window": [
+            "2026-09-05 10:45:00+00:00",
+            "2026-12-04T10:30:00+00:00"
+          ],
+          "eval_start": "2026-11-27T10:30:00+00:00",
+          "label": [
+            "&-fwd_ret"
+          ],
+          "label_horizon_candles": 4,
+          "eval_rows": 668,
+          "ic": -0.006293059265056121,
+          "mae": 0.005573103633753862,
+          "naive_mae": 0.005361548695107498,
+          "signal_rows": 39
+        },
+        {
+          "ts": "2026-12-04T18:54:47.917314+00:00",
+          "pair": "BTC/USDT",
+          "decision": "rejected",
+          "runmode": "live",
+          "train_window": [
+            "2026-09-05 19:00:00+00:00",
+            "2026-12-04T18:45:00+00:00"
+          ],
+          "eval_start": "2026-11-27T18:45:00+00:00",
+          "label": [
+            "&-fwd_ret"
+          ],
+          "label_horizon_candles": 4,
+          "eval_rows": 668,
+          "ic": -0.10300632289048677,
+          "mae": 0.006204875503281666,
+          "naive_mae": 0.005819240949615627,
+          "signal_rows": 70
+        },
+        {
+          "ts": "2026-12-04T18:54:50.327284+00:00",
+          "pair": "ETH/USDT",
+          "decision": "promoted",
+          "runmode": "live",
+          "train_window": [
+            "2026-09-05 19:00:00+00:00",
+            "2026-12-04T18:45:00+00:00"
+          ],
+          "eval_start": "2026-11-27T18:45:00+00:00",
+          "label": [
+            "&-fwd_ret"
+          ],
+          "label_horizon_candles": 4,
+          "eval_rows": 668,
+          "ic": 0.058296125157796495,
+          "mae": 0.005497797716390592,
+          "naive_mae": 0.005354625378128709,
+          "signal_rows": 38
+        }
+      ]
+    },
+    "research_reads_models": false
+  },
+  "bot_activity": {
+    "logs": {
+      "user_data/logs/ai_shadow/freqtrade.log": {
+        "first_line_ts": "2026-12-04 10:42:20",
+        "file_created_utc": "2026-12-04T10:42:20.794843435+00:00"
+      },
+      "user_data/logs/experiments/EXP_ADAPT4H_v1/freqtrade.log": {
+        "first_line_ts": "2026-12-04 19:10:22",
+        "file_created_utc": "2026-12-04T19:10:22.249239922+00:00"
+      },
+      "user_data/logs/experiments/EXP_BO1H_v1/freqtrade.log": {
+        "first_line_ts": "2026-12-04 19:10:22",
+        "file_created_utc": "2026-12-04T19:10:22.360690832+00:00"
+      },
+      "user_data/logs/experiments/EXP_BO4H_V3_v1/freqtrade.log": {
+        "first_line_ts": "2026-12-04 20:12:49",
+        "file_created_utc": "2026-12-04T20:12:49.860852480+00:00"
+      },
+      "user_data/logs/experiments/EXP_BO4H_v1/freqtrade.log": {
+        "first_line_ts": "2026-12-04 19:10:22",
+        "file_created_utc": "2026-12-04T19:10:22.351233959+00:00"
+      },
+      "user_data/logs/experiments/EXP_MOM4H_v1/freqtrade.log": {
+        "first_line_ts": "2026-12-04 19:10:22",
+        "file_created_utc": "2026-12-04T19:10:22.416525602+00:00"
+      },
+      "user_data/logs/paper/freqtrade.log": {
+        "first_line_ts": "2026-12-04 10:42:20",
+        "file_created_utc": "2026-12-04T10:42:20.802510738+00:00"
+      }
+    },
+    "backup_snapshots": {
+      "user_data/backups/ai_shadow/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:30.675404+00:00",
+        "decisions_min_ts": null,
+        "equity_min_ts": "2026-12-04T10:42:31.279674+00:00",
+        "decisions_min_candle": null,
+        "signals_min_candle": null
+      },
+      "user_data/backups/ai_shadow/20261204T1933Z/tradesv3.ai_shadow.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/ai_shadow/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:30.675404+00:00",
+        "decisions_min_ts": null,
+        "equity_min_ts": "2026-12-04T10:42:31.279674+00:00",
+        "decisions_min_candle": null,
+        "signals_min_candle": null
+      },
+      "user_data/backups/ai_shadow/20261204T2012Z/tradesv3.ai_shadow.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/ai_shadow/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:30.675404+00:00",
+        "decisions_min_ts": null,
+        "equity_min_ts": "2026-12-04T10:42:31.279674+00:00",
+        "decisions_min_candle": null,
+        "signals_min_candle": null
+      },
+      "user_data/backups/ai_shadow/20261204T2019Z/tradesv3.ai_shadow.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.691197+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T1933Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.691197+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T2012Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.691197+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.600734+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_ADAPT4H_v1/20261204T2019Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.829973+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T1933Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.829973+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T2012Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.829973+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.776589+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO1H_v1/20261204T2019Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO4H_V3_v1/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T20:15:01.159752+00:00",
+        "decisions_min_ts": "2026-12-04T20:15:01.261428+00:00",
+        "equity_min_ts": "2026-12-04T20:15:01.159752+00:00",
+        "decisions_min_candle": "2026-12-04T20:00:00+00:00",
+        "signals_min_candle": "2026-12-04T19:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO4H_V3_v1/20261204T2019Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:32.039653+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T1933Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:32.039653+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T2012Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:32.039653+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.949475+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_BO4H_v1/20261204T2019Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.868436+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T1933Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.868436+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T2012Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_ts": "2026-12-04T19:10:31.868436+00:00",
+        "equity_min_ts": "2026-12-04T19:10:31.809491+00:00",
+        "decisions_min_candle": "2026-12-04T19:00:00+00:00",
+        "signals_min_candle": "2026-12-04T18:45:00+00:00"
+      },
+      "user_data/backups/experiments/EXP_MOM4H_v1/20261204T2019Z/tradesv3.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/paper/20261204T1933Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_ts": "2026-12-04T10:42:29.420190+00:00",
+        "equity_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_candle": "2026-12-04T10:30:00+00:00",
+        "signals_min_candle": "2026-12-04T10:15:00+00:00"
+      },
+      "user_data/backups/paper/20261204T1933Z/tradesv3.paper.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/paper/20261204T2012Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_ts": "2026-12-04T10:42:29.420190+00:00",
+        "equity_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_candle": "2026-12-04T10:30:00+00:00",
+        "signals_min_candle": "2026-12-04T10:15:00+00:00"
+      },
+      "user_data/backups/paper/20261204T2012Z/tradesv3.paper.sqlite": {
+        "trades": 0
+      },
+      "user_data/backups/paper/20261204T2019Z/risk_state.sqlite": {
+        "events_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_ts": "2026-12-04T10:42:29.420190+00:00",
+        "equity_min_ts": "2026-12-04T10:42:29.260325+00:00",
+        "decisions_min_candle": "2026-12-04T10:30:00+00:00",
+        "signals_min_candle": "2026-12-04T10:15:00+00:00"
+      },
+      "user_data/backups/paper/20261204T2019Z/tradesv3.paper.sqlite": {
+        "trades": 0
+      }
+    },
+    "experiment_starts": {
+      "EXP_BO1H_v1": "2026-12-04T19:10:29+00:00",
+      "EXP_BO4H_v1": "2026-12-04T19:10:29+00:00",
+      "EXP_MOM4H_v1": "2026-12-04T19:10:29+00:00",
+      "EXP_ADAPT4H_v1": "2026-12-04T19:10:29+00:00",
+      "EXP_BO4H_V3_v1": "2026-12-04T20:12:46+00:00"
+    },
+    "earliest_bot_evidence": "2026-12-04T10:15:00+00:00",
+    "after_holdout_end": true,
+    "total_bot_trades_in_snapshots": 0,
+    "note": "bot log timestamps are container UTC; live SQLite files are not read from the host (WAL), only backup snapshots"
+  },
+  "v1": {
+    "config": {
+      "development": {
+        "start": "20220101",
+        "end": "20250601"
+      },
+      "holdout": {
+        "start": "20250601",
+        "end": "20261201"
+      }
+    },
+    "research_metrics_versions": [
+      {
+        "commit": "55e0324",
+        "date": "2026-12-05T00:36:58+05:00",
+        "generated_at": "2026-12-04T19:36:31.029791+00:00",
+        "periods": [
+          "development"
+        ],
+        "timeranges": [
+          "20220101-20250601",
+          "None"
+        ],
+        "max_end": "2025-06-01 00:00:00+00:00"
+      },
+      {
+        "commit": "f4cb82c",
+        "date": "2026-12-04T15:59:34+05:00",
+        "generated_at": "2026-12-04T10:58:08.154068+00:00",
+        "periods": [
+          "development"
+        ],
+        "timeranges": [
+          "20220101-20250601",
+          "None"
+        ],
+        "max_end": "2025-06-01 00:00:00+00:00"
+      },
+      {
+        "commit": "98e86a6",
+        "date": "2026-12-04T15:11:16+05:00",
+        "generated_at": "2026-12-03T21:19:17.823524+00:00",
+        "periods": [
+          "development"
+        ],
+        "timeranges": [
+          "20220101-20250601",
+          "None"
+        ],
+        "max_end": "2025-06-01 00:00:00+00:00"
+      }
+    ],
+    "v1_development_rows": {
+      "buy_and_hold": {
+        "trades": 2,
+        "net_return": 0.4579447459999999,
+        "profit_factor": 3.9130460874304758,
+        "timerange": "20220101-20250601"
+      },
+      "ema": {
+        "trades": 75,
+        "net_return": -0.09968110129999985,
+        "profit_factor": 0.3390301920219411,
+        "timerange": "20220101-20250601"
+      },
+      "lgbm": {
+        "trades": 39,
+        "net_return": -0.037298846700000055,
+        "profit_factor": 0.39315544767076854,
+        "timerange": "20220101-20250601"
+      },
+      "random": {
+        "trades": 104,
+        "net_return": -0.08486864039999942,
+        "profit_factor": 0.5575289811507864,
+        "timerange": "20220101-20250601"
+      },
+      "rf": {
+        "trades": 11,
+        "net_return": -0.014163124899999935,
+        "profit_factor": 0.2189544694562715,
+        "timerange": "20220101-20250601"
+      }
+    },
+    "holdout_access_log": {
+      "file": "reports/holdout_access.jsonl",
+      "exists": false,
+      "ever_committed": false
+    },
+    "holdout_runner_guard": [
+      "scripts/research.py:5: python scripts/research.py run --period holdout --confirm-holdout   # locked holdout (logged)",
+      "scripts/research.py:30: from trademind.validation.splits import HoldoutLock, config_hash  # noqa: E402",
+      "scripts/research.py:96: print(\"Refusing: the holdout is locked. Re-run with --confirm-holdout once the design is frozen.\")",
+      "scripts/research.py:98: lock = HoldoutLock(ROOT / \"reports\" / \"holdout_access.jsonl\")",
+      "scripts/research.py:254: r.add_argument(\"--confirm-holdout\", action=\"store_true\")"
+    ],
+    "protocol_changes_4_wording": [
+      "reports/PROTOCOL_CHANGES.md:11: | 4 | 2026-12-03 ~21:25 | Yes | Gate *classification* aligned with the brief: an insufficient sample is `INCONCLUSIVE` (was `FAIL`). With a small sample, `positive_net_ex"
+    ],
+    "research_report_holdout_lines": [
+      "reports/research_report.md:78: | holdout_uncontaminated | PASS | False | holdout evaluated with a single config |",
+      "reports/research_report.md:82: - Locked holdout has not been evaluated yet; gates use development walk-forward OOS only."
+    ],
+    "v1_ran_holdout": false
+  },
+  "v3_audit": {
+    "file": "reports/research_v3/holdout_audit.json",
+    "all_ok": true,
+    "checks": {
+      "dev_data_unchanged_since_v2": true,
+      "research_markets_truncated": true,
+      "research_trades_before_holdout": true,
+      "freqtrade_v3_backtests_before_holdout": true,
+      "holdout_not_opened": true,
+      "forward_experiments_prospective": true
+    },
+    "disclosures": [
+      "The development data files on disk also contain holdout-period candles (downloaded in V1/V2). Research code truncates at 2025-06-01 before computing anything; check 2 verifies this for V3.",
+      "The live experiment bots warm up their indicators on recent candles (startup history reaching back into the holdout window). That is not a holdout evaluation: no strategy is selected or scored on those candles, and forward evidence counts only trades opened after each experiment's start time.",
+      "During V3, the agent saw a BTC price of about 51.7k on 2026-12-04 (vs about 105k at the holdout start), as disclosed in config/research_v3.json. No holdout performance figure was computed or viewed."
+    ]
+  },
+  "unverifiable": [
+    "Activity before the first git commit (98e86a6, 2026-12-04T10:11Z): V1 work, any V1 paper/dry-run bot runs or price views before 2026-12-04T10:42Z are not evidenced in retained logs (earliest bot log line and file creation 10:42:20Z). Any such run would have seen at most live candles near the end of the window; all trade databases contain 0 trades.",
+    "Human viewing of charts or prices outside this repository cannot be audited.",
+    "Docker container creation times were not inspected (instruction: do not touch containers).",
+    "historic_predictions.pkl in the AI-shadow model folder was not unpickled (pickle files are not loaded by this audit); by FreqAI design it holds the shadow model's live predictions, which are not part of any research result.",
+    "reports/runs/v4_equiv exports were being written by a concurrent process; unreadable/in-progress exports are listed as such."
+  ],
+  "verdict": {
+    "no_holdout_strategy_evaluation_found": true,
+    "families": [
+      {
+        "family": "Rule-based: V2 A_trend, B_mean_reversion, C_breakout, D_momentum, E_pullback (+gated), ADAPTIVE, deterministic unions; V3 C3/BO_V3 breakout and V3 portfolios; the 5 experiment strategies",
+        "status": "SEALED for strategy performance (no trade, return, signal or score on 2025-06-01..2026-12-04 was ever computed) - INFORMATION-EXPOSED: the researcher knows the broad market path of the window (BTC ~105k at the start, ~51.7k on 2026-12-04; config/research_v3.json disclosure). V3 candidates were designed and registered after that disclosure, so a future holdout look at V3 candidates is weaker evidence than a prospective test."
+      },
+      {
+        "family": "ML forecasting: FreqAI LightGBM (production AI-shadow), V1 lgbm/rf FreqAI, V2 research ML F1/F2",
+        "status": "CONTAMINATED (partial, last ~3 months of the window): the AI-shadow FreqAI LightGBM regressor of the 4-candle forward return was trained on [('2026-09-05 10:45:00+00:00', '2026-12-04T10:30:00+00:00'), ('2026-09-05 19:00:00+00:00', '2026-12-04T18:45:00+00:00')] (inside the holdout window) and scored on eval windows starting ['2026-11-27T10:30:00+00:00', '2026-11-27T18:45:00+00:00'] (IC/MAE recorded in the shadow registry and exposed by /api/v2/models). Research F1/F2 models were never trained or scored on holdout candles, but the same model class and label type has now been evaluated on holdout-window data."
+      }
+    ],
+    "conclusion": "The locked holdout is NOT pristine: no candidate's strategy performance was ever computed on it, but (1) the ML forecasting family is contaminated for 2026-09-05..2026-12-04 by the AI-shadow model, and (2) every family is information-exposed through knowledge of the market path. Genuinely new future (prospective) evidence - candles closing after 2026-12-04T00:00Z, collected by the pre-registered forward experiments (config/prospective_v4.json) - is therefore reserved as the confirmatory evidence. If the holdout is ever opened (owner-authorized, once, DEV_PASS candidate only), the result must carry these disclosures, and ML candidates must exclude 2026-09-05..2026-12-04 or rely on prospective data."
+  }
+}

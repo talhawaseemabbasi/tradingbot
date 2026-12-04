@@ -57,15 +57,18 @@ def markdown() -> None:
     led = X.read_ledger(ROOT)["experiments"]
     pct = lambda v: "n/a" if v is None else f"{v * 100:.2f}%"  # noqa: E731
     num = lambda v, nd=2: "n/a" if v is None else f"{v:.{nd}f}"  # noqa: E731
-    L = ["# V3 forward (prospective) experiments", "",
+    import json
+
+    L = ["# Forward (prospective) experiments", "",
          f"Status generated {s['generated_at']} by `scripts/experiments.py markdown` (regenerate any time; daily snapshots in "
          "`reports/research_v3/forward_daily.jsonl`).", "",
          "**Evidence label: experimental paper.** These are research accounts with simulated fills on live market data, "
          "100 USDT virtual each. They do **not** count as approved production validation, they never promote a strategy "
-         "automatically, and early results are statistically meaningless. 30+ closed trades and the 90-day minimum are both "
-         "required before any evaluation.", "",
+         "automatically, and early results are statistically meaningless. The evaluation rules are pre-registered in "
+         "`config/prospective_v4.json` (human-readable: `reports/PROSPECTIVE_VALIDATION_PROTOCOL.md`; registry: "
+         "`reports/EXPERIMENT_REGISTRY.json`).", "",
          "## Design", "",
-         "* Four separate Freqtrade dry-run bots (`tradebot-exp-*` containers). Each has its own trade DB, risk state, risk "
+         "* Five separate Freqtrade dry-run bots (`tradebot-exp-*` containers). Each has its own trade DB, risk state, risk "
          "configuration and frozen registry under `config/experiments/<ID>/` and `user_data/state/experiments/<ID>/`. Execution "
          "goes through the real Freqtrade + TradeMind risk-engine path (15m candles, order book prices, simulated fills, 0.1% fee).",
          "* Each strategy entry carries a SHA-256 `frozen_hash`, and the bot refuses an edited entry. Any change becomes a new "
@@ -82,27 +85,53 @@ def markdown() -> None:
     why = {"EXP_BO1H_v1": "V2 C_breakout@1h: strongest raw significance (p 0.0008); failed Holm, DSR, max drawdown and regime stability",
            "EXP_BO4H_v1": "V2 C_breakout@4h: INCONCLUSIVE: too few trades (149 < 200), failed Holm and DSR; passed PF, drawdown, cost, random-entry, block, regime and pair gates",
            "EXP_MOM4H_v1": "V2 D_momentum@4h: positive, but failed Holm and DSR",
-           "EXP_ADAPT4H_v1": "V2 ADAPTIVE@4h: regime-gated union of last-block configs; failed Holm and DSR"}
+           "EXP_ADAPT4H_v1": "V2 ADAPTIVE@4h: regime-gated union of last-block configs; failed Holm and DSR",
+           "EXP_BO4H_V3_v1": "V3 BO_V3@4h (added in V4): Holm-significant on both evaluation paths (corrected p 0.030, PF 2.80, "
+                             "DD 3.6% via Freqtrade) but INCONCLUSIVE: 143 trades < 200 and DSR fails. Different rule from "
+                             "EXP_BO4H_v1 (C3 breakout: 2xATR stop, Donchian-half exit, ATR filter)"}
     for e in s["experiments"]:
         strat = "; ".join(f"{x['family']} {x['tf']} {x['params']}" + (f" regimes {x['allowed_regimes']}" if x["allowed_regimes"] else "")
                           for x in e["strategies"])
         L.append(f"| {e['experiment_id']} | {strat} | {why.get(e['experiment_id'], '')} | {e['started_at']} | `{(e['config_hash'] or '')[:12]}` |")
-    L += ["", "## Current status", "",
-          "| experiment | status | days | days to 90 | closed trades | open | win rate | PF | realized USDT | equity | max DD | downtime h | verdict |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Current status (SIMULATED)", "",
+          "Equity is TOTAL equity (virtual balance + realized + unrealized). Freqtrade keeps 1% of the balance in reserve "
+          "(`tradable_balance_ratio` 0.99); the reserve is part of equity, not a loss.", "",
+          "| experiment | status | days | closed / open | total equity (reserve) | net P&L USDT | fees | win rate | PF | max DD | "
+          "downtime h | coverage | next checkpoint | validation status |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for e in s["experiments"]:
-        L.append(f"| {e['experiment_id']} | {e['status']} | {num(e['days_elapsed'])} | {num(e['days_remaining_to_minimum'])} | "
-                 f"{e['closed_trades']} | {len(e['open_positions'])} | {pct(e['win_rate'])} | {num(e['profit_factor'])} | "
-                 f"{num(e['realized_usdt'], 3)} | {num(e['equity'])} | {pct(e['max_drawdown_sampled'])} | {num(e['downtime_hours'])} | "
-                 f"{e['verdict']} |")
-    L += ["", "Undefined statistics (for example, a profit factor before any losing trade) are shown as n/a, never as 0.", "",
-          "## Evaluation plan (fixed now, before any forward result)", "",
-          "* Minimum: 90 days **and** 30 closed trades per account; until then the verdict is INCONCLUSIVE.",
-          "* Compare the realised mean trade return with the development walk-forward mean of the same strategy (one-sided "
-          "bootstrap test of 'forward mean >= 0' and of 'forward mean is not below 50% of the development mean').",
-          "* Report execution quality against the research simulator for the same candles (entries matched, exit reasons).",
-          "* A good forward result can only justify a request for the owner's authorization to open the locked holdout "
-          "for that frozen strategy, or a new pre-registered validation. It never directly enables real money.", "",
+        nc = e.get("next_checkpoint") or {}
+        L.append(f"| {e['experiment_id']} | {e['status']} | {num(e['days_elapsed'])} | {e['closed_trades']} / {len(e['open_positions'])} | "
+                 f"{num(e['equity'])} ({num(e['reserved_usdt'])}) | {num(e['net_pnl_usdt'], 3)} | {num(e['fees_usdt'], 3)} | "
+                 f"{pct(e['win_rate'])} | {num(e['profit_factor'])} | {pct(e['max_drawdown'])} | {num(e['downtime_hours'])} | "
+                 f"{pct(e['decision_coverage'])} | {nc.get('id', 'n/a')} ({nc.get('due', '')}) | {e['validation_status']} |")
+    L += ["", "n/a = unavailable: undefined, or below the pre-registered minimum sample (win rate, PF and expectancy need >= 10 "
+          "closed trades; per-trade Sharpe >= 30; daily Sharpe >= 90 days and >= 20 trades). Never shown as 0.", ""]
+    try:
+        est = json.loads((ROOT / "reports" / "research_v4" / "time_to_evidence.json").read_text())["experiments"]
+        proto = json.loads((ROOT / "config" / "prospective_v4.json").read_text())
+        conf = proto["confirmatory_test"]["confirmatory_trades"]
+        L += ["## How long until there is evidence? (ESTIMATES from development-period frequency, not results)", "",
+              "| experiment | expected trades / month | trades by day 90 | months to 30 trades | confirmatory test at | years to it |",
+              "|---|---|---|---|---|---|"]
+        for eid, x in est.items():
+            L.append(f"| {eid} | {x['expected_trades_per_month']} | ~{x['expected_closed_trades_by_day_90']:.0f} | "
+                     f"{x['months_to_30_trades']} | {conf.get(eid)} trades | ~{conf.get(eid, 200) / x['expected_trades_per_month'] / 12:.1f} |")
+        L += ["", "90 days will produce only a handful of trades per account; day 90 is an operational review, not an approval "
+              "date, and 30 trades is only a first look (non-binding futility check). See PROSPECTIVE_VALIDATION_PROTOCOL.md.", ""]
+    except (OSError, KeyError, ValueError) as exc:
+        L += [f"(time-to-evidence estimates unavailable: {type(exc).__name__})", ""]
+    L += ["## Evaluation plan", "",
+          "Pre-registered in `config/prospective_v4.json` (prospective-v4.1, commit 4ed335e), before EXP_BO4H_V3_v1 started "
+          "and while every account had 0 closed trades:",
+          "* exactly **one** confirmatory test per account (one-sided block bootstrap, alpha 0.01 = 0.05 / 5 accounts), at a "
+          "pre-registered, power-based trade count (>= 200) and >= 90 days; no interim p-values;",
+          "* non-binding futility looks at 30 / 60 / 120 / 200 trades and day 90 (they can only argue against a strategy);",
+          "* financial acceptance at the confirmatory checkpoint: PF >= 1.5, max DD <= 10%, positive after doubled fees, pairs "
+          "and quarters positive, uptime and coverage >= 95%;",
+          "* a forward PASS never approves a strategy; it can only support a request for an owner-authorized approval protocol.", "",
+          "*Superseded (V3, never applied, no forward trade existed when replaced; PROTOCOL_CHANGES #9):* evaluate at 90 days "
+          "and 30 closed trades with a one-sided bootstrap test of 'forward mean >= 0' and 'not below 50% of the development "
+          "mean'. Replaced because 30 trades gives far too little power and two tests per account without correction.", "",
           "## Operational events", ""]
     for k, v in led.items():
         for ev in v.get("events", []):

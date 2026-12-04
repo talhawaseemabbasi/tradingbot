@@ -56,7 +56,8 @@
     "key": "",
     "secret": "",
     "ccxt_config": {
-      "enableRateLimit": true
+      "enableRateLimit": true,
+      "options": {"adjustForTimeDifference": true}
     },
     "ccxt_async_config": {
       "enableRateLimit": true

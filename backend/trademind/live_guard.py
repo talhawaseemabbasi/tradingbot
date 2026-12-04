@@ -44,6 +44,13 @@ class PreflightResult:
     evidence: dict[str, Any] = field(default_factory=dict)
 
 
+REQUIRED_TESTNET_CHECKS = frozenset({
+    "sandbox_guard", "permissions", "min_notional_rejected", "limit_order_lifecycle", "duplicate_client_id_rejected",
+    "lookup_after_ambiguous_timeout", "market_buy_and_exchange_stop", "emergency_market_exit",
+    "journal_client_id_roundtrip", "journal_resolves_never_placed_order", "journal_cancels_orphan_open_order",
+})
+
+
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -209,6 +216,19 @@ def preflight(
     if compliance:
         if compliance.get("exchange_id") != (cfg.get("exchange") or {}).get("name"):
             failures.append("compliance.exchange_id does not match live config exchange")
+
+    # V4: exchange-side execution evidence. A testnet run with every check passing, including the order-journal
+    # reconciliation checks, is required before any live start (it never substitutes for the other requirements).
+    tn_path = root / "reports" / "testnet" / "testnet_check.json"
+    if not tn_path.exists():
+        failures.append("testnet execution checks not run (make testnet-check; docs/TESTNET_SETUP.md)")
+    else:
+        tn = json.loads(tn_path.read_text())
+        passed = {k for k, v in (tn.get("checks") or {}).items() if v.get("ok")}
+        missing = sorted(REQUIRED_TESTNET_CHECKS - passed)
+        if not tn.get("all_passed") or not tn.get("completed") or missing:
+            failures.append(f"testnet checks incomplete or failing (missing/failed: {', '.join(missing) or 'see report'})")
+        evidence["testnet_sha256"] = _sha256_file(tn_path)
 
     for k in REQUIRED_SECRET_ENV + REQUIRED_API_ENV:
         if not env.get(k):

@@ -1,6 +1,6 @@
 # TradeMind AI — final research report
 
-Generated 2026-12-04T19:36 UTC · git `unknown` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
+Generated 2026-12-04T20:36 UTC · git `unknown` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
 
 ## 1. Verdicts
 
@@ -18,14 +18,14 @@ Generated 2026-12-04T19:36 UTC · git `unknown` · research code `d9753774b8e8` 
 
 ## 2. Data
 
-- BTC/USDT 5m: 976511 candles 2017-08-17 → 2026-12-04T18:45, 1715 missing (exchange outages, not filled), 0 duplicates
-- BTC/USDT 15m: 325510 candles 2017-08-17 → 2026-12-04T18:30, 565 missing (exchange outages, not filled), 0 duplicates
-- BTC/USDT 1h: 81390 candles 2017-08-17 → 2026-12-04T17:00, 128 missing (exchange outages, not filled), 0 duplicates
+- BTC/USDT 5m: 976523 candles 2017-08-17 → 2026-12-04T19:45, 1715 missing (exchange outages, not filled), 0 duplicates
+- BTC/USDT 15m: 325514 candles 2017-08-17 → 2026-12-04T19:30, 565 missing (exchange outages, not filled), 0 duplicates
+- BTC/USDT 1h: 81391 candles 2017-08-17 → 2026-12-04T18:00, 128 missing (exchange outages, not filled), 0 duplicates
 - BTC/USDT 4h: 20363 candles 2017-08-17 → 2026-12-04T12:00, 16 missing (exchange outages, not filled), 0 duplicates
 - BTC/USDT 1d: 3396 candles 2017-08-17 → 2026-12-03T00:00, 0 missing (exchange outages, not filled), 0 duplicates
-- ETH/USDT 5m: 976511 candles 2017-08-17 → 2026-12-04T18:45, 1715 missing (exchange outages, not filled), 0 duplicates
-- ETH/USDT 15m: 325510 candles 2017-08-17 → 2026-12-04T18:30, 565 missing (exchange outages, not filled), 0 duplicates
-- ETH/USDT 1h: 81390 candles 2017-08-17 → 2026-12-04T17:00, 128 missing (exchange outages, not filled), 0 duplicates
+- ETH/USDT 5m: 976523 candles 2017-08-17 → 2026-12-04T19:45, 1715 missing (exchange outages, not filled), 0 duplicates
+- ETH/USDT 15m: 325514 candles 2017-08-17 → 2026-12-04T19:30, 565 missing (exchange outages, not filled), 0 duplicates
+- ETH/USDT 1h: 81391 candles 2017-08-17 → 2026-12-04T18:00, 128 missing (exchange outages, not filled), 0 duplicates
 - ETH/USDT 4h: 20363 candles 2017-08-17 → 2026-12-04T12:00, 16 missing (exchange outages, not filled), 0 duplicates
 - ETH/USDT 1d: 3396 candles 2017-08-17 → 2026-12-03T00:00, 0 missing (exchange outages, not filled), 0 duplicates
 
@@ -122,5 +122,5 @@ make research        # V2 (resumable; code-hashed checkpoints)
 make backtest && make analysis   # V1 Freqtrade batch + lookahead/recursive/truncation
 make test && make security && make report
 ```
-Tests: 906 run, 0 failed, 0 skipped (Docker image). Security: PASS.
+Tests: 946 run, 0 failed, 0 skipped (Docker image). Security: PASS.
 

@@ -98,7 +98,7 @@ def main() -> int:
     (ROOT / "reports" / "LIVE_READINESS_REPORT.md").write_text(lr)
 
     rd = (ROOT / "README.md").read_text()
-    rows = ["| V3 candidate | Trades (research) | Holm p (m=77) | Parity | Status |", "|---|---|---|---|---|"]
+    rows = ["| V3 candidate | Trades (research) | Holm p (as computed; see PROTOCOL_CHANGES #11) | Parity | Status |", "|---|---|---|---|---|"]
     for k, v in (v3.get("candidates") or {}).items():
         par = v.get("parity") or {}
         rows.append(f"| {k} | {v.get('trades')} | {v.get('holm_p'):.3f} | "

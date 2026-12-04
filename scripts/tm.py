@@ -19,6 +19,7 @@ import os
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(os.environ.get("TRADEMIND_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "backend"))
@@ -183,6 +184,47 @@ def cmd_resolve_intent(a: argparse.Namespace) -> int:
     return 0
 
 
+def _journal(mode: str) -> Any:
+    from trademind.ft.order_journal import OrderJournal
+
+    path = state_dir(mode) / "order_journal.sqlite"
+    return OrderJournal(path) if path.exists() else None
+
+
+def cmd_orders(a: argparse.Namespace) -> int:
+    """List order-journal rows that are not final (live only; dry-run never journals)."""
+    from trademind.ft import order_journal as OJ
+
+    j = _journal(a.mode)
+    if j is None:
+        print(f"no order journal for {a.mode} (it exists only after a live start)")
+        return 0
+    rows = j.rows(None if a.all else OJ.BLOCKING | {OJ.SENDING})
+    for r in rows:
+        print(f"{r['created_at'][:19]}  {r['state']:16} {r['purpose']:8} {r['side']:4} {r['symbol']:10} "
+              f"coid={r['coid']} exchange_id={r['exchange_order_id']} filled={r['filled']} note={r['note'] or ''}")
+    print(f"{len(rows)} row(s); blocking reasons now: {j.blocking_reasons(datetime.now(UTC))}")
+    return 0
+
+
+def cmd_resolve_order(a: argparse.Namespace) -> int:
+    """Operator resolution of an uncertain order after checking the exchange (safe manual fallback)."""
+    require_tty("resolving an uncertain exchange order")
+    j = _journal(a.mode)
+    row = j.get(a.coid) if j is not None else None
+    if not row:
+        print("order not found in the journal")
+        return 1
+    print(json.dumps(row, indent=2))
+    note = input("What did you verify on the exchange (order history by client id, fills, balances, action taken)? ").strip()
+    if len(note) < 20 or not typed_confirm("RESOLVED"):
+        print("aborted")
+        return 1
+    j.resolve_operator(a.coid, note, datetime.now(UTC))
+    print("order marked resolved by operator. New entries stay blocked while any other uncertain order exists.")
+    return 0
+
+
 def cmd_paper_report(a: argparse.Namespace) -> int:
     s = open_store("paper")
     if s is None:
@@ -277,6 +319,10 @@ def main() -> int:
     rr.add_argument("kind")
     ri = sub.add_parser("resolve-intent")
     ri.add_argument("intent_id")
+    od = sub.add_parser("orders")
+    od.add_argument("--all", action="store_true")
+    ro = sub.add_parser("resolve-order")
+    ro.add_argument("coid")
     sub.add_parser("paper-report")
     sub.add_parser("live-preflight")
     sub.add_parser("live-activate")
@@ -286,6 +332,7 @@ def main() -> int:
     return {
         "status": cmd_status, "kill": cmd_kill, "unkill": cmd_unkill, "risk-reset": cmd_risk_reset,
         "resolve-intent": cmd_resolve_intent, "paper-report": cmd_paper_report, "live-activate": cmd_live_activate,
+        "orders": cmd_orders, "resolve-order": cmd_resolve_order,
     }[a.cmd](a)
 
 

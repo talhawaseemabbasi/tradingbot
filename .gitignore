@@ -54,3 +54,4 @@ user_data/backups/
 # V4 encrypted off-device backup archives (never commit, even encrypted)
 user_data/exports/
 *.tmbk
+user_data/restore/

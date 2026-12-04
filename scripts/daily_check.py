@@ -43,8 +43,16 @@ def heartbeat(state: Path) -> tuple[float | None, list[str], bool]:
     return age, halts, (state / "KILL_SWITCH.json").exists()
 
 
+# By-design messages logged at CRITICAL on every start (counted and shown, but not treated as unexpected errors).
+EXPECTED_LOG_LINES = (
+    "process_block: config:shadow_only",   # the AI shadow bot is deliberately barred from trading
+    "raised exception CandidateRejected",  # champion/challenger gate rejected a retrained shadow model (by design)
+)
+EXPECTED_SEEN: dict[str, int] = {}
+
+
 def log_errors(since: datetime) -> dict[str, tuple[int, str]]:
-    """ERROR/CRITICAL lines in Freqtrade logs since `since` (log timestamps are UTC)."""
+    """Unexpected ERROR/CRITICAL lines in Freqtrade logs since `since` (log timestamps are UTC)."""
     out: dict[str, tuple[int, str]] = {}
     for log in sorted((ROOT / "user_data/logs").rglob("freqtrade.log")):
         n, last = 0, ""
@@ -59,8 +67,13 @@ def log_errors(since: datetime) -> dict[str, tuple[int, str]]:
                 ts = datetime.strptime(raw[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
             except ValueError:
                 continue
-            if ts >= since:
-                n, last = n + 1, raw
+            if ts < since:
+                continue
+            if any(e in raw for e in EXPECTED_LOG_LINES):
+                key = str(log.parent.relative_to(ROOT / "user_data/logs"))
+                EXPECTED_SEEN[key] = EXPECTED_SEEN.get(key, 0) + 1
+                continue
+            n, last = n + 1, raw
         if n:
             out[str(log.parent.relative_to(ROOT / "user_data/logs"))] = (n, last)
     return out
@@ -166,6 +179,8 @@ def main() -> int:
         line(True, "bot logs", "no ERROR/CRITICAL lines")
     for name, (n, last) in errs.items():
         line(False, f"log {name}", f"{n} ERROR/CRITICAL line(s); last: {last[:110]}")
+    for name, n in EXPECTED_SEEN.items():
+        print(f"  [info] log {name:24} {n} expected by-design line(s) (shadow_only block / rejected retrain candidates) not counted")
     print("Live trading lock")
     lock = live_lock()
     line(bool(lock["locked"]), "live trading", ("LOCKED (" + "; ".join(lock["evidence"]) + ")") if lock["locked"]

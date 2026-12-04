@@ -206,3 +206,12 @@ def test_notifier_is_outbound_only() -> None:
     assert "sendMessage" in src and "getUpdates" not in src and "setWebhook" not in src
     cfgs = [json.loads((ROOT / p).read_text()) for p in ("config.paper.json", "config.live.example.json")]
     assert all(not (c.get("telegram") or {}).get("enabled") for c in cfgs)  # Freqtrade's interactive bot stays off
+
+
+def test_telegram_token_is_redacted_even_inside_the_bot_url() -> None:
+    """V4 defect: a requests error message contains https://api.telegram.org/bot<token>/sendMessage."""
+    from trademind.redact import redact_text
+
+    tok = "123456789:AAHfakefakefakefakefakefakefakefake1234"
+    out = redact_text(f"Max retries exceeded with url: /bot{tok}/sendMessage (token {tok})")
+    assert tok not in out and "REDACTED" in out

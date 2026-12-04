@@ -1,0 +1,2014 @@
+{
+  "inputs": [
+    "reports/research_v2/gates.json",
+    "reports/research_v2/signal_study.json",
+    "reports/research_v2/feature_analysis.json",
+    "reports/research_v3/results.json",
+    "reports/research_v3/research_side.json",
+    "reports/research_v3/parity.json",
+    "reports/research_v3/diagnostics.json",
+    "reports/research_metrics.json",
+    "user_data/research_cache/v2",
+    "user_data/research_cache/v3/trades",
+    "reports/runs/v3_ft/*/results"
+  ],
+  "multiple_testing": {
+    "reported_family_size": 77,
+    "m_effective_in_holm": 61,
+    "untested_without_p": [
+      "A_trend@1d",
+      "A_trend@1d+gated",
+      "A_trend@4h",
+      "A_trend@4h+gated",
+      "B_mean_reversion@15m+gated",
+      "B_mean_reversion@1d",
+      "B_mean_reversion@1d+gated",
+      "B_mean_reversion@1h",
+      "B_mean_reversion@1h+gated",
+      "B_mean_reversion@4h",
+      "B_mean_reversion@4h+gated",
+      "C_breakout@1d",
+      "C_breakout@1d+gated",
+      "E_pullback@15m+gated",
+      "E_pullback@1d",
+      "E_pullback@1d+gated"
+    ],
+    "reproduction": {
+      "v3_holm_from_cached_p": {
+        "BO_V3@1h": {
+          "stored": 0.035996400359964,
+          "recomputed": 0.035996400359964,
+          "match": true
+        },
+        "BO_V3@4h": {
+          "stored": 0.030496950304969503,
+          "recomputed": 0.030496950304969503,
+          "match": true
+        },
+        "PORT_EQ_RISK": {
+          "stored": 0.16498350164983502,
+          "recomputed": 0.16498350164983502,
+          "match": true
+        },
+        "PORT_4H": {
+          "stored": 0.28617138286171384,
+          "recomputed": 0.28617138286171384,
+          "match": true
+        },
+        "PORT_V3": {
+          "stored": 0.0766923307669233,
+          "recomputed": 0.0766923307669233,
+          "match": true
+        },
+        "PORT_EQ_RISK_RELMOM": {
+          "stored": 0.5354464553544646,
+          "recomputed": 0.5354464553544646,
+          "match": true
+        }
+      },
+      "v2_gates_holm_reproduced": true
+    },
+    "bootstrap_resolution": {
+      "v2_n_boot": 2000,
+      "v2_p_floor": 0.0004997501249375312,
+      "v3_p_floor": 9.999000099990002e-05
+    },
+    "v1_expectancy_ci95": {
+      "lgbm": {
+        "point": -0.003146045905862581,
+        "lo": -0.004672300059003494,
+        "hi": -0.0015101371427859724
+      },
+      "rf": {
+        "point": -0.002655385258093343,
+        "lo": -0.00367001691063428,
+        "hi": -0.001339451974204383
+      },
+      "ema": {
+        "point": -0.004029733462440915,
+        "lo": -0.005734361399341145,
+        "hi": -0.0018176342372910237
+      }
+    },
+    "scenarios": [
+      {
+        "scenario": "S0_registered",
+        "description": "as registered: V2 recorded p-values + V3 raw_p_used; 16 untested (p=None) excluded by holm()",
+        "m_effective": 61,
+        "holm_p": {
+          "BO_V3@1h": 0.035996400359964,
+          "BO_V3@4h": 0.030496950304969503,
+          "PORT_EQ_RISK": 0.16498350164983502,
+          "PORT_4H": 0.28617138286171384,
+          "PORT_V3": 0.0766923307669233,
+          "PORT_EQ_RISK_RELMOM": 0.5354464553544646
+        },
+        "BO_V3@4h_below_0.05": true
+      },
+      {
+        "scenario": "S1_untested_as_p1",
+        "description": "the 16 V2 candidates without a p-value counted as tested with p=1 (m=77, the reported family size)",
+        "m_effective": 77,
+        "holm_p": {
+          "BO_V3@1h": 0.04559544045595441,
+          "BO_V3@4h": 0.0384961503849615,
+          "PORT_EQ_RISK": 0.212978702129787,
+          "PORT_4H": 0.37096290370962903,
+          "PORT_V3": 0.0974902509749025,
+          "PORT_EQ_RISK_RELMOM": 0.7034296570342966
+        },
+        "BO_V3@4h_below_0.05": true
+      },
+      {
+        "scenario": "S2_plus_V1_ml",
+        "description": "S0 + V1 FreqAI lgbm and rf (p=1: their expectancy CIs lie wholly below 0)",
+        "m_effective": 63,
+        "holm_p": {
+          "BO_V3@1h": 0.037196280371962806,
+          "BO_V3@4h": 0.0314968503149685,
+          "PORT_EQ_RISK": 0.17098290170982902,
+          "PORT_4H": 0.2967703229677032,
+          "PORT_V3": 0.07929207079292071,
+          "PORT_EQ_RISK_RELMOM": 0.5564443555644436
+        },
+        "BO_V3@4h_below_0.05": true
+      },
+      {
+        "scenario": "S3_untested_p1_plus_V1_ml",
+        "description": "S1 + V1 lgbm and rf (m=79)",
+        "m_effective": 79,
+        "holm_p": {
+          "BO_V3@1h": 0.046795320467953205,
+          "BO_V3@4h": 0.0394960503949605,
+          "PORT_EQ_RISK": 0.218978102189781,
+          "PORT_4H": 0.3815618438156184,
+          "PORT_V3": 0.10008999100089991,
+          "PORT_EQ_RISK_RELMOM": 0.7244275572442755
+        },
+        "BO_V3@4h_below_0.05": true
+      },
+      {
+        "scenario": "S4_plus_V1_ema_and_v2_baseline",
+        "description": "S3 + V1 EMA rule (p=1) + V2 EMA_BASELINE_v1rule@15m (stored p 1.0) (m=81)",
+        "m_effective": 81,
+        "holm_p": {
+          "BO_V3@1h": 0.047995200479952004,
+          "BO_V3@4h": 0.040495950404959506,
+          "PORT_EQ_RISK": 0.22497750224977503,
+          "PORT_4H": 0.3921607839216078,
+          "PORT_V3": 0.10268973102689731,
+          "PORT_EQ_RISK_RELMOM": 0.7454254574542546
+        },
+        "BO_V3@4h_below_0.05": true
+      },
+      {
+        "scenario": "S5_plus_signal_study",
+        "description": "S4 + the 32 V2 ML signal-study IC tests with their stored p-values (m=113)",
+        "m_effective": 113,
+        "holm_p": {
+          "BO_V3@1h": 0.065993400659934,
+          "BO_V3@4h": 0.0554944505549445,
+          "PORT_EQ_RISK": 0.305969403059694,
+          "PORT_4H": 0.52994700529947,
+          "PORT_V3": 0.14038596140385962,
+          "PORT_EQ_RISK_RELMOM": 0.9974002599740026
+        },
+        "BO_V3@4h_below_0.05": false
+      },
+      {
+        "scenario": "S6_bonferroni_all_trials",
+        "description": "upper bound: every one of the 301 DSR trials treated as a separate hypothesis (Bonferroni)",
+        "m_effective": 301,
+        "holm_p": {
+          "BO_V3@4h": 0.1504849515048495
+        },
+        "BO_V3@4h_below_0.05": false
+      }
+    ],
+    "bo_v3_4h_monte_carlo": {
+      "raw_p": 0.0004999500049995,
+      "n_boot": 10000,
+      "p_floor": 9.999000099990002e-05,
+      "null_exceedances": 4,
+      "p_95ci_monte_carlo": [
+        0.00020897605042175988,
+        0.0011237269138742244
+      ],
+      "holm_p_95ci_at_m_effective": [
+        0.012747539075727352,
+        0.06854734174632769
+      ],
+      "holm_p_95ci_at_m77": [
+        0.01609115588247551,
+        0.08652697236831527
+      ],
+      "note": "Monte Carlo resolution of the registered bootstrap p only (exceedance count ~ Binomial); the registered value stands."
+    }
+  },
+  "dsr": {
+    "registered": "263 (V2) + 32 (V3 grid) + 6 (V3 candidates) = 301",
+    "counts": {
+      "v2_config_stats_files": 192,
+      "v2_candidates": 71,
+      "v3_grid_configs": 32,
+      "in_dispersion_ge_30_trades": 215
+    },
+    "count_check": true,
+    "candidates": {
+      "BO_V3@1h": {
+        "sr": 0.15202724914620583,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 5.1720535142451616e-27,
+        "reproduces_stored": true
+      },
+      "BO_V3@4h": {
+        "sr": 0.27189222571446064,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 2.874513216332515e-06,
+        "reproduces_stored": true
+      },
+      "PORT_EQ_RISK": {
+        "sr": 0.1515021904981181,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 5.057884914520408e-31,
+        "reproduces_stored": true
+      },
+      "PORT_4H": {
+        "sr": 0.18664729777480765,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 1.5927288670810386e-14,
+        "reproduces_stored": true
+      },
+      "PORT_V3": {
+        "sr": 0.14666759956313913,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 3.443820383160975e-27,
+        "reproduces_stored": true
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "sr": 0.13045629825159216,
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 3.503065879756211e-21,
+        "reproduces_stored": true
+      }
+    },
+    "bo_v3_4h_sensitivity": {
+      "N=301 (registered)": {
+        "sr0": 0.5284662394172646,
+        "dsr_prob": 2.874513216332515e-06
+      },
+      "+EMA baseline (N=302, Sharpe added)": {
+        "sr0": 0.5349071821908233,
+        "dsr_prob": 1.6655540218843648e-06
+      },
+      "+V1 lgbm/rf/ema (N=304)": {
+        "sr0": 0.5290348158282299,
+        "dsr_prob": 2.7406940254719093e-06
+      },
+      "+signal study 32 (N=333)": {
+        "sr0": 0.534234461907011,
+        "dsr_prob": 1.7642741795598219e-06
+      },
+      "N=1000": {
+        "sr0": 0.59388690124684,
+        "dsr_prob": 6.28368999481713e-09
+      }
+    },
+    "bo_v3_4h_max_trials_for_dsr_pass": 3,
+    "bo_v3_4h_max_trials_for_sr_above_sr0": 8
+  },
+  "attempts_inventory": [
+    {
+      "attempt": "V2 strategy candidates",
+      "n": 71,
+      "holm": "yes (55 with p; 16 without p are dropped by holm())",
+      "dsr_n": "yes",
+      "verdict": "correct (see m discrepancy)"
+    },
+    {
+      "attempt": "V2 grid configurations (walk-forward inputs)",
+      "n": 192,
+      "holm": "no",
+      "dsr_n": "yes",
+      "verdict": "correct: configs are components of candidate procedures, not separate hypotheses; selection is penalised by DSR"
+    },
+    {
+      "attempt": "V3 grid configurations",
+      "n": 32,
+      "holm": "no",
+      "dsr_n": "yes",
+      "verdict": "correct"
+    },
+    {
+      "attempt": "V3 candidates (research + Freqtrade path)",
+      "n": 6,
+      "holm": "yes (raw p = max of both engines)",
+      "dsr_n": "yes",
+      "verdict": "correct; the Freqtrade path is the same hypothesis, combined conservatively"
+    },
+    {
+      "attempt": "V3 diagnostics parameter_sensitivity",
+      "n": 24,
+      "holm": "no",
+      "dsr_n": "already (24/24 are V2 config_stats)",
+      "verdict": "correct: re-reads of existing V2 trials, nothing new evaluated"
+    },
+    {
+      "attempt": "V2 EMA_BASELINE_v1rule@15m (benchmark)",
+      "n": 1,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "benchmark, not a candidate; adding it changes nothing material (sensitivity S4 / DSR +1)"
+    },
+    {
+      "attempt": "V2 ML signal study (IC tests)",
+      "n": 32,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "predictability study, not a trading procedure; arguably part of the research history -> sensitivity S5"
+    },
+    {
+      "attempt": "V2 feature ablation (meta-labelling diagnostics)",
+      "n": 9,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "diagnostic only (feature_analysis.json note); no configuration became a candidate"
+    },
+    {
+      "attempt": "V1 FreqAI lgbm / rf, V1 EMA rule (+ random, buy-and-hold baselines, stress/diag variants)",
+      "n": 3,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "separate V1 protocol on overlapping development data (2022-01..2025-06); all clearly negative. Under the 'never reset the multiple-testing history' rule they belong in the cumulative family -> sensitivities S2-S5 (no status changes)"
+    },
+    {
+      "attempt": "Superseded recomputations (gates_before_fix7, results_before_fix8)",
+      "n": 2,
+      "holm": "n/a",
+      "dsr_n": "n/a",
+      "verdict": "same hypotheses recomputed after logged defect fixes; not new tests"
+    },
+    {
+      "attempt": "Execution parity runs (ft_prefix / ft_A / ft_B) and V3 Freqtrade evaluations",
+      "n": 3,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "implementation checks of fixed candidates; no selection"
+    },
+    {
+      "attempt": "Smoke / lookahead / recursive / truncation backtests (2024 windows), experiment smoke, V4 equivalence runs",
+      "n": null,
+      "holm": "no",
+      "dsr_n": "no",
+      "verdict": "engineering checks of fixed code; no selection"
+    }
+  ],
+  "parity": {
+    "BO_V3@1h": {
+      "reported": {
+        "research_trades": 533,
+        "freqtrade_trades": 514,
+        "matched_within_one_bar": 504,
+        "matched_share": 0.9455909943714822,
+        "mean_ratio": 1.067446982641351,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 504,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 504,
+        "matched_share_of_research": 0.9455909943714822,
+        "research_only": 29,
+        "ft_only": 10,
+        "ft_only_share_of_ft": 0.019455252918287938
+      },
+      "means": {
+        "research_all": 0.006053275498543504,
+        "research_matched": 0.006407611064599851,
+        "ft_matched": 0.006662307548317744,
+        "ft_all": 0.006461550666017083,
+        "research_only": -0.00010483227015992805,
+        "ft_only": -0.00365659620193624
+      },
+      "ratio": 1.067446982641351,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": 0.05853617039925,
+        "matched_trade_return_difference": 0.04207581230677108,
+        "add_ft_only_trades": -0.03316500006466995
+      },
+      "matched_split": {
+        "same_member_n": 504,
+        "cross_member_n": 0,
+        "same_member_mean_bp": 2.546964837178928,
+        "cross_member_mean_bp": null,
+        "same_member_effect_on_ratio": 0.04207581230677111,
+        "cross_member_effect_on_ratio": 0.0
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 2.546964837178928,
+        "median_bp": 4.8541736794351085,
+        "share_abs_lt_1bp": 0.4503968253968254,
+        "trailing_exit_n": 85,
+        "trailing_exit_mean_bp": -1.2480000750401137e-08,
+        "other_exits_mean_bp": 3.0636522171813354,
+        "by_research_reason": {
+          "signal": {
+            "n": 162,
+            "mean_bp": -1.0562268683249154e-08
+          },
+          "stop": {
+            "n": 275,
+            "mean_bp": 4.959640359991853
+          },
+          "time": {
+            "n": 67,
+            "mean_bp": -1.1974749156491435
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.007898480470858518,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 74,
+          "signal(trailing)": 85,
+          "time": 3
+        },
+        "stop": {
+          "stop": 275
+        },
+        "time": {
+          "time": 67
+        }
+      },
+      "by_tf": {
+        "1h": {
+          "research_n": 533,
+          "research_mean": 0.006053275498543504,
+          "ft_n": 514,
+          "ft_mean": 0.006461550666017083,
+          "research_only_n": 29,
+          "ft_only_n": 10
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.006461550666017083,
+      "ratio_at_research_tf_mix": 1.067446982641351,
+      "mix_effect_on_ratio": 0.0,
+      "ratio_on_sized_r": 1.0438967405211623,
+      "research_only_attribution": {
+        "FT consecutive-loss cooldown (reconstructed)": {
+          "n": 18,
+          "mean_ret_net": -0.00196717111993932,
+          "by_tf": {
+            "1h": 18
+          }
+        },
+        "other (daily-loss limit / risk-engine / signal timing)": {
+          "n": 11,
+          "mean_ret_net": 0.0029426313022063496,
+          "by_tf": {
+            "1h": 11
+          }
+        }
+      },
+      "ft_only_attribution": {
+        "never offered: the member's standalone run was still in an earlier trade on this pair that Freqtrade did not take (blocked in the portfolio or by the risk engine), so Freqtrade took the later signal": {
+          "n": 10,
+          "mean_ret_net": -0.00365659620193624,
+          "by_tf": {
+            "1h": 10
+          }
+        }
+      },
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 82
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.06744698264135107,
+        "matched_share": 0.9455909943714822,
+        "flag": true,
+        "reasons": [
+          "matched 0.946 < 0.95"
+        ]
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": true,
+        "two_sided_0.10_and_0.95": false,
+        "status": "FAIL"
+      }
+    },
+    "BO_V3@4h": {
+      "reported": {
+        "research_trades": 143,
+        "freqtrade_trades": 143,
+        "matched_within_one_bar": 143,
+        "matched_share": 1.0,
+        "mean_ratio": 1.0076924056840573,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 143,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 143,
+        "matched_share_of_research": 1.0,
+        "research_only": 0,
+        "ft_only": 0,
+        "ft_only_share_of_ft": 0.0
+      },
+      "means": {
+        "research_all": 0.02669381955679124,
+        "research_matched": 0.02669381955679124,
+        "ft_matched": 0.026899159246079097,
+        "ft_all": 0.026899159246079097,
+        "research_only": null,
+        "ft_only": null
+      },
+      "ratio": 1.0076924056840573,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": 0.0,
+        "matched_trade_return_difference": 0.0076924056840572035,
+        "add_ft_only_trades": 0.0
+      },
+      "matched_split": {
+        "same_member_n": 143,
+        "cross_member_n": 0,
+        "same_member_mean_bp": 2.053396892878622,
+        "cross_member_mean_bp": null,
+        "same_member_effect_on_ratio": 0.00769240568405735,
+        "cross_member_effect_on_ratio": 0.0
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 2.053396892878622,
+        "median_bp": 1.6302366574738603e-07,
+        "share_abs_lt_1bp": 0.5734265734265734,
+        "trailing_exit_n": 2,
+        "trailing_exit_mean_bp": 1.2660792553242928e-08,
+        "other_exits_mean_bp": 2.0825230897611444,
+        "by_research_reason": {
+          "signal": {
+            "n": 72,
+            "mean_bp": -2.135500729730339e-08
+          },
+          "stop": {
+            "n": 61,
+            "mean_bp": 4.813700936906579
+          },
+          "time": {
+            "n": 10,
+            "mean_bp": 6.790214224228208e-09
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.004488071615876832,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 70,
+          "signal(trailing)": 2
+        },
+        "stop": {
+          "stop": 61
+        },
+        "time": {
+          "time": 10
+        }
+      },
+      "by_tf": {
+        "4h": {
+          "research_n": 143,
+          "research_mean": 0.02669381955679124,
+          "ft_n": 143,
+          "ft_mean": 0.026899159246079097,
+          "research_only_n": 0,
+          "ft_only_n": 0
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.026899159246079097,
+      "ratio_at_research_tf_mix": 1.0076924056840573,
+      "mix_effect_on_ratio": 0.0,
+      "ratio_on_sized_r": 1.005973053519265,
+      "research_only_attribution": {},
+      "ft_only_attribution": {},
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 16
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.0076924056840572685,
+        "matched_share": 1.0,
+        "flag": false,
+        "reasons": []
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": true,
+        "two_sided_0.10_and_0.95": true,
+        "status": "INCONCLUSIVE"
+      }
+    },
+    "PORT_EQ_RISK": {
+      "reported": {
+        "research_trades": 587,
+        "freqtrade_trades": 567,
+        "matched_within_one_bar": 548,
+        "matched_share": 0.9335604770017035,
+        "mean_ratio": 0.9750950595892621,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 548,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 547,
+        "matched_share_of_research": 0.9318568994889267,
+        "research_only": 40,
+        "ft_only": 20,
+        "ft_only_share_of_ft": 0.03527336860670194
+      },
+      "means": {
+        "research_all": 0.007465336983406199,
+        "research_matched": 0.006816115985831463,
+        "ft_matched": 0.00813051242925194,
+        "ft_all": 0.00727941321068839,
+        "research_only": 0.016343434125240718,
+        "ft_only": -0.015998150417024723
+      },
+      "ratio": 0.9750950595892621,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": -0.08696472764964416,
+        "matched_trade_return_difference": 0.17606659235103414,
+        "add_ft_only_trades": -0.11400680511212787
+      },
+      "matched_split": {
+        "same_member_n": 532,
+        "cross_member_n": 15,
+        "same_member_mean_bp": 2.014493758604074,
+        "cross_member_mean_bp": 407.8691910621764,
+        "same_member_effect_on_ratio": 0.026244651832397697,
+        "cross_member_effect_on_ratio": 0.1498219405186364
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 13.143964434204776,
+        "median_bp": 2.2419931362815948e-07,
+        "share_abs_lt_1bp": 0.5228519195612431,
+        "trailing_exit_n": 0,
+        "trailing_exit_mean_bp": null,
+        "other_exits_mean_bp": 13.143964434204776,
+        "by_research_reason": {
+          "signal": {
+            "n": 184,
+            "mean_bp": 5.982184240418716e-09
+          },
+          "stop": {
+            "n": 249,
+            "mean_bp": 21.8825445545341
+          },
+          "time": {
+            "n": 114,
+            "mean_bp": 15.271885529213161
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.007037300194800977,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 177,
+          "time": 7
+        },
+        "stop": {
+          "signal": 4,
+          "stop": 245
+        },
+        "time": {
+          "signal": 4,
+          "stop": 3,
+          "time": 107
+        }
+      },
+      "by_tf": {
+        "1h": {
+          "research_n": 460,
+          "research_mean": 0.006997654350761903,
+          "ft_n": 434,
+          "ft_mean": 0.0057951220410633756,
+          "research_only_n": 27,
+          "ft_only_n": 7
+        },
+        "4h": {
+          "research_n": 127,
+          "research_mean": 0.009159305574086327,
+          "ft_n": 133,
+          "ft_mean": 0.012122889658938433,
+          "research_only_n": 13,
+          "ft_only_n": 13
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.007164162053789325,
+      "ratio_at_research_tf_mix": 0.9596568875207752,
+      "mix_effect_on_ratio": 0.015438172068486963,
+      "ratio_on_sized_r": 0.9051828565204474,
+      "research_only_attribution": {
+        "FT already in a position on this pair": {
+          "n": 25,
+          "mean_ret_net": 0.03297425583832573,
+          "by_tf": {
+            "1h": 14,
+            "4h": 11
+          }
+        },
+        "FT consecutive-loss cooldown (reconstructed)": {
+          "n": 7,
+          "mean_ret_net": -0.01730938448120678,
+          "by_tf": {
+            "1h": 6,
+            "4h": 1
+          }
+        },
+        "other (daily-loss limit / risk-engine / signal timing)": {
+          "n": 8,
+          "mean_ret_net": -0.006181667447508393,
+          "by_tf": {
+            "1h": 7,
+            "4h": 1
+          }
+        }
+      },
+      "ft_only_attribution": {
+        "never offered: the member's standalone run was still in an earlier trade on this pair that Freqtrade did not take (blocked in the portfolio or by the risk engine), so Freqtrade took the later signal": {
+          "n": 17,
+          "mean_ret_net": -0.013411357291349006,
+          "by_tf": {
+            "4h": 11,
+            "1h": 6
+          }
+        },
+        "offered by a member; research portfolio skipped it (pair occupied)": {
+          "n": 3,
+          "mean_ret_net": -0.030656644795853786,
+          "by_tf": {
+            "4h": 2,
+            "1h": 1
+          }
+        }
+      },
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 81
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.024904940410737875,
+        "matched_share": 0.9335604770017035,
+        "flag": true,
+        "reasons": [
+          "matched 0.934 < 0.95"
+        ]
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": true,
+        "two_sided_0.10_and_0.95": false,
+        "status": "FAIL"
+      }
+    },
+    "PORT_4H": {
+      "reported": {
+        "research_trades": 286,
+        "freqtrade_trades": 274,
+        "matched_within_one_bar": 263,
+        "matched_share": 0.9195804195804196,
+        "mean_ratio": 1.1383103406997193,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 263,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 263,
+        "matched_share_of_research": 0.9195804195804196,
+        "research_only": 23,
+        "ft_only": 11,
+        "ft_only_share_of_ft": 0.040145985401459854
+      },
+      "means": {
+        "research_all": 0.011980471977664262,
+        "research_matched": 0.009102935975687251,
+        "ft_matched": 0.010436627718666873,
+        "ft_all": 0.013637495138638444,
+        "research_only": 0.04488447060896661,
+        "ft_only": 0.09016732527068597
+      },
+      "ratio": 1.1383103406997193,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": -0.24018552919632313,
+        "matched_trade_return_difference": 0.11132213701313973,
+        "add_ft_only_trades": 0.2671737328829026
+      },
+      "matched_split": {
+        "same_member_n": 259,
+        "cross_member_n": 4,
+        "same_member_mean_bp": 1.1089683319695023,
+        "cross_member_mean_bp": 805.0966215140783,
+        "same_member_effect_on_ratio": 0.009115683384565447,
+        "cross_member_effect_on_ratio": 0.10220645362857454
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 13.336917429796252,
+        "median_bp": 1.192285159490325e-07,
+        "share_abs_lt_1bp": 0.7566539923954373,
+        "trailing_exit_n": 0,
+        "trailing_exit_mean_bp": null,
+        "other_exits_mean_bp": 13.336917429796252,
+        "by_research_reason": {
+          "signal": {
+            "n": 125,
+            "mean_bp": 4.555896825162581e-08
+          },
+          "stop": {
+            "n": 61,
+            "mean_bp": 12.845407719469037
+          },
+          "time": {
+            "n": 77,
+            "mean_bp": 35.37713516173938
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.007037300194800977,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 116,
+          "time": 9
+        },
+        "stop": {
+          "signal": 1,
+          "stop": 60
+        },
+        "time": {
+          "signal": 2,
+          "time": 75
+        }
+      },
+      "by_tf": {
+        "4h": {
+          "research_n": 286,
+          "research_mean": 0.011980471977664262,
+          "ft_n": 274,
+          "ft_mean": 0.013637495138638444,
+          "research_only_n": 23,
+          "ft_only_n": 11
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.013637495138638444,
+      "ratio_at_research_tf_mix": 1.1383103406997193,
+      "mix_effect_on_ratio": 0.0,
+      "ratio_on_sized_r": 1.0343985554153488,
+      "research_only_attribution": {
+        "FT already in a position on this pair": {
+          "n": 22,
+          "mean_ret_net": 0.046651198073474065,
+          "by_tf": {
+            "4h": 22
+          }
+        },
+        "FT consecutive-loss cooldown (reconstructed)": {
+          "n": 1,
+          "mean_ret_net": 0.006016466389802577,
+          "by_tf": {
+            "4h": 1
+          }
+        }
+      },
+      "ft_only_attribution": {
+        "never offered: the member's standalone run was still in an earlier trade on this pair that Freqtrade did not take (blocked in the portfolio or by the risk engine), so Freqtrade took the later signal": {
+          "n": 10,
+          "mean_ret_net": 0.10480405361950444,
+          "by_tf": {
+            "4h": 10
+          }
+        },
+        "offered by a member; research portfolio skipped it (pair occupied)": {
+          "n": 1,
+          "mean_ret_net": -0.05619995821749886,
+          "by_tf": {
+            "4h": 1
+          }
+        }
+      },
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 29
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.13831034069971926,
+        "matched_share": 0.9195804195804196,
+        "flag": true,
+        "reasons": [
+          "|ratio-1|=0.138 > 0.10",
+          "matched 0.920 < 0.95"
+        ]
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": true,
+        "two_sided_0.10_and_0.95": false,
+        "status": "FAIL"
+      }
+    },
+    "PORT_V3": {
+      "reported": {
+        "research_trades": 529,
+        "freqtrade_trades": 501,
+        "matched_within_one_bar": 487,
+        "matched_share": 0.9206049149338374,
+        "mean_ratio": 1.391640185085067,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 487,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 485,
+        "matched_share_of_research": 0.9168241965973535,
+        "research_only": 44,
+        "ft_only": 16,
+        "ft_only_share_of_ft": 0.031936127744510975
+      },
+      "means": {
+        "research_all": 0.006057816119223775,
+        "research_matched": 0.0069203861185759994,
+        "ft_matched": 0.0074503460566338305,
+        "ft_all": 0.008430300345367877,
+        "research_only": -0.003450057737272343,
+        "ft_only": 0.03813516472261866
+      },
+      "ratio": 1.391640185085067,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": 0.14238959756717595,
+        "matched_trade_return_difference": 0.08748366203722573,
+        "add_ft_only_trades": 0.1617669254806654
+      },
+      "matched_split": {
+        "same_member_n": 480,
+        "cross_member_n": 5,
+        "same_member_mean_bp": 2.4753385805112242,
+        "cross_member_mean_bp": 276.4286361870189,
+        "same_member_effect_on_ratio": 0.040440640287821655,
+        "cross_member_effect_on_ratio": 0.04704302174940413
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 5.2995993805783135,
+        "median_bp": 4.825327491165127,
+        "share_abs_lt_1bp": 0.4577319587628866,
+        "trailing_exit_n": 76,
+        "trailing_exit_mean_bp": -3.848497633912066e-09,
+        "other_exits_mean_bp": 6.284366014359335,
+        "by_research_reason": {
+          "signal": {
+            "n": 166,
+            "mean_bp": 4.014777837361671
+          },
+          "stop": {
+            "n": 259,
+            "mean_bp": 3.0512061677480418
+          },
+          "time": {
+            "n": 60,
+            "mean_bp": 18.559836352195035
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.00793150701698317,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 86,
+          "signal(trailing)": 76,
+          "time": 4
+        },
+        "stop": {
+          "stop": 259
+        },
+        "time": {
+          "time": 60
+        }
+      },
+      "by_tf": {
+        "1h": {
+          "research_n": 495,
+          "research_mean": 0.004313015890047053,
+          "ft_n": 456,
+          "ft_mean": 0.004896747356039343,
+          "research_only_n": 42,
+          "ft_only_n": 8
+        },
+        "4h": {
+          "research_n": 34,
+          "research_mean": 0.031460054749884864,
+          "ft_n": 45,
+          "ft_mean": 0.04423697063723036,
+          "research_only_n": 2,
+          "ft_only_n": 8
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.007425230515889049,
+      "ratio_at_research_tf_mix": 1.2257272868230424,
+      "mix_effect_on_ratio": 0.16591289826202474,
+      "ratio_on_sized_r": 1.2162896992577497,
+      "research_only_attribution": {
+        "FT already in a position on this pair": {
+          "n": 21,
+          "mean_ret_net": -0.014463290348059297,
+          "by_tf": {
+            "1h": 21
+          }
+        },
+        "FT consecutive-loss cooldown (reconstructed)": {
+          "n": 17,
+          "mean_ret_net": 0.0013760349748925163,
+          "by_tf": {
+            "1h": 15,
+            "4h": 2
+          }
+        },
+        "other (daily-loss limit / risk-engine / signal timing)": {
+          "n": 6,
+          "mean_ret_net": 0.02142232704934823,
+          "by_tf": {
+            "1h": 6
+          }
+        }
+      },
+      "ft_only_attribution": {
+        "never offered: the member's standalone run was still in an earlier trade on this pair that Freqtrade did not take (blocked in the portfolio or by the risk engine), so Freqtrade took the later signal": {
+          "n": 12,
+          "mean_ret_net": 0.018755974135652782,
+          "by_tf": {
+            "4h": 6,
+            "1h": 6
+          }
+        },
+        "offered by a member; research portfolio skipped it (other)": {
+          "n": 1,
+          "mean_ret_net": 0.2128806793460817,
+          "by_tf": {
+            "4h": 1
+          }
+        },
+        "offered by a member; research portfolio skipped it (pair occupied)": {
+          "n": 3,
+          "mean_ret_net": 0.057403422195994445,
+          "by_tf": {
+            "1h": 2,
+            "4h": 1
+          }
+        }
+      },
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 80
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.39164018508506704,
+        "matched_share": 0.9206049149338374,
+        "flag": true,
+        "reasons": [
+          "|ratio-1|=0.392 > 0.10",
+          "matched 0.921 < 0.95"
+        ]
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": false,
+        "two_sided_0.10_and_0.95": false,
+        "status": "FAIL"
+      }
+    },
+    "PORT_EQ_RISK_RELMOM": {
+      "reported": {
+        "research_trades": 397,
+        "freqtrade_trades": 432,
+        "matched_within_one_bar": 362,
+        "matched_share": 0.9118387909319899,
+        "mean_ratio": 1.1160537107513997,
+        "passed": true
+      },
+      "reproduced": {
+        "ft_mean_matches": true,
+        "research_mean_matches": true,
+        "any_match_count": 362,
+        "any_match_matches": true,
+        "ft_expectancy_r_matches": true
+      },
+      "one_to_one": {
+        "matched": 362,
+        "matched_share_of_research": 0.9118387909319899,
+        "research_only": 35,
+        "ft_only": 70,
+        "ft_only_share_of_ft": 0.16203703703703703
+      },
+      "means": {
+        "research_all": 0.00616445390318131,
+        "research_matched": 0.006367376691993576,
+        "ft_matched": 0.008085176383996454,
+        "ft_all": 0.006879861653401451,
+        "research_only": 0.004065652487465878,
+        "ft_only": 0.0006466626180387287
+      },
+      "ratio": 1.1160537107513997,
+      "decomposition_of_ratio_minus_1": {
+        "drop_research_only_trades": 0.03291821011226036,
+        "matched_trade_return_difference": 0.2786621035670925,
+        "add_ft_only_trades": -0.1955266029279531
+      },
+      "matched_split": {
+        "same_member_n": 351,
+        "cross_member_n": 11,
+        "same_member_mean_bp": 2.1928952434210647,
+        "cross_member_mean_bp": 495.33896860087447,
+        "same_member_effect_on_ratio": 0.03449227358140774,
+        "cross_member_effect_on_ratio": 0.24416982998568454
+      },
+      "research_trades_found_in_member_lists": 1.0,
+      "matched_paired_diff": {
+        "mean_bp": 17.177996920028765,
+        "median_bp": 2.0177192382175857e-07,
+        "share_abs_lt_1bp": 0.5359116022099447,
+        "trailing_exit_n": 0,
+        "trailing_exit_mean_bp": null,
+        "other_exits_mean_bp": 17.177996920028765,
+        "by_research_reason": {
+          "signal": {
+            "n": 127,
+            "mean_bp": -9.617067697329395
+          },
+          "stop": {
+            "n": 162,
+            "mean_bp": 31.23392841210669
+          },
+          "time": {
+            "n": 73,
+            "mean_bp": 32.601453148629616
+          }
+        }
+      },
+      "matched_stop_distance_diff_bp_median": -0.007558172263749663,
+      "exit_reason_crosstab_matched": {
+        "signal": {
+          "signal": 123,
+          "time": 4
+        },
+        "stop": {
+          "signal": 3,
+          "stop": 158,
+          "time": 1
+        },
+        "time": {
+          "signal": 3,
+          "stop": 1,
+          "time": 69
+        }
+      },
+      "by_tf": {
+        "1h": {
+          "research_n": 298,
+          "research_mean": 0.004214804352284502,
+          "ft_n": 326,
+          "ft_mean": 0.006202789471798473,
+          "research_only_n": 18,
+          "ft_only_n": 49
+        },
+        "4h": {
+          "research_n": 99,
+          "research_mean": 0.012033095985678775,
+          "ft_n": 106,
+          "ft_mean": 0.008962177985501174,
+          "research_only_n": 17,
+          "ft_only_n": 21
+        }
+      },
+      "ft_mean_at_research_tf_mix": 0.006890898950026602,
+      "ratio_at_research_tf_mix": 1.1178441851062253,
+      "mix_effect_on_ratio": -0.001790474354825624,
+      "ratio_on_sized_r": 1.1573459988359796,
+      "research_only_attribution": {
+        "FT already in a position on this pair": {
+          "n": 24,
+          "mean_ret_net": 0.012827137478725067,
+          "by_tf": {
+            "4h": 14,
+            "1h": 10
+          }
+        },
+        "FT consecutive-loss cooldown (reconstructed)": {
+          "n": 5,
+          "mean_ret_net": -0.019518950646461208,
+          "by_tf": {
+            "1h": 3,
+            "4h": 2
+          }
+        },
+        "other (daily-loss limit / risk-engine / signal timing)": {
+          "n": 6,
+          "mean_ret_net": -0.01132645153263164,
+          "by_tf": {
+            "1h": 5,
+            "4h": 1
+          }
+        }
+      },
+      "ft_only_attribution": {
+        "never offered: the member's standalone run was still in an earlier trade on this pair that Freqtrade did not take (blocked in the portfolio or by the risk engine), so Freqtrade took the later signal": {
+          "n": 50,
+          "mean_ret_net": 0.003027130346326322,
+          "by_tf": {
+            "1h": 37,
+            "4h": 13
+          }
+        },
+        "offered by a member; research portfolio skipped it (other)": {
+          "n": 8,
+          "mean_ret_net": 0.018616039250286633,
+          "by_tf": {
+            "1h": 8
+          }
+        },
+        "offered by a member; research portfolio skipped it (pair occupied)": {
+          "n": 12,
+          "mean_ret_net": -0.02125153733799151,
+          "by_tf": {
+            "4h": 8,
+            "1h": 4
+          }
+        }
+      },
+      "ft_constraints": {
+        "max_open_trades": 2,
+        "consecutive_loss_limit": 3,
+        "cooldown_minutes": 1440,
+        "daily_loss_limit_frac": 0.02,
+        "reconstructed_cooldowns": 59
+      },
+      "research_constraints": "portfolio: earliest entry first, ties by member priority, one position per pair, <= 2 open, open risk <= 1% (engine_v3.combine_portfolio); no consecutive-loss cooldown or daily-loss limit",
+      "material": {
+        "ratio_dev": 0.1160537107513997,
+        "matched_share": 0.9118387909319899,
+        "flag": true,
+        "reasons": [
+          "|ratio-1|=0.116 > 0.10",
+          "matched 0.912 < 0.95"
+        ]
+      },
+      "threshold_view": {
+        "current_one_sided_pass": true,
+        "two_sided_0.30_and_0.80": true,
+        "two_sided_0.10_and_0.95": false,
+        "status": "FAIL"
+      }
+    }
+  },
+  "dominance": {
+    "v3_research_r": {
+      "BO_V3@1h": {
+        "n": 533,
+        "net": 1.0047283878954598,
+        "expectancy": 0.0018850438797288177,
+        "profit_factor": 1.6174127138269987,
+        "top1_share_of_net": 0.09062901258670081,
+        "top5_share_of_net": 0.3336813369993217,
+        "top10_share_of_net": 0.5661083501296426,
+        "expectancy_ex_top5": 0.0012679342350403963,
+        "profit_factor_ex_top5": 1.4113936139968264,
+        "net_ex_top5": 0.6694692761013292,
+        "expectancy_ex_top10": 0.0008335435141406225,
+        "profit_factor_ex_top10": 1.2678902210533314,
+        "net_ex_top10": 0.43594325789554556
+      },
+      "BO_V3@4h": {
+        "n": 143,
+        "net": 0.6438398172206488,
+        "expectancy": 0.004502376344200341,
+        "profit_factor": 2.7686589039458402,
+        "top1_share_of_net": 0.14606881250296339,
+        "top5_share_of_net": 0.5372829339337587,
+        "top10_share_of_net": 0.8233337719512355,
+        "expectancy_ex_top5": 0.0021588092118910406,
+        "profit_factor_ex_top5": 1.8183886589057534,
+        "net_ex_top5": 0.2979156712409636,
+        "expectancy_ex_top10": 0.0008552236990675029,
+        "profit_factor_ex_top10": 1.3124622972649733,
+        "net_ex_top10": 0.11374475197597789
+      },
+      "PORT_EQ_RISK": {
+        "n": 587,
+        "net": 1.052391292672877,
+        "expectancy": 0.001792830140839654,
+        "profit_factor": 1.6541772573008118,
+        "top1_share_of_net": 0.08502951515598377,
+        "top5_share_of_net": 0.32772959647725763,
+        "top10_share_of_net": 0.5550327299421882,
+        "expectancy_ex_top5": 0.001215621166647792,
+        "profit_factor_ex_top5": 1.4397840087410174,
+        "net_ex_top5": 0.707491518989015,
+        "expectancy_ex_top10": 0.0008115765693817352,
+        "profit_factor_ex_top10": 1.2910874683150486,
+        "net_ex_top10": 0.4682796805332612
+      },
+      "PORT_4H": {
+        "n": 286,
+        "net": 0.4525677036692636,
+        "expectancy": 0.0015824045582841385,
+        "profit_factor": 1.8489083811127958,
+        "top1_share_of_net": 0.14762126775285522,
+        "top5_share_of_net": 0.4482840508598379,
+        "top10_share_of_net": 0.7269503989611451,
+        "expectancy_ex_top5": 0.000888572313808083,
+        "profit_factor_ex_top5": 1.4683562932186847,
+        "net_ex_top5": 0.24968882018007132,
+        "expectancy_ex_top10": 0.0004477298222100116,
+        "profit_factor_ex_top10": 1.2317940947813892,
+        "net_ex_top10": 0.1235734309299632
+      },
+      "PORT_V3": {
+        "n": 529,
+        "net": 0.9473099444388342,
+        "expectancy": 0.0017907560386367376,
+        "profit_factor": 1.5894683541945676,
+        "top1_share_of_net": 0.09612222720488144,
+        "top5_share_of_net": 0.3476760654621914,
+        "top10_share_of_net": 0.5828331512613669,
+        "expectancy_ex_top5": 0.0011792995232502545,
+        "profit_factor_ex_top5": 1.3845243160937268,
+        "net_ex_top5": 0.6179529501831333,
+        "expectancy_ex_top10": 0.0007614379658965671,
+        "profit_factor_ex_top10": 1.2459066557504963,
+        "net_ex_top10": 0.3951863043003183
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "n": 397,
+        "net": 0.5142003329278603,
+        "expectancy": 0.0012952149444026707,
+        "profit_factor": 1.4886809489686272,
+        "top1_share_of_net": 0.13035305358643076,
+        "top5_share_of_net": 0.47635031631534547,
+        "top10_share_of_net": 0.7720639905844692,
+        "expectancy_ex_top5": 0.0006868899022658624,
+        "profit_factor_ex_top5": 1.2558976243501383,
+        "net_ex_top5": 0.26926084168821807,
+        "expectancy_ex_top10": 0.0003028547078235497,
+        "profit_factor_ex_top10": 1.1113879853853035,
+        "net_ex_top10": 0.11720477192771372
+      }
+    },
+    "v3_freqtrade_r": {
+      "BO_V3@1h": {
+        "n": 514,
+        "net": 1.011444657159175,
+        "expectancy": 0.0019677911617882785,
+        "profit_factor": 1.6525874367611126,
+        "top1_share_of_net": 0.09003504081268035,
+        "top5_share_of_net": 0.3315092059350121,
+        "top10_share_of_net": 0.562549846673366,
+        "expectancy_ex_top5": 0.0013283721847094825,
+        "profit_factor_ex_top5": 1.4362486937972712,
+        "net_ex_top5": 0.6761414420171266,
+        "expectancy_ex_top10": 0.0008778901197533455,
+        "profit_factor_ex_top10": 1.2854744742701838,
+        "net_ex_top10": 0.4424566203556861
+      },
+      "BO_V3@4h": {
+        "n": 143,
+        "net": 0.6476855069067415,
+        "expectancy": 0.004529269279068123,
+        "profit_factor": 2.7977353586877296,
+        "top1_share_of_net": 0.14520326798509534,
+        "top5_share_of_net": 0.5341330654772187,
+        "top10_share_of_net": 0.818504390902996,
+        "expectancy_ex_top5": 0.0021864874031701257,
+        "profit_factor_ex_top5": 1.8375054606350654,
+        "net_ex_top5": 0.3017352616374773,
+        "expectancy_ex_top10": 0.0008838501923258704,
+        "profit_factor_ex_top10": 1.3262810739202504,
+        "net_ex_top10": 0.11755207557934078
+      },
+      "PORT_EQ_RISK": {
+        "n": 567,
+        "net": 0.9201497743160569,
+        "expectancy": 0.001622839108141194,
+        "profit_factor": 1.6011789981767237,
+        "top1_share_of_net": 0.072845150759862,
+        "top5_share_of_net": 0.3387252666943376,
+        "top10_share_of_net": 0.5841603944694278,
+        "expectancy_ex_top5": 0.0010826900295589253,
+        "profit_factor_ex_top5": 1.3975444816882783,
+        "net_ex_top5": 0.608471796612116,
+        "expectancy_ex_top10": 0.0006869564078646927,
+        "profit_factor_ex_top10": 1.2499940374550733,
+        "net_ex_top10": 0.38263471918063385
+      },
+      "PORT_4H": {
+        "n": 274,
+        "net": 0.44849333503306665,
+        "expectancy": 0.0016368369891717762,
+        "profit_factor": 1.8634208237421903,
+        "top1_share_of_net": 0.14896425849472317,
+        "top5_share_of_net": 0.4673634507549899,
+        "top10_share_of_net": 0.7433198437568459,
+        "expectancy_ex_top5": 0.0008880443952840098,
+        "profit_factor_ex_top5": 1.4598894881043243,
+        "net_ex_top5": 0.23888394233139865,
+        "expectancy_ex_top10": 0.0004360581034481092,
+        "profit_factor_ex_top10": 1.2216229919417385,
+        "net_ex_top10": 0.11511933931030083
+      },
+      "PORT_V3": {
+        "n": 501,
+        "net": 1.0912171399624166,
+        "expectancy": 0.0021780781236774784,
+        "profit_factor": 1.735100716504233,
+        "top1_share_of_net": 0.08345310722504803,
+        "top5_share_of_net": 0.3018694178084718,
+        "top10_share_of_net": 0.513899112741083,
+        "expectancy_ex_top5": 0.0015359114056841458,
+        "profit_factor_ex_top5": 1.5131962911825096,
+        "net_ex_top5": 0.7618120572193363,
+        "expectancy_ex_top10": 0.0010803291648225433,
+        "profit_factor_ex_top10": 1.3573331105173732,
+        "net_ex_top10": 0.5304416199278688
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "n": 432,
+        "net": 0.6475731120879822,
+        "expectancy": 0.001499011833536996,
+        "profit_factor": 1.5691432111038839,
+        "top1_share_of_net": 0.10350715275690917,
+        "top5_share_of_net": 0.3831821292862017,
+        "top10_share_of_net": 0.6339932121902199,
+        "expectancy_ex_top5": 0.0009354441876571833,
+        "profit_factor_ex_top5": 1.3510577036043117,
+        "net_ex_top5": 0.39943466812961725,
+        "expectancy_ex_top10": 0.0005616496555149415,
+        "profit_factor_ex_top10": 1.2083102784998763,
+        "net_ex_top10": 0.2370161546273053
+      }
+    },
+    "v3_freqtrade_usdt": {
+      "BO_V3@1h": {
+        "n": 514,
+        "net": 1585.3788458499998,
+        "expectancy": 3.0843946417315173,
+        "profit_factor": 1.5231724038689778,
+        "top1_share_of_net": 0.10541436238251167,
+        "top5_share_of_net": 0.40445146596251974,
+        "top10_share_of_net": 0.6821639193880884,
+        "expectancy_ex_top5": 1.8549509774852648,
+        "profit_factor_ex_top5": 1.3115745581730343,
+        "net_ex_top5": 944.1700475399998,
+        "expectancy_ex_top10": 0.9997829338293649,
+        "profit_factor_ex_top10": 1.1662830663300279,
+        "net_ex_top10": 503.8905986499999
+      },
+      "BO_V3@4h": {
+        "n": 143,
+        "net": 845.9946635399999,
+        "expectancy": 5.9160465981818176,
+        "profit_factor": 2.6471048854505166,
+        "top1_share_of_net": 0.14881704636668472,
+        "top5_share_of_net": 0.5198652722343152,
+        "top10_share_of_net": 0.8532946789041634,
+        "expectancy_ex_top5": 2.9434160686231876,
+        "profit_factor_ex_top5": 1.7908322557773135,
+        "net_ex_top5": 406.1914174699999,
+        "expectancy_ex_top10": 0.9331723215037593,
+        "profit_factor_ex_top10": 1.2416390510985396,
+        "net_ex_top10": 124.11191875999998
+      },
+      "PORT_EQ_RISK": {
+        "n": 567,
+        "net": 1372.4578048899994,
+        "expectancy": 2.420560502451498,
+        "profit_factor": 1.4882007404780173,
+        "top1_share_of_net": 0.10149454588235189,
+        "top5_share_of_net": 0.38084168549858827,
+        "top10_share_of_net": 0.6827418666799027,
+        "expectancy_ex_top5": 1.5120438811387897,
+        "profit_factor_ex_top5": 1.3022735476127103,
+        "net_ex_top5": 849.7686611999998,
+        "expectancy_ex_top10": 0.7817296252064644,
+        "profit_factor_ex_top10": 1.154885655609545,
+        "net_ex_top10": 435.42340124000066
+      },
+      "PORT_4H": {
+        "n": 274,
+        "net": 536.15587361,
+        "expectancy": 1.9567732613503648,
+        "profit_factor": 1.784449056918278,
+        "top1_share_of_net": 0.15978364208374898,
+        "top5_share_of_net": 0.4999996017482779,
+        "top10_share_of_net": 0.8015311833226267,
+        "expectancy_ex_top5": 0.9965730495539032,
+        "profit_factor_ex_top5": 1.3922248408673268,
+        "net_ex_top5": 268.07815032999997,
+        "expectancy_ex_top10": 0.4030690219318179,
+        "profit_factor_ex_top10": 1.155688676070252,
+        "net_ex_top10": 106.41022178999992
+      },
+      "PORT_V3": {
+        "n": 501,
+        "net": 1800.7456609399987,
+        "expectancy": 3.5943027164471033,
+        "profit_factor": 1.5786731529035676,
+        "top1_share_of_net": 0.09337340493839041,
+        "top5_share_of_net": 0.3736985193782024,
+        "top10_share_of_net": 0.6358732142951716,
+        "expectancy_ex_top5": 2.2738098259475814,
+        "profit_factor_ex_top5": 1.3624238524595884,
+        "net_ex_top5": 1127.8096736700004,
+        "expectancy_ex_top10": 1.3354373307331973,
+        "profit_factor_ex_top10": 1.2107103951404552,
+        "net_ex_top10": 655.6997293899999
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "n": 432,
+        "net": 854.1925362700006,
+        "expectancy": 1.9772975376620383,
+        "profit_factor": 1.4741929244278529,
+        "top1_share_of_net": 0.08854271069876618,
+        "top5_share_of_net": 0.39353599237461034,
+        "top10_share_of_net": 0.6953471392920902,
+        "expectancy_ex_top5": 1.2132014726697893,
+        "profit_factor_ex_top5": 1.2875809413361192,
+        "net_ex_top5": 518.03702883,
+        "expectancy_ex_top10": 0.6166639804976305,
+        "profit_factor_ex_top10": 1.1444642309543946,
+        "net_ex_top10": 260.2321997700001
+      }
+    },
+    "v2_experiment_sources_r": {
+      "C_breakout@1h": {
+        "n": 541,
+        "net": 1.086686800946019,
+        "expectancy": 0.0020086632180148227,
+        "profit_factor": 1.6662495612350425,
+        "top1_share_of_net": 0.08234600925717772,
+        "top5_share_of_net": 0.32551059680864985,
+        "top10_share_of_net": 0.5652134281582797,
+        "expectancy_ex_top5": 0.001367460320570892,
+        "profit_factor_ex_top5": 1.449378268933923,
+        "net_ex_top5": 0.732958731825998,
+        "expectancy_ex_top10": 0.000889786871655302,
+        "profit_factor_ex_top10": 1.2896763627204344,
+        "net_ex_top10": 0.47247682884896536,
+        "experiment": "EXP_BO1H_v1",
+        "matches_v3_diagnostics": true
+      },
+      "C_breakout@4h": {
+        "n": 149,
+        "net": 0.4179249403476385,
+        "expectancy": 0.002804865371460661,
+        "profit_factor": 2.3072486338810423,
+        "top1_share_of_net": 0.1598579355041181,
+        "top5_share_of_net": 0.5772524352044566,
+        "top10_share_of_net": 0.8854747813108486,
+        "expectancy_ex_top5": 0.0012269218805506035,
+        "profit_factor_ex_top5": 1.5526361765555114,
+        "net_ex_top5": 0.1766767507992869,
+        "expectancy_ex_top10": 0.0003443377351724017,
+        "profit_factor_ex_top10": 1.1497129356763205,
+        "net_ex_top10": 0.047862945188963835,
+        "experiment": "EXP_BO4H_v1",
+        "matches_v3_diagnostics": true
+      },
+      "D_momentum@4h": {
+        "n": 255,
+        "net": 0.2919940124794974,
+        "expectancy": 0.0011450745587431271,
+        "profit_factor": 1.62496392184893,
+        "top1_share_of_net": 0.11116426305413428,
+        "top5_share_of_net": 0.48189741345866816,
+        "top10_share_of_net": 0.7641648572870718,
+        "expectancy_ex_top5": 0.0006051314124808382,
+        "profit_factor_ex_top5": 1.3237954244049455,
+        "net_ex_top5": 0.15128285312020956,
+        "expectancy_ex_top10": 0.000281071222875195,
+        "profit_factor_ex_top10": 1.1473884556996738,
+        "net_ex_top10": 0.06886244960442278,
+        "experiment": "EXP_MOM4H_v1",
+        "matches_v3_diagnostics": true
+      },
+      "ADAPTIVE@4h": {
+        "n": 292,
+        "net": 0.40418627722378897,
+        "expectancy": 0.0013841995795335238,
+        "profit_factor": 1.6318289279658456,
+        "top1_share_of_net": 0.1819741573087497,
+        "top5_share_of_net": 0.6342142442562879,
+        "top10_share_of_net": 0.9237967999811753,
+        "expectancy_ex_top5": 0.0005151414037475302,
+        "profit_factor_ex_top5": 1.2311140219167265,
+        "net_ex_top5": 0.14784558287554117,
+        "expectancy_ex_top10": 0.00010922087846861159,
+        "profit_factor_ex_top10": 1.048147386175461,
+        "net_ex_top10": 0.030800287728148468,
+        "experiment": "EXP_ADAPT4H_v1",
+        "matches_v3_diagnostics": true
+      }
+    }
+  },
+  "uncertainty": {
+    "candidates": {
+      "BO_V3@1h": {
+        "trades": 533,
+        "mean_r": 0.0018850438797288172,
+        "bootstrap_ci95_mean_r": [
+          0.0008318581332811282,
+          0.002972757837209961
+        ],
+        "bootstrap_p_research": 0.0004999500049995,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0005999400059994001,
+        "holm_p": 0.035996400359964,
+        "per_trade_sharpe": 0.15202724914620583,
+        "per_trade_sharpe_se": 0.03518615255015393,
+        "per_trade_sharpe_95ci": [
+          0.08306239014790413,
+          0.22099210814450754
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 5.1720535142451616e-27,
+        "lag1_autocorr_r": 0.15620332872513568,
+        "effective_n_lag1": 388.9831611931125,
+        "skew": 2.684493748733807,
+        "kurtosis": 12.55523267495311,
+        "status": "FAIL",
+        "failed_checks_research": [
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      },
+      "BO_V3@4h": {
+        "trades": 143,
+        "mean_r": 0.004502376344200341,
+        "bootstrap_ci95_mean_r": [
+          0.002029863018778195,
+          0.007135400573274503
+        ],
+        "bootstrap_p_research": 0.0004999500049995,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0004999500049995,
+        "holm_p": 0.030496950304969503,
+        "per_trade_sharpe": 0.27189222571446064,
+        "per_trade_sharpe_se": 0.056571228948720104,
+        "per_trade_sharpe_95ci": [
+          0.16101261697496924,
+          0.382771834453952
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 2.874513216332515e-06,
+        "lag1_autocorr_r": 0.1736280239716955,
+        "effective_n_lag1": 100.68879590327293,
+        "skew": 2.7091499691269583,
+        "kurtosis": 11.336908317275192,
+        "status": "INCONCLUSIVE",
+        "failed_checks_research": [
+          "sample_size",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "sample_size",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      },
+      "PORT_EQ_RISK": {
+        "trades": 587,
+        "mean_r": 0.0017928301408396536,
+        "bootstrap_ci95_mean_r": [
+          0.0006826289003267212,
+          0.0029492489489794044
+        ],
+        "bootstrap_p_research": 0.0020997900209979003,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0029997000299970002,
+        "holm_p": 0.16498350164983502,
+        "per_trade_sharpe": 0.1515021904981181,
+        "per_trade_sharpe_se": 0.03271436086479232,
+        "per_trade_sharpe_95ci": [
+          0.08738204320312516,
+          0.21562233779311107
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 5.057884914520408e-31,
+        "lag1_autocorr_r": 0.21317583139536053,
+        "effective_n_lag1": 380.70803507493093,
+        "skew": 2.9805747283027983,
+        "kurtosis": 14.718176890631309,
+        "status": "FAIL",
+        "failed_checks_research": [
+          "holm_significant_positive_expectancy",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "holm_significant_positive_expectancy",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      },
+      "PORT_4H": {
+        "trades": 286,
+        "mean_r": 0.0015824045582841387,
+        "bootstrap_ci95_mean_r": [
+          0.0005432009647599581,
+          0.002749019927931393
+        ],
+        "bootstrap_p_research": 0.0030996900309969004,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0052994700529947,
+        "holm_p": 0.28617138286171384,
+        "per_trade_sharpe": 0.18664729777480765,
+        "per_trade_sharpe_se": 0.045032159233086344,
+        "per_trade_sharpe_95ci": [
+          0.09838426567795842,
+          0.27491032987165687
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 1.5927288670810386e-14,
+        "lag1_autocorr_r": 0.19105422546492465,
+        "effective_n_lag1": 194.24681645096507,
+        "skew": 3.0438555520545743,
+        "kurtosis": 17.772591937651125,
+        "status": "FAIL",
+        "failed_checks_research": [
+          "holm_significant_positive_expectancy",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "holm_significant_positive_expectancy",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      },
+      "PORT_V3": {
+        "trades": 529,
+        "mean_r": 0.0017907560386367382,
+        "bootstrap_ci95_mean_r": [
+          0.000711604746106971,
+          0.002917916940294146
+        ],
+        "bootstrap_p_research": 0.0012998700129987,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0004999500049995,
+        "holm_p": 0.0766923307669233,
+        "per_trade_sharpe": 0.14666759956313913,
+        "per_trade_sharpe_se": 0.03556205907577787,
+        "per_trade_sharpe_95ci": [
+          0.07696596377461451,
+          0.21636923535166375
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 3.443820383160975e-27,
+        "lag1_autocorr_r": 0.17899277531534563,
+        "effective_n_lag1": 368.37615204386327,
+        "skew": 2.6929024641386183,
+        "kurtosis": 12.659322745075333,
+        "status": "FAIL",
+        "failed_checks_research": [
+          "holm_significant_positive_expectancy",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "holm_significant_positive_expectancy",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "trades": 397,
+        "mean_r": 0.0012952149444026705,
+        "bootstrap_ci95_mean_r": [
+          0.0002878419036072415,
+          0.002375150891375827
+        ],
+        "bootstrap_p_research": 0.010498950104989501,
+        "bootstrap_reproduced": true,
+        "p_freqtrade": 0.0021997800219978004,
+        "holm_p": 0.5354464553544646,
+        "per_trade_sharpe": 0.13045629825159216,
+        "per_trade_sharpe_se": 0.04246047168059467,
+        "per_trade_sharpe_95ci": [
+          0.04723377375762661,
+          0.21367882274555772
+        ],
+        "dsr_sr0": 0.5284662394172646,
+        "dsr_prob": 3.503065879756211e-21,
+        "lag1_autocorr_r": 0.040112436561931045,
+        "effective_n_lag1": 366.37900797008996,
+        "skew": 2.552408891181436,
+        "kurtosis": 12.0284591003797,
+        "status": "FAIL",
+        "failed_checks_research": [
+          "holm_significant_positive_expectancy",
+          "profit_factor",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "failed_checks_freqtrade": [
+          "holm_significant_positive_expectancy",
+          "max_drawdown",
+          "regime_stability",
+          "deflated_sharpe"
+        ],
+        "parity_passed": true
+      }
+    },
+    "trade_overlap_share_of_row": {
+      "BO_V3@1h": {
+        "BO_V3@1h": 1.0,
+        "BO_V3@4h": 0.03377110694183865,
+        "PORT_EQ_RISK": 0.776735459662289,
+        "PORT_4H": 0.04878048780487805,
+        "PORT_V3": 0.9624765478424016,
+        "PORT_EQ_RISK_RELMOM": 0.5046904315196998,
+        "V2:C_breakout@4h": 0.0375234521575985
+      },
+      "BO_V3@4h": {
+        "BO_V3@1h": 0.1258741258741259,
+        "BO_V3@4h": 1.0,
+        "PORT_EQ_RISK": 0.13286713286713286,
+        "PORT_4H": 0.7132867132867133,
+        "PORT_V3": 0.23776223776223776,
+        "PORT_EQ_RISK_RELMOM": 0.1888111888111888,
+        "V2:C_breakout@4h": 0.9300699300699301
+      },
+      "PORT_EQ_RISK": {
+        "BO_V3@1h": 0.7052810902896082,
+        "BO_V3@4h": 0.03236797274275979,
+        "PORT_EQ_RISK": 1.0,
+        "PORT_4H": 0.19250425894378195,
+        "PORT_V3": 0.7052810902896082,
+        "PORT_EQ_RISK_RELMOM": 0.6132879045996593,
+        "V2:C_breakout@4h": 0.04088586030664395
+      },
+      "PORT_4H": {
+        "BO_V3@1h": 0.09090909090909091,
+        "BO_V3@4h": 0.35664335664335667,
+        "PORT_EQ_RISK": 0.3951048951048951,
+        "PORT_4H": 1.0,
+        "PORT_V3": 0.1258741258741259,
+        "PORT_EQ_RISK_RELMOM": 0.3076923076923077,
+        "V2:C_breakout@4h": 0.3916083916083916
+      },
+      "PORT_V3": {
+        "BO_V3@1h": 0.9697542533081286,
+        "BO_V3@4h": 0.06427221172022685,
+        "PORT_EQ_RISK": 0.782608695652174,
+        "PORT_4H": 0.06805293005671077,
+        "PORT_V3": 1.0,
+        "PORT_EQ_RISK_RELMOM": 0.499054820415879,
+        "V2:C_breakout@4h": 0.06049149338374291
+      },
+      "PORT_EQ_RISK_RELMOM": {
+        "BO_V3@1h": 0.6775818639798489,
+        "BO_V3@4h": 0.06801007556675064,
+        "PORT_EQ_RISK": 0.906801007556675,
+        "PORT_4H": 0.2216624685138539,
+        "PORT_V3": 0.6649874055415617,
+        "PORT_EQ_RISK_RELMOM": 1.0,
+        "V2:C_breakout@4h": 0.08312342569269521
+      },
+      "V2:C_breakout@4h": {
+        "BO_V3@1h": 0.1342281879194631,
+        "BO_V3@4h": 0.8926174496644296,
+        "PORT_EQ_RISK": 0.1610738255033557,
+        "PORT_4H": 0.7516778523489933,
+        "PORT_V3": 0.21476510067114093,
+        "PORT_EQ_RISK_RELMOM": 0.2214765100671141,
+        "V2:C_breakout@4h": 1.0
+      }
+    },
+    "monte_carlo_bo_v3_4h": {
+      "raw_p": 0.0004999500049995,
+      "n_boot": 10000,
+      "p_floor": 9.999000099990002e-05,
+      "null_exceedances": 4,
+      "p_95ci_monte_carlo": [
+        0.00020897605042175988,
+        0.0011237269138742244
+      ],
+      "holm_p_95ci_at_m_effective": [
+        0.012747539075727352,
+        0.06854734174632769
+      ],
+      "holm_p_95ci_at_m77": [
+        0.01609115588247551,
+        0.08652697236831527
+      ],
+      "note": "Monte Carlo resolution of the registered bootstrap p only (exceedance count ~ Binomial); the registered value stands."
+    }
+  },
+  "findings": {
+    "defects": [
+      {
+        "id": "D1",
+        "title": "Holm family size reported as 77 but the Holm multiplier is 61",
+        "where": "backend/trademind/research/stats_v2.py:43-52 (holm() drops None p-values); scripts/research_v3.py:363 (assert len(raw_p) == m_total) and :400 ('holm_family_size' = len(raw_p)) -> reports/research_v3/results.json; the same applies to V2 gates.json (71 candidates, Holm multiplier 55)",
+        "detail": "16 V2 candidates have no p-value (0-11 trades: A_trend@1d, A_trend@1d+gated, A_trend@4h, A_trend@4h+gated, B_mean_reversion@15m+gated, B_mean_reversion@1d, B_mean_reversion@1d+gated, B_mean_reversion@1h, B_mean_reversion@1h+gated, B_mean_reversion@4h, B_mean_reversion@4h+gated, C_breakout@1d, C_breakout@1d+gated, E_pullback@15m+gated, E_pullback@1d, E_pullback@1d+gated). holm() ranks only non-None p-values, so the effective m is 61 (BO_V3@4h: 61 x 0.00049995 = 0.0305), while results.json, V3 reports and the protocol text say m = 77. The assertion counts dictionary keys, not tested hypotheses.",
+        "impact": "Counting the untested candidates with p = 1 (m = 77) gives BO_V3@4h Holm p = 0.0385 (registered 0.0305); V3 Holm-check outcomes that would flip at alpha 0.05: none; V2 flips: none (smallest V2 Holm p 0.082). No candidate status changes (BO_V3@4h stays INCONCLUSIVE on sample size and DSR; all others FAIL for other reasons). Excluding untestable hypotheses is statistically defensible (they cannot be falsely rejected), so this is a reporting/consistency defect, not an error in a status; the reports should state m = 61 (V2: 55) or count untested candidates explicitly.",
+        "status_change": false
+      }
+    ],
+    "limitations": [
+      {
+        "id": "L1",
+        "title": "Parity matching is not one-to-one",
+        "detail": "scripts/research_v3.py:295-311 counts a research entry as matched if ANY Freqtrade entry on the pair is within one bar; one Freqtrade trade can match several research trades and Freqtrade-only trades are never counted. One-to-one shares: BO_V3@1h 0.946 (reported 0.946), BO_V3@4h 1.000 (reported 1.000), PORT_EQ_RISK 0.932 (reported 0.934), PORT_4H 0.920 (reported 0.920), PORT_V3 0.917 (reported 0.921), PORT_EQ_RISK_RELMOM 0.912 (reported 0.912)."
+      },
+      {
+        "id": "L2",
+        "title": "Parity ratio is one-sided and mixes trade sets",
+        "detail": "ratio = mean(Freqtrade ret_net) / mean(research ret_net) over different trade sets with different member/timeframe mixes; FT >> research passes (PORT_V3 1.39). It does not compare matched trades and ignores Freqtrade-only trades."
+      },
+      {
+        "id": "L3",
+        "title": "Unsized returns in the parity ratio vs sized returns in the tests",
+        "detail": "The p-values, DSR and expectancy use sized r; the parity ratio uses unsized ret_net. Ratios on r: BO_V3@1h 1.044, BO_V3@4h 1.006, PORT_EQ_RISK 0.905, PORT_4H 1.034, PORT_V3 1.216, PORT_EQ_RISK_RELMOM 1.157."
+      },
+      {
+        "id": "L4",
+        "title": "PROTOCOL_CHANGES #4 wording ('development + holdout combined')",
+        "detail": "V1 wording only; no holdout trades exist (reports/HOLDOUT_INTEGRITY.md section 7)."
+      },
+      {
+        "id": "L5",
+        "title": "Research portfolio simulator cannot re-offer signals (path dependence)",
+        "detail": "backend/trademind/research_v3/engine_v3.py:129-154 (combine_portfolio) filters each member's STANDALONE trade list. When a member trade is blocked in the portfolio, the member's later signals that its standalone run skipped (because it was still in the blocked trade) are never offered; a live engine (Freqtrade) takes them. Freqtrade-only trades of this kind in the 4 portfolios: 89 (PORT_V3: 12). Members also differ at simultaneous signals (research priority vs Freqtrade order): PORT_V3 5 matched trades with a different member. The simulator does what its pre-registered docstring says, so this is a modelling limitation, not a code defect; it makes the research-side portfolio results path-dependent approximations and explains most portfolio parity gaps (section b)."
+      },
+      {
+        "id": "L6",
+        "title": "Costs differ slightly between engines",
+        "detail": "Research stop exits pay an extra 0.05% adverse slippage (config/research_v2.json stop_extra_slippage) that the Freqtrade backtest (--fee 0.0015 only) does not; matched stop exits are ~+5 bp better in Freqtrade for BO_V3 (4.96 bp / 4.81 bp for BO_V3@1h / @4h). V2-member portfolios show larger matched gaps on stop and time exits (see paired-diff columns); those were not decomposed further."
+      }
+    ]
+  }
+}

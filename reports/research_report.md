@@ -1,6 +1,6 @@
 # TradeMind AI - Research Report
 
-Generated 2026-12-04T19:36:31.029791+00:00 from actual Freqtrade backtest exports. Nothing here is a forecast.
+Generated 2026-12-04T20:36:33.850018+00:00 from actual Freqtrade backtest exports. Nothing here is a forecast.
 Profitability is an unproven hypothesis; a backtest - even a good one - does not establish future profit.
 
 ## Development period (20220101 -> 20250601, identical dates and starting balance 100 USDT for every row)
@@ -103,14 +103,14 @@ Exchange: binance (public OHLCV, research source only). All files OK: True.
 
 | Pair | TF | Rows | From | To | Missing candles (gaps) | Duplicates |
 |---|---|---|---|---|---|---|
-| BTC/USDT | 5m | 976511 | 2017-08-17 | 2026-12-04T18:45 | 1715 (25) | 0 |
-| BTC/USDT | 15m | 325510 | 2017-08-17 | 2026-12-04T18:30 | 565 (25) | 0 |
-| BTC/USDT | 1h | 81390 | 2017-08-17 | 2026-12-04T17:00 | 128 (25) | 0 |
+| BTC/USDT | 5m | 976523 | 2017-08-17 | 2026-12-04T19:45 | 1715 (25) | 0 |
+| BTC/USDT | 15m | 325514 | 2017-08-17 | 2026-12-04T19:30 | 565 (25) | 0 |
+| BTC/USDT | 1h | 81391 | 2017-08-17 | 2026-12-04T18:00 | 128 (25) | 0 |
 | BTC/USDT | 4h | 20363 | 2017-08-17 | 2026-12-04T12:00 | 16 (8) | 0 |
 | BTC/USDT | 1d | 3396 | 2017-08-17 | 2026-12-03T00:00 | 0 (0) | 0 |
-| ETH/USDT | 5m | 976511 | 2017-08-17 | 2026-12-04T18:45 | 1715 (25) | 0 |
-| ETH/USDT | 15m | 325510 | 2017-08-17 | 2026-12-04T18:30 | 565 (25) | 0 |
-| ETH/USDT | 1h | 81390 | 2017-08-17 | 2026-12-04T17:00 | 128 (25) | 0 |
+| ETH/USDT | 5m | 976523 | 2017-08-17 | 2026-12-04T19:45 | 1715 (25) | 0 |
+| ETH/USDT | 15m | 325514 | 2017-08-17 | 2026-12-04T19:30 | 565 (25) | 0 |
+| ETH/USDT | 1h | 81391 | 2017-08-17 | 2026-12-04T18:00 | 128 (25) | 0 |
 | ETH/USDT | 4h | 20363 | 2017-08-17 | 2026-12-04T12:00 | 16 (8) | 0 |
 | ETH/USDT | 1d | 3396 | 2017-08-17 | 2026-12-03T00:00 | 0 (0) | 0 |
 

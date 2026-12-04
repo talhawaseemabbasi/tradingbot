@@ -1,6 +1,6 @@
 # Live-readiness report
 
-Generated 2026-12-04T19:36 UTC · git `unknown` · code fingerprint `913feb7f6449d632…`
+Generated 2026-12-04T20:36 UTC · git `unknown` · code fingerprint `cfed121e27333853…`
 
 ## Verdicts
 
@@ -14,7 +14,7 @@ Generated 2026-12-04T19:36 UTC · git `unknown` · code fingerprint `913feb7f644
 | paper trading validation | **INCONCLUSIVE** |
 | real money readiness | **FAIL** |
 | execution parity | **PASS** |
-| forward experiments | **INCONCLUSIVE (running since 2026-12-04T19:10:29+00:00, day 0.0 of 90, 0 closed trades)** |
+| forward experiments | **INCONCLUSIVE (running since 2026-12-04T19:10:29+00:00, day 0.1 of 90, 0 closed trades)** |
 
 **Live eligibility: NOT ELIGIBLE.** Live trading stays locked (`make live-check` lists every failing item). Real-money readiness can only become PASS when all 20 requirements are PASS; technical completion is not profitability evidence.
 
@@ -30,7 +30,7 @@ Generated 2026-12-04T19:36 UTC · git `unknown` · code fingerprint `913feb7f644
 | 6 | successful stress testing | FAIL | only meaningful for a passing candidate |
 | 7 | no unresolved data leakage | PASS | truncation test: no lookahead detected |
 | 8 | no unresolved critical defects | PASS | tests failed=0 |
-| 9 | successful prospective paper validation | PENDING | no approved strategy -> no approved prospective paper trial; 4 EXPERIMENTAL paper accounts running since 2026-12-04T19:10:29+00:00 (day 0.0/90) do not count as approved validation |
+| 9 | successful prospective paper validation | PENDING | no approved strategy -> no approved prospective paper trial; 4 EXPERIMENTAL paper accounts running since 2026-12-04T19:10:29+00:00 (day 0.1/90) do not count as approved validation |
 | 10 | successful exchange reconciliation testing | PENDING | offline adversarial tests pass (tests/test_exchange_reliability.py, failed=0); testnet: PENDING (owner-created testnet keys needed); live reconciliation drill not run |
 | 11 | verified security controls | PASS | security_status.json overall=PASS |
 | 12 | verified exchange authorization and account eligibility | PENDING | owner: config/compliance.json |
@@ -53,3 +53,33 @@ Generated 2026-12-04T19:36 UTC · git `unknown` · code fingerprint `913feb7f644
 * The locked holdout was not opened. The boundary audit passes (research_v3/holdout_audit.json).
 
 **Real-money verdict: NOT READY.** No strategy has statistically credible, independently validated profitability. Live trading stays locked, and the gates were not relaxed.
+
+## V4 update (autonomous operations, forward validation, real-money readiness)
+
+Requirement totals: **4 PASS, 6 FAIL, 10 PENDING** of 20. Live eligibility: **NOT ELIGIBLE**.
+
+| V4 activation requirement | maps to | status |
+|---|---|---|
+| fully validated trading strategy | 1 | NOT MET |
+| credible positive net expectancy | 3 | NOT MET |
+| sufficient independent statistical evidence | 2, 3 | NOT MET |
+| successful locked-holdout evaluation under an authorized frozen protocol | 2 | NOT MET |
+| sufficient approved prospective paper evidence | 9 | NOT MET |
+| verified exchange execution behaviour | 10 | NOT MET |
+| safe restart and order reconciliation | 10 | NOT MET |
+| verified protective orders | 6, 10 | NOT MET |
+| independent qualified review | 14 | NOT MET |
+| verified applicable Pakistan regulatory compliance | 13 | NOT MET |
+| verified exchange account eligibility | 12 | NOT MET |
+| secure API credentials | 17, 20 | NOT MET |
+| disabled withdrawal permissions | 18 | NOT MET |
+| explicit owner approval | 15 | NOT MET |
+| explicit maximum capital allocation | 16 | NOT MET |
+
+* Forward experiments: 5 experimental paper accounts (incl. EXP_BO4H_V3_v1 for BO_V3@4h). Pre-registered single confirmatory test per account at a power-based trade count; at current trade frequency the first confirmatory tests are about 6-8 years away (PROSPECTIVE_VALIDATION_PROTOCOL.md).
+* Execution: write-ahead order journal with automatic lookup-based reconciliation (EXECUTION_RELIABILITY.md). Testnet: PENDING (owner-created testnet keys needed; keyless sandbox check passed). The live preflight now refuses without a complete passing testnet run.
+* Operations: 14 databases intact; backups verified=True; restore test PASS; outages are recorded automatically.
+* Holdout: sealed, not opened. Integrity audit: rule-based families: SEALED for performance but information-exposed; ML forecasting: PARTIALLY CONTAMINATED (AI-shadow trained inside the window) (HOLDOUT_INTEGRITY.md).
+* After any legitimate future activation, routine trades within the approved strategy, capital and risk limits would run automatically. Capital increases, material strategy changes and risk-limit increases need explicit owner authorization. The system never deposits, borrows, uses leverage, or raises risk after losses.
+
+**Real-money verdict: NOT READY.** No strategy has credible, independently validated profitability; exchange-side execution is unverified; the legal, review, credential and owner items are open.

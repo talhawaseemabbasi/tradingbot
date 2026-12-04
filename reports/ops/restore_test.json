@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-04T20:19:35+00:00",
+  "accounts": {
+    "paper": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.paper.sqlite": 6
+      }
+    },
+    "ai_shadow": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.ai_shadow.sqlite": 6
+      }
+    },
+    "experiments/EXP_ADAPT4H_v1": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.sqlite": 6
+      }
+    },
+    "experiments/EXP_BO1H_v1": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.sqlite": 6
+      }
+    },
+    "experiments/EXP_BO4H_V3_v1": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.sqlite": 6
+      }
+    },
+    "experiments/EXP_BO4H_v1": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.sqlite": 6
+      }
+    },
+    "experiments/EXP_MOM4H_v1": {
+      "ok": true,
+      "snapshot": "20261204T2019Z",
+      "tables": {
+        "risk_state.sqlite": 7,
+        "tradesv3.sqlite": 6
+      }
+    }
+  },
+  "ok": true
+}

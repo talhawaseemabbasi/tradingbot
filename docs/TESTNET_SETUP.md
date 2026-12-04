@@ -1,69 +1,108 @@
-# Binance Spot Testnet setup (execution checks only — test funds, never real money)
+# Binance Spot Testnet: setup and execution checks (test funds only, never real money)
 
-**Status: PENDING.** The checker and its safety guards exist and are tested offline, but no exchange-side check
-has been run yet. Running it needs testnet API keys that only you can create. Never paste keys into a chat,
-an issue, a log or a commit.
+**Status: PENDING.** The checker, its safety guards and the keyless sandbox check exist and work
+(`reports/testnet/testnet_public.json`: endpoints `https://testnet.binance.vision/api/v3`, reachable). The
+order-placing checks have **not** run, because they need testnet API keys that only you can create.
+**Never paste keys into a chat, an issue, a log or a commit.** The live preflight refuses to start until a complete,
+fully passing testnet run is recorded.
 
-## Why a testnet step exists
+## What the testnet proves, and what it does not
 
-Freqtrade's dry-run simulates fills locally. It cannot show how the real exchange API behaves when an order is
-rejected, duplicated, timed out, cancelled or partly filled, or how an exchange-side stop order is handled.
-The Binance **spot testnet** (`https://testnet.binance.vision`) runs the real API with worthless test balances.
+The checks use **ccxt directly in sandbox mode**, plus TradeMind's own order journal, against the real Binance API
+with worthless balances. Freqtrade 2026.11 has no supported Binance testnet mode (`supports_demo_trading = False`),
+and pointing Freqtrade at testnet URLs through `ccxt_config` overrides is unsupported upstream, so it is
+deliberately not offered.
 
-Limitations to keep in mind:
-* Freqtrade 2026.11 has **no supported Binance testnet mode** (`binance: supports_demo_trading = False`). The checks
-  therefore use ccxt directly in sandbox mode (`scripts/testnet_check.py`), not the Freqtrade bot. Pointing Freqtrade
-  at testnet URLs through `ccxt_config` overrides is unsupported upstream and is deliberately not provided here.
-* Testnet liquidity, prices and fills are **not realistic**. Testnet results say nothing about profitability or
-  real slippage. They only verify API behaviour.
-* The testnet periodically resets balances and orders.
-* Withdrawal permissions cannot be read on the testnet. The mainnet key checks (trade-only, withdrawals disabled,
-  IP restriction) remain on `docs/LIVE_CHECKLIST.md`.
+| verified by `make testnet-check` | NOT verified (only a supervised live run can do this) |
+|---|---|
+| Binance order semantics: min-notional rejection, duplicate client id rejection, lookup by client id, stop-loss-limit orders resting, market exit | Freqtrade's live order loop (`execute_entry`/`execute_trade_exit`, order refresh, timeouts) |
+| TradeMind's order journal: client id round trip, automatic `not_placed` resolution, automatic cancellation of an orphan open order | the journal installed inside a running Freqtrade process |
+| account can trade spot | Freqtrade's `stoploss_on_exchange` placement and replacement, wallet sync, adoption of unknown exit fills |
+| | real liquidity, fills and slippage (the testnet's are not realistic) |
+| | mainnet key permissions (withdrawals off, IP restriction): checked on `docs/LIVE_CHECKLIST.md` |
 
-## One-time setup (you, outside this chat)
+Testnet results say **nothing about profitability**. In the dashboard they appear under the **Exchange testnet**
+evidence label, separate from every performance label.
 
-1. Open https://testnet.binance.vision and sign in with GitHub. This creates a **testnet-only** account, separate
-   from any real Binance account.
-2. Generate an HMAC API key there (testnet keys only work on the testnet).
-3. On this machine, create `.env.testnet` in the repository root. It is gitignored by the `.env.*` rule:
-   ```
-   BINANCE_TESTNET_API_KEY=<your testnet key>
-   BINANCE_TESTNET_API_SECRET=<your testnet secret>
-   ```
-   Then run `chmod 600 .env.testnet`. Use testnet keys only. **Never** put mainnet keys in this file.
-4. If it is not set up yet, create the local venv: `make setup-local`. The checker runs on the host, so the key file is
-   never mounted into any container.
+## 1. Create dedicated testnet credentials (you, outside this chat)
 
-## Run
+1. Open **https://testnet.binance.vision** and log in. At the time of writing it offers GitHub login. This creates
+   a testnet-only identity, unrelated to any real Binance account.
+2. Choose **Generate HMAC_SHA256 Key** (API key + secret). Give it a label such as `tradebot-testnet`.
+   These keys work **only** on the testnet. Never use mainnet keys here, and never create mainnet keys for this step.
+3. Copy the key and secret straight into the file in step 2 below. Don't save them anywhere else.
+4. The testnet resets balances, orders and sometimes keys periodically. If the checks start failing with an
+   invalid-key error, generate a new pair and repeat step 2.
 
+## 2. Store them locally: `.env.testnet`
+
+In the repository root (`/Users/talhaabbasi/dev/tradingbot`):
+
+```bash
+touch .env.testnet && chmod 600 .env.testnet
+open -e .env.testnet          # or any editor; do NOT use `echo KEY=... >>`, which lands in shell history
 ```
-make testnet-plan      # lists the checks (no network)
-make testnet-check     # runs them on the TESTNET; places a few tiny test orders, then cancels or closes them
+Contents (exactly these two names):
 ```
+BINANCE_TESTNET_API_KEY=<testnet api key>
+BINANCE_TESTNET_API_SECRET=<testnet secret>
+```
+* `.env.testnet` is gitignored (`.env.*` rule): check with `git check-ignore -v .env.testnet`.
+* It is read **only on the host** by `scripts/testnet_check.py`. It is never mounted into a container and never sent
+  anywhere except the testnet.
+* The checker needs the local venv: `make setup-local` (once).
 
-Results are written to `reports/testnet/testnet_check.json` (no secrets). Checks:
+## 3. Verify sandbox mode before using keys
+
+```bash
+make testnet-public
+```
+This uses no keys and places no orders. It builds the client in sandbox mode, **refuses** unless the spot
+public/private endpoints are `testnet.binance.vision` (`assert_sandbox`), and asks the testnet for server time and
+markets. Expected output: `"public": "https://testnet.binance.vision/api/v3"` and `"btc_usdt_listed": true`.
+The same guard runs at the start of every keyed run; there is no code path that falls back to mainnet. If ccxt
+ever changed its sandbox URLs, the checker would refuse instead of continuing.
+
+## 4. Run the checks
+
+```bash
+make testnet-plan      # lists the 11 checks (no network)
+make testnet-check     # runs them on the TESTNET; places a few tiny test orders (about 2 minutes)
+```
+Every check is isolated, so one failure doesn't stop the others. A cleanup step always runs: it cancels open test
+orders and sells back any test BTC bought during the run. Results are always written, even after a failure.
 
 | check | what it proves |
 |---|---|
-| sandbox_guard | the client is in sandbox mode and the spot endpoints are `testnet.binance.vision` (otherwise it refuses to run) |
+| sandbox_guard | sandbox mode on, spot endpoints on the testnet (otherwise the run refuses) |
 | permissions | the account can trade spot |
-| min_notional_rejected | orders below the exchange minimum are rejected cleanly |
-| limit_order_lifecycle | create → fetch → cancel, using our own clientOrderId |
-| duplicate_client_id_rejected | the exchange rejects a second open order with the same clientOrderId |
-| lookup_after_ambiguous_timeout | an order can be found by clientOrderId alone, which is the recovery path after a timeout |
+| min_notional_rejected | an order below the exchange minimum is rejected cleanly |
+| limit_order_lifecycle | create → fetch → cancel with our own client id |
+| duplicate_client_id_rejected | a second **open** order with the same client id is rejected |
+| lookup_after_ambiguous_timeout | an order can be found by client id alone (the recovery path) |
 | market_buy_and_exchange_stop | a stop-loss-limit order is accepted and rests on the exchange |
-| emergency_market_exit | the test position can be closed with a market order, leaving no open orders |
+| emergency_market_exit | the test position can be closed with a market order; no open orders remain |
+| journal_client_id_roundtrip | the TradeMind journal assigns and records the client id; the exchange echoes it |
+| journal_resolves_never_placed_order | a journaled order that never reached Binance → `not_placed` after 2 lookups |
+| journal_cancels_orphan_open_order | order accepted but its response "lost" → found by client id and cancelled automatically |
 
-## Safety properties (tested in `tests/test_exchange_reliability.py`)
+## 5. Inspect the results
 
-* The checker refuses to run unless sandbox mode is on and the endpoints are the testnet. It refuses mainnet endpoints.
-* It refuses to run without `--execute`, and it refuses when the keys are missing.
-* Keys come only from environment variables or `.env.testnet`. They are never printed, logged or written to the
-  results file.
-* Client order ids are at most 36 characters (the Binance limit).
+```bash
+python3 -m json.tool reports/testnet/testnet_check.json | less
+```
+* `all_passed: true` **and** `completed: true` are both required. The live preflight checks this, plus every one of
+  the 11 check names (`live_guard.REQUIRED_TESTNET_CHECKS`).
+* `checks.<name>.ok` / `.detail`: the evidence for each check (statuses, ids, never secrets).
+* `cleanup`: what was cancelled or sold back. If it shows `error`, open the testnet UI and cancel leftovers by hand.
+* The file contains no keys. It can be committed as evidence after you have read it.
 
-## What remains after the testnet passes
+Troubleshooting: `-2015` / "Invalid API-key" → the keys were reset or mistyped (regenerate). `-1021` "Timestamp
+outside recvWindow" → sync the host clock (System Settings → General → Date & Time → automatic). A network error
+→ retry later; the testnet has occasional downtime.
 
-The testnet result is one of the 20 live requirements (see `reports/LIVE_READINESS_REPORT.md`). It does not
-make the system eligible for real money. Profitability validation, the locked holdout and prospective paper
-evidence are separate, unmet requirements.
+## Safety properties (tests: `tests/test_exchange_reliability.py`, `tests/test_live_guard.py`)
+
+* The checker refuses to run unless sandbox mode is on and the endpoints are the testnet; it refuses mainnet endpoints.
+* It refuses without `--execute` and without keys. Keys are never printed or logged.
+* The live preflight requires a completed, fully passing run that includes the journal checks.

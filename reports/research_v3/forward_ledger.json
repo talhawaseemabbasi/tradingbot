@@ -17,6 +17,12 @@
           "kind": "code_update",
           "message": "V4 maintenance restart (commit 4ed335e): live-only order journal + reconciliation added to base_strategy; dry-run behaviour proven unchanged (identical backtest trades old vs new code, reports/research_v4/equivalence.json); healthcheck added. Same DB/state, no reset; restart downtime is counted.",
           "code_fingerprint": "285db9f46e17161813ed604958bd0d4039f6e0faed26db5577760d2e881493a0"
+        },
+        {
+          "ts": "2026-12-04T20:22:05+00:00",
+          "kind": "code_update",
+          "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
         }
       ]
     },
@@ -36,6 +42,12 @@
           "kind": "code_update",
           "message": "V4 maintenance restart (commit 4ed335e): live-only order journal + reconciliation added to base_strategy; dry-run behaviour proven unchanged (identical backtest trades old vs new code, reports/research_v4/equivalence.json); healthcheck added. Same DB/state, no reset; restart downtime is counted.",
           "code_fingerprint": "285db9f46e17161813ed604958bd0d4039f6e0faed26db5577760d2e881493a0"
+        },
+        {
+          "ts": "2026-12-04T20:22:05+00:00",
+          "kind": "code_update",
+          "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
         }
       ]
     },
@@ -55,6 +67,12 @@
           "kind": "code_update",
           "message": "V4 maintenance restart (commit 4ed335e): live-only order journal + reconciliation added to base_strategy; dry-run behaviour proven unchanged (identical backtest trades old vs new code, reports/research_v4/equivalence.json); healthcheck added. Same DB/state, no reset; restart downtime is counted.",
           "code_fingerprint": "285db9f46e17161813ed604958bd0d4039f6e0faed26db5577760d2e881493a0"
+        },
+        {
+          "ts": "2026-12-04T20:22:05+00:00",
+          "kind": "code_update",
+          "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
         }
       ]
     },
@@ -74,6 +92,12 @@
           "kind": "code_update",
           "message": "V4 maintenance restart (commit 4ed335e): live-only order journal + reconciliation added to base_strategy; dry-run behaviour proven unchanged (identical backtest trades old vs new code, reports/research_v4/equivalence.json); healthcheck added. Same DB/state, no reset; restart downtime is counted.",
           "code_fingerprint": "285db9f46e17161813ed604958bd0d4039f6e0faed26db5577760d2e881493a0"
+        },
+        {
+          "ts": "2026-12-04T20:22:05+00:00",
+          "kind": "code_update",
+          "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
         }
       ]
     },
@@ -93,6 +117,18 @@
           "kind": "note",
           "message": "Container tradebot-exp-bo4hv3; protocol pre-registered in commit 4ed335e (config/prospective_v4.json) before this start; frozen config_hash 04438780ddb0; confirmatory test at 200 closed trades. Startup defect: the state directory did not exist, so the bot crash-looped (sqlite 'unable to open database file') from the recorded start until the directory was created ~20:15 UTC. The start time is NOT moved; those minutes count as downtime.",
           "code_fingerprint": "285db9f46e17161813ed604958bd0d4039f6e0faed26db5577760d2e881493a0"
+        },
+        {
+          "ts": "2026-12-04T20:22:05+00:00",
+          "kind": "code_update",
+          "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T20:29:38+00:00",
+          "kind": "note",
+          "message": "Correction to the previous note: the startup crash-loop (20:12:46 to about 20:14:55 UTC, ~2 min) is shorter than the pre-registered 15-minute gap threshold, so it does not appear in downtime_hours. It is disclosed here instead.",
+          "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
         }
       ]
     }

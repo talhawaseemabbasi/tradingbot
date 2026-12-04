@@ -88,3 +88,18 @@ Automated scan results: `reports/security_status.json` (`make security`).
 4. Paper fills can be optimistic relative to the research cost model.
 5. Dashboard dev-tooling vulnerabilities (not shipped).
 6. A laptop deployment sleeps or loses network. Use an always-on host before any live pilot.
+
+## V4 findings (2026-12-04)
+
+* **Fixed:** Telegram bot tokens embedded in `https://api.telegram.org/bot<token>/...` URLs (as printed by `requests`
+  connection errors) did not match the token redaction pattern, because of a word-boundary issue. Env-value
+  redaction already covered the configured token, so this was defence in depth. Pattern fixed; test
+  `test_telegram_token_is_redacted_even_inside_the_bot_url`.
+* Notifications are verified outbound-only: `sendMessage` only, no polling, webhooks or commands; Freqtrade's
+  interactive Telegram stays disabled (test).
+* Encrypted off-device backups: AES-256-GCM with a scrypt-derived key; the passphrase is never stored; `.env` excluded
+  by default; `user_data/exports/`, `user_data/restore/` and `*.tmbk` are gitignored. Nothing is uploaded automatically.
+* Host watchdog: touches only `tradebot` compose-project containers, never the live profile; reads the Telegram token
+  from `.env` locally and sends only `sendMessage`.
+* The live preflight now also requires a complete, passing testnet run (`live_guard.REQUIRED_TESTNET_CHECKS`).
+* The repository is **public** on GitHub. Full-history secret scan before the first push: clean. Keep `.env*` out of git.

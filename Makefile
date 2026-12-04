@@ -28,7 +28,7 @@ EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-e
         train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
         compose-check frontend experiments experiments-verify daily testnet-plan testnet-check backup-verify \
-        restore-test backup-export telegram-test watchdog-check watchdog-install watchdog-uninstall
+        restore-test backup-export telegram-test watchdog-check watchdog-install watchdog-uninstall testnet-public
 
 help:  ## list commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -62,7 +62,7 @@ analysis:  ## Freqtrade lookahead-analysis + recursive-analysis
 
 report validate:  ## V1 metrics + V2/V3 reports, VALIDATION_GATE.json, LIVE_READINESS_REPORT.md, README status -> reports/
 	$(PY) scripts/report.py
-	$(REPORT_PY) scripts/report_v3.py
+	$(REPORT_PY) scripts/report_v4.py
 
 research:  ## V2 pre-registered research (strategy families, ML, signal study, gates, stress) -> reports/research_v2
 	$(PY) scripts/research_v2.py run
@@ -98,10 +98,11 @@ backup-export:  ## ENCRYPTED off-device export (asks for a passphrase; OUT=/path
 	@test -x .venv/bin/python || (echo "needs the local venv: make setup-local"; exit 2)
 	PYTHONPATH=backend .venv/bin/python scripts/backup_export.py export $(if $(OUT),--out "$(OUT)",)
 
-restore:  ## restore a snapshot (stops the bot first): make restore BACKUP=user_data/backups/paper/<ts>
-	@test -n "$(BACKUP)" || (echo "usage: make restore BACKUP=user_data/backups/paper/<ts>"; exit 2)
-	docker compose stop tradebot
-	$(PY) scripts/backup_cli.py restore $(MODE) $(BACKUP)
+restore:  ## restore ONE account (stops all bots first): make restore ACCOUNT=paper|ai_shadow|experiments/<ID> BACKUP=user_data/backups/<account>/<ts>
+	@test -n "$(BACKUP)" || (echo "usage: make restore ACCOUNT=paper BACKUP=user_data/backups/paper/<ts>  (docs/BACKUP_AND_RECOVERY.md)"; exit 2)
+	$(MAKE) stop
+	$(PY) scripts/backup_cli.py restore $(or $(ACCOUNT),paper) $(BACKUP)
+	@echo "Restored. The previous state was moved aside. Review, record an incident/ledger event, then: make paper"
 
 security:  ## secret scan, config hardening, pip-audit + npm audit -> reports/security_status.json
 	.venv/bin/python scripts/security_check.py
@@ -158,7 +159,7 @@ experiments:  ## V3 forward experiment accounts: status table (experimental pape
 	docker compose exec -T tradebot-scheduler python scripts/experiments.py status
 
 experiments-verify:  ## verify frozen experiment configs (hashes) - refuses edited experiments
-	$(HOSTPY) scripts/v3_experiments.py verify
+	$(PY) scripts/v3_experiments.py verify
 
 daily:  ## ONE daily monitoring command: containers+health, CPU/memory, heartbeats, experiments, data, backups, errors, risk, live lock
 	@docker ps -a --filter label=com.docker.compose.project=tradebot --format 'table {{.Names}}\t{{.Status}}'
@@ -186,6 +187,10 @@ watchdog-uninstall:  ## macOS: remove the host watchdog LaunchAgent
 
 testnet-plan:  ## list the Binance SPOT TESTNET execution checks (no network)
 	$(HOSTPY) scripts/testnet_check.py plan
+
+testnet-public:  ## no keys, no orders: verify sandbox mode selects testnet.binance.vision and that it answers
+	@test -x .venv/bin/python || (echo "run 'make setup-local' first"; exit 2)
+	.venv/bin/python scripts/testnet_check.py public
 
 testnet-check:  ## run the TESTNET checks (needs .env.testnet with TESTNET keys you created; tiny test orders, no real money)
 	@test -x .venv/bin/python || (echo "run 'make setup-local' first (the checker runs on the host so .env.testnet is never mounted into containers)"; exit 2)
