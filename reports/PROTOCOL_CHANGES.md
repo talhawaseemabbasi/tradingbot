@@ -1,0 +1,11 @@
+# Protocol change log
+
+Every change made after the protocol was written is recorded here, including whether results had been
+seen. Gate thresholds, date splits and strategy/model parameters have **not** been changed.
+
+| # | When (UTC) | Results seen? | Change | Reason | Effect on gates |
+|---|---|---|---|---|---|
+| 1 | 2026-12-03 21:02 | No model results (only a 1-month plumbing smoke test) | Enabled Freqtrade `reduce_df_footprint` (features cast to float32; OHLCV and labels stay float64) | The first development LightGBM run was OOM-killed (exit −9) in the 8 GB Docker VM | None (resource fix). All development runs were redone from scratch. |
+| 2 | 2026-12-03 ~21:20 | **Yes**, development baselines and LightGBM | Added *diagnostic* runs (`*_diag_nohalt`) that relax only the human-reset drawdown and daily-loss halts | EMA and random baselines hit the 10% drawdown halt in July 2022 and stopped trading, so they covered only the 2022 bear market. The diagnostics measure per-trade edge on identical dates across all regimes | None. Gates use the real limits. Diagnostic rows are labelled and never deployable. |
+| 3 | 2026-12-03 (after development runs) | Yes | Memory-only refactor of `TradeMindPurgedRegressor.train` (heavy work moved to a helper so exception tracebacks no longer pin training dataframes in Freqtrade's 1,000-record log buffer); ruff formatting/import-order fixes | Memory growth to ~6.7 GB during long backtests; the same leak would affect a long-running paper/live bot | None. Behaviour equivalence was verified by re-running the development LightGBM backtest with the new code and comparing trades (see research report). |
+| 4 | 2026-12-03 ~21:25 | Yes | Gate *classification* aligned with the brief: an insufficient sample is `INCONCLUSIVE` (was `FAIL`). With a small sample, `positive_net_expectancy` is `FAIL` when the whole 95% block-bootstrap CI of per-trade expectancy is below zero, otherwise `INCONCLUSIVE`. The expectancy CI is computed on all OOS trades (development + holdout combined) | The brief says inadequate samples must be marked inconclusive, and a statistically clear loss should be reported plainly rather than hidden behind "inconclusive" | Thresholds unchanged. The change cannot produce a PASS (small samples can only be INCONCLUSIVE or FAIL). |

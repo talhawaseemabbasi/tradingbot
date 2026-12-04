@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-03T20:47:21.990476+00:00",
+  "exchange": "binance",
+  "data_dir": "/workspace/user_data/data/binance",
+  "all_ok": true,
+  "files": [
+    {
+      "pair": "BTC/USDT",
+      "timeframe": "15m",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/BTC_USDT-15m.feather",
+      "sha256": "74ba9ccec072aca0fa1d9730585497069583885e8e01d99da26c4e09744cb10e",
+      "bytes": 5194746,
+      "rows": 187252,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T20:30:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "31 missing candles in 3 gaps (largest 18); exchange outages are real and are NOT filled",
+        "5 zero-volume candles"
+      ],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 31,
+      "gap_ranges": [
+        [
+          "2021-08-13T02:00:00+00:00",
+          "2021-08-13T06:15:00+00:00",
+          18
+        ],
+        [
+          "2021-09-29T07:00:00+00:00",
+          "2021-09-29T08:45:00+00:00",
+          8
+        ],
+        [
+          "2023-03-24T12:45:00+00:00",
+          "2023-03-24T13:45:00+00:00",
+          5
+        ]
+      ],
+      "largest_gap_candles": 18,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 5,
+      "incomplete_last": false,
+      "stale_seconds": 141.99047589302063,
+      "coverage_frac": 0.9998344750991814
+    },
+    {
+      "pair": "BTC/USDT",
+      "timeframe": "1h",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/BTC_USDT-1h.feather",
+      "sha256": "1b58057da46068f8bd1d33e028227cc6171ffcdd63d77247dcab70a80518e74e",
+      "bytes": 1366418,
+      "rows": 46813,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T19:00:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "7 missing candles in 3 gaps (largest 4); exchange outages are real and are NOT filled",
+        "1 zero-volume candles"
+      ],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 7,
+      "gap_ranges": [
+        [
+          "2021-08-13T02:00:00+00:00",
+          "2021-08-13T05:00:00+00:00",
+          4
+        ],
+        [
+          "2021-09-29T07:00:00+00:00",
+          "2021-09-29T08:00:00+00:00",
+          2
+        ],
+        [
+          "2023-03-24T13:00:00+00:00",
+          "2023-03-24T13:00:00+00:00",
+          1
+        ]
+      ],
+      "largest_gap_candles": 4,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 1,
+      "incomplete_last": false,
+      "stale_seconds": 2841.9904758930206,
+      "coverage_frac": 0.9998504912430585
+    },
+    {
+      "pair": "BTC/USDT",
+      "timeframe": "4h",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/BTC_USDT-4h.feather",
+      "sha256": "e745be7ad93d2c1b5effe208a70d04bc5d2d5d42aaa24e58841de6f4407e10d2",
+      "bytes": 362306,
+      "rows": 11705,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T16:00:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 0,
+      "gap_ranges": [],
+      "largest_gap_candles": 0,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 0,
+      "incomplete_last": false,
+      "stale_seconds": 2841.9904758930206,
+      "coverage_frac": 1.0
+    },
+    {
+      "pair": "ETH/USDT",
+      "timeframe": "15m",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/ETH_USDT-15m.feather",
+      "sha256": "a6e19ae969bb2809139b9b6147480660c663a2a51c35df25a0474773524f48b2",
+      "bytes": 4837338,
+      "rows": 187252,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T20:30:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "31 missing candles in 3 gaps (largest 18); exchange outages are real and are NOT filled",
+        "5 zero-volume candles"
+      ],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 31,
+      "gap_ranges": [
+        [
+          "2021-08-13T02:00:00+00:00",
+          "2021-08-13T06:15:00+00:00",
+          18
+        ],
+        [
+          "2021-09-29T07:00:00+00:00",
+          "2021-09-29T08:45:00+00:00",
+          8
+        ],
+        [
+          "2023-03-24T12:45:00+00:00",
+          "2023-03-24T13:45:00+00:00",
+          5
+        ]
+      ],
+      "largest_gap_candles": 18,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 5,
+      "incomplete_last": false,
+      "stale_seconds": 141.99047589302063,
+      "coverage_frac": 0.9998344750991814
+    },
+    {
+      "pair": "ETH/USDT",
+      "timeframe": "1h",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/ETH_USDT-1h.feather",
+      "sha256": "313dabaf561e034d11de87850f846090a9966b40520b2db54fbb180192c31374",
+      "bytes": 1254026,
+      "rows": 46813,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T19:00:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "7 missing candles in 3 gaps (largest 4); exchange outages are real and are NOT filled",
+        "1 zero-volume candles"
+      ],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 7,
+      "gap_ranges": [
+        [
+          "2021-08-13T02:00:00+00:00",
+          "2021-08-13T05:00:00+00:00",
+          4
+        ],
+        [
+          "2021-09-29T07:00:00+00:00",
+          "2021-09-29T08:00:00+00:00",
+          2
+        ],
+        [
+          "2023-03-24T13:00:00+00:00",
+          "2023-03-24T13:00:00+00:00",
+          1
+        ]
+      ],
+      "largest_gap_candles": 4,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 1,
+      "incomplete_last": false,
+      "stale_seconds": 2841.9904758930206,
+      "coverage_frac": 0.9998504912430585
+    },
+    {
+      "pair": "ETH/USDT",
+      "timeframe": "4h",
+      "present": true,
+      "path": "/workspace/user_data/data/binance/ETH_USDT-4h.feather",
+      "sha256": "5abc040a773bf4173c0b7d210fe4f0b76aeaa12c7f31d2dec52fad6d29c1032b",
+      "bytes": 327858,
+      "rows": 11705,
+      "first": "2021-08-01T00:00:00+00:00",
+      "last": "2026-12-03T16:00:00+00:00",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "duplicates": 0,
+      "misaligned": 0,
+      "missing_candles": 0,
+      "gap_ranges": [],
+      "largest_gap_candles": 0,
+      "ohlc_violations": 0,
+      "nan_rows": 0,
+      "zero_volume": 0,
+      "incomplete_last": false,
+      "stale_seconds": 2841.9904758930206,
+      "coverage_frac": 1.0
+    }
+  ],
+  "timerange_requested": "20210801-",
+  "freqtrade_version": "2026.11",
+  "source": "public OHLCV via Freqtrade download-data (CCXT)"
+}

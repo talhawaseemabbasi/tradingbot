@@ -1,0 +1,48 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+config.live.json
+config/risk.live.json
+config/compliance.json
+*.key
+*.pem
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# --- Freqtrade runtime state (paper and live are kept separate) ---
+user_data/data/
+user_data/state/
+user_data/logs/
+user_data/models/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/plot/
+user_data/notebooks/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+
+# Raw research outputs are regenerated; curated reports/*.md and reports/*.json are committed deliberately
+reports/runs/
+
+# --- Frontend ---
+frontend/node_modules/
+frontend/dist/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trademind"
+version = "0.1.0"
+description = "TradeMind AI: risk engine, validation and monitoring around Freqtrade/FreqAI (paper-first)."
+requires-python = ">=3.12"
+# Runtime dependencies are provided by Freqtrade (pinned in requirements.lock / the pinned Docker image).
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "allow_localhost: test may open sockets (in-process ASGI client only)",
+  "freqtrade: integration test that runs Freqtrade backtesting on fixture data (no network)",
+]
+timeout = 600
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["frontend", "user_data/data", "user_data/models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S311", "S603", "S607", "B008", "E501", "S608", "UP047", "SIM102", "SIM105", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+plugins = ["pydantic.mypy"]
+files = ["backend/trademind"]
+exclude = ["backend/trademind/ft/"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["trademind"]

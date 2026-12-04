@@ -1,0 +1,27 @@
+{
+  "_comment": "Copy to config/compliance.json (gitignored) and fill in ONLY with facts you have personally verified from primary sources. The live preflight refuses to start if any field is missing, if verified_by_operator is false, or if check_date is older than max_age_days. A No-Objection Certificate (NOC) or press release is NOT a license and must not be recorded as one.",
+  "exchange_id": "",
+  "legal_entity": "",
+  "jurisdiction_of_operator": "Pakistan",
+  "regulator": "PVARA",
+  "license_or_registration_reference": "",
+  "license_status_source_url": "",
+  "license_status_as_verified": "",
+  "service_available_to_operator_residence": false,
+  "spot_api_trading_permitted": false,
+  "api_key_permissions_verified": {
+    "trade_only": false,
+    "withdrawals_disabled": false,
+    "ip_restricted": false,
+    "dedicated_subaccount": false
+  },
+  "supported_order_types_verified": {
+    "market": false,
+    "stop_loss_limit_on_exchange": false
+  },
+  "tax_and_reporting_obligations_reviewed_by_owner": false,
+  "verified_by_operator": false,
+  "operator_name": "",
+  "check_date": "",
+  "max_age_days": 30
+}

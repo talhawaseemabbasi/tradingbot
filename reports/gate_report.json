@@ -1,0 +1,114 @@
+{
+  "overall": "FAIL",
+  "results": [
+    {
+      "name": "sample_size",
+      "status": "INCONCLUSIVE",
+      "observed": 39,
+      "threshold": ">= 100 closed OOS trades",
+      "note": "insufficient sample: results cannot establish an edge"
+    },
+    {
+      "name": "positive_net_expectancy",
+      "status": "FAIL",
+      "observed": -0.003146045905862581,
+      "threshold": "> 0 (net of costs)",
+      "note": "95% CI upper bound -0.00151"
+    },
+    {
+      "name": "expectancy_ci_excludes_zero",
+      "status": "INCONCLUSIVE",
+      "observed": -0.004672300059003494,
+      "threshold": "95% block-bootstrap lower bound > 0",
+      "note": "informational strictness; see README"
+    },
+    {
+      "name": "profit_factor",
+      "status": "INCONCLUSIVE",
+      "observed": 0.39315544767076854,
+      "threshold": ">= 1.5",
+      "note": ""
+    },
+    {
+      "name": "max_drawdown",
+      "status": "PASS",
+      "observed": 0.041689453325000014,
+      "threshold": "<= 0.1",
+      "note": ""
+    },
+    {
+      "name": "cost_stress",
+      "status": "INCONCLUSIVE",
+      "observed": null,
+      "threshold": "> 0 at stressed costs",
+      "note": ""
+    },
+    {
+      "name": "regime_stability",
+      "status": "INCONCLUSIVE",
+      "observed": {
+        "bull": 32,
+        "sideways": 7
+      },
+      "threshold": ">= 3 regimes with enough trades",
+      "note": ""
+    },
+    {
+      "name": "no_lookahead_bias",
+      "status": "INCONCLUSIVE",
+      "observed": null,
+      "threshold": "0 biased signals/columns",
+      "note": ""
+    },
+    {
+      "name": "tests_pass",
+      "status": "INCONCLUSIVE",
+      "observed": null,
+      "threshold": "0 failing critical tests",
+      "note": ""
+    },
+    {
+      "name": "holdout_uncontaminated",
+      "status": "PASS",
+      "observed": false,
+      "threshold": "holdout evaluated with a single config",
+      "note": ""
+    }
+  ],
+  "notes": [
+    "Gates are preregistered thresholds, not forecasts. PASS does not imply future profit.",
+    "System remains PAPER-ONLY. Do not tune parameters to pass gates.",
+    "Locked holdout has not been evaluated yet; gates use development walk-forward OOS only."
+  ],
+  "generated_at": "2026-12-03T21:19:17.823524+00:00",
+  "candidate": "TradeMindStrategy + TradeMindLGBMRegressor",
+  "strategy_fingerprint": "f678138b80d5d479",
+  "inputs": {
+    "lookahead_findings": null,
+    "critical_test_failures": null,
+    "holdout_contaminated": false,
+    "trades": 39,
+    "expectancy_ratio": -0.003146045905862581,
+    "expectancy_ci_lo": -0.004672300059003494,
+    "expectancy_ci_hi": -0.0015101371427859724,
+    "profit_factor": 0.39315544767076854,
+    "max_drawdown": 0.041689453325000014,
+    "stress_expectancy_ratio": null,
+    "regime_expectancy": {
+      "bull": {
+        "trades": 32,
+        "expectancy_ratio": -0.002628923005927069
+      },
+      "sideways": {
+        "trades": 7,
+        "expectancy_ratio": -0.0055100363055677806
+      }
+    }
+  },
+  "analysis_notes": [
+    "lookahead/recursive analysis not run"
+  ],
+  "periods_included": [
+    "development"
+  ]
+}

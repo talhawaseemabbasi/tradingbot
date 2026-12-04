@@ -1,0 +1,189 @@
+{
+  "_comment": "NON-SECRET TEMPLATE. Copy to config.live.json (gitignored) only after completing docs/LIVE_CHECKLIST.md. API keys are NEVER stored here: provide FREQTRADE__EXCHANGE__KEY / FREQTRADE__EXCHANGE__SECRET via .env.live (gitignored). Live trading is started only via `make live`, which runs the interactive preflight. The strategy also refuses entries in live mode without a valid, unexpired activation record.",
+  "bot_name": "trademind-live",
+  "dry_run": false,
+  "trading_mode": "spot",
+  "margin_mode": "",
+  "available_capital": 0,
+  "max_open_trades": 2,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "fiat_display_currency": "",
+  "timeframe": "15m",
+  "cancel_open_orders_on_exit": false,
+  "force_entry_enable": false,
+  "position_adjustment_enable": false,
+  "initial_state": "running",
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "exit_timeout_count": 0,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0,
+    "check_depth_of_market": {
+      "enabled": false,
+      "bids_to_ask_delta": 1
+    }
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "order_types": {
+    "entry": "market",
+    "exit": "market",
+    "emergency_exit": "market",
+    "force_entry": "market",
+    "force_exit": "market",
+    "stoploss": "limit",
+    "stoploss_on_exchange": true,
+    "stoploss_on_exchange_interval": 60,
+    "stoploss_on_exchange_limit_ratio": 0.99
+  },
+  "order_time_in_force": {
+    "entry": "GTC",
+    "exit": "GTC"
+  },
+  "exchange": {
+    "name": "REPLACE_WITH_VERIFIED_LICENSED_EXCHANGE",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {
+      "enableRateLimit": true
+    },
+    "ccxt_async_config": {
+      "enableRateLimit": true
+    },
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "internals": {
+    "process_throttle_secs": 5,
+    "heartbeat_interval": 60
+  },
+  "api_server": {
+    "enabled": true,
+    "listen_ip_address": "127.0.0.1",
+    "listen_port": 8081,
+    "verbosity": "error",
+    "enable_openapi": false,
+    "jwt_secret_key": "",
+    "ws_token": "",
+    "CORS_origins": [],
+    "username": "",
+    "password": ""
+  },
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
+  "db_url": "sqlite:///user_data/state/live/tradesv3.live.sqlite",
+  "dataformat_ohlcv": "feather",
+  "reduce_df_footprint": true,
+  "freqai": {
+    "enabled": true,
+    "identifier": "trademind-live-v1",
+    "purge_old_models": 4,
+    "train_period_days": 90,
+    "backtest_period_days": 7,
+    "live_retrain_hours": 24,
+    "expiration_hours": 72,
+    "save_backtest_models": false,
+    "write_metrics_to_disk": false,
+    "activate_tensorboard": false,
+    "fit_live_predictions_candles": 0,
+    "continual_learning": false,
+    "feature_parameters": {
+      "include_timeframes": [
+        "15m",
+        "1h",
+        "4h"
+      ],
+      "include_corr_pairlist": [],
+      "label_period_candles": 4,
+      "include_shifted_candles": 2,
+      "indicator_periods_candles": [
+        14,
+        48
+      ],
+      "weight_factor": 0.0,
+      "principal_component_analysis": false,
+      "use_SVM_to_remove_outliers": false,
+      "DI_threshold": 0,
+      "plot_feature_importances": 0,
+      "noise_standard_deviation": 0,
+      "buffer_train_data_candles": 0,
+      "shuffle_after_split": false,
+      "reverse_train_test_order": false
+    },
+    "data_split_parameters": {
+      "test_size": 0.0,
+      "shuffle": false
+    },
+    "model_training_parameters": {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "max_depth": 6,
+      "min_child_samples": 200,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.7,
+      "reg_lambda": 1.0,
+      "random_state": 42,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_row_wise": true,
+      "verbose": -1
+    }
+  },
+  "trademind": {
+    "mode": "live",
+    "state_dir": "user_data/state/live",
+    "risk_config": "config/risk.live.json",
+    "compliance_record": "config/compliance.json",
+    "gate_report": "reports/gate_report.json",
+    "notifications": true,
+    "strategy": {
+      "entry_margin": 0.001,
+      "exit_threshold": 0.0,
+      "stop_atr_mult": 2.0,
+      "atr_period": 14,
+      "tp_r_multiple": 1.5,
+      "max_hold_candles": 8,
+      "use_trend_filter": true,
+      "min_atr_pct": 0.002,
+      "max_atr_pct": 0.03
+    },
+    "model": {
+      "eval_days": 7,
+      "retrain_backoff_hours": 6,
+      "ood_quantile": 0.005,
+      "ood_max_frac": 0.15,
+      "promotion": {
+        "min_eval_rows": 300,
+        "min_ic": 0.0,
+        "max_mae_ratio_vs_naive": 1.05,
+        "incumbent_ic_tolerance": 0.02,
+        "min_signal_rows_for_proxy": 5
+      }
+    },
+    "backtest_missed_fill_rate": 0.0
+  }
+}

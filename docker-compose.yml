@@ -1,0 +1,106 @@
+# TradeMind AI. All ports bind to 127.0.0.1 only. Default services are PAPER (dry-run) only.
+# The live service exists only under the "live" profile and is started exclusively by `make live`
+# after the interactive preflight; it never restarts automatically.
+name: tradebot
+
+x-common: &common
+  build: .
+  image: tradebot:local
+  working_dir: /workspace
+  env_file:
+    - path: .env
+      required: true
+  volumes:
+    - ./backend:/workspace/backend:ro
+    - ./user_data:/workspace/user_data
+    - ./config:/workspace/config:ro
+    - ./config.paper.json:/workspace/config.paper.json:ro
+    - ./reports:/workspace/reports
+    - ./scripts:/workspace/scripts:ro
+    - ./tests:/workspace/tests:ro
+    - ./pyproject.toml:/workspace/pyproject.toml:ro
+    # Non-secret repo files read by tests (no .env.live / config.live.json is ever mounted here).
+    - ./config.live.example.json:/workspace/config.live.example.json:ro
+    - ./Makefile:/workspace/Makefile:ro
+    - ./docker-compose.yml:/workspace/docker-compose.yml:ro
+    - ./.gitignore:/workspace/.gitignore:ro
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+
+services:
+  # Paper trading bot (Freqtrade dry-run + FreqAI). Container name requested by the operator.
+  tradebot:
+    <<: *common
+    container_name: tradebot
+    command: >-
+      trade --config config.paper.json --strategy TradeMindStrategy
+      --freqaimodel TradeMindLGBMRegressor --logfile user_data/logs/paper/freqtrade.log
+    environment:
+      # Inside the container the API must listen on all interfaces; the host port is localhost-only.
+      FREQTRADE__API_SERVER__LISTEN_IP_ADDRESS: 0.0.0.0
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Bounded restarts: a crash loop stops instead of repeatedly restarting into an unsafe state.
+    # Risk halts and the kill switch are persisted, so a restart never re-enables entries by itself.
+    restart: on-failure:3
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/ping', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 300s
+
+  # Read-only monitoring API + dashboard (serves frontend/dist if built).
+  tradebot-api:
+    <<: *common
+    container_name: tradebot-api
+    entrypoint: ["python", "-m", "trademind.api"]
+    command: []
+    environment:
+      TRADEMIND_MODE: paper
+      TRADEMIND_API_HOST: 0.0.0.0
+      TRADEMIND_FREQTRADE_URL: http://tradebot:8080
+    volumes:
+      - ./backend:/workspace/backend:ro
+      - ./user_data:/workspace/user_data:ro
+      - ./config:/workspace/config:ro
+      - ./config.paper.json:/workspace/config.paper.json:ro
+      - ./frontend/dist:/workspace/frontend/dist:ro
+    ports:
+      - "127.0.0.1:8090:8090"
+    restart: on-failure:3
+    depends_on:
+      - tradebot
+
+  # LIVE (real money). Never started by default. `make live` runs the interactive preflight first.
+  tradebot-live:
+    <<: *common
+    profiles: ["live"]
+    container_name: tradebot-live
+    env_file:
+      - path: .env.live
+        required: false
+    command: >-
+      trade --config config.live.json --strategy TradeMindStrategy
+      --freqaimodel TradeMindLGBMRegressor --logfile user_data/logs/live/freqtrade.log
+    environment:
+      FREQTRADE__API_SERVER__LISTEN_IP_ADDRESS: 0.0.0.0
+    volumes:
+      - ./backend:/workspace/backend:ro
+      - ./user_data:/workspace/user_data
+      - ./config:/workspace/config:ro
+      - ./scripts:/workspace/scripts:ro
+      - ./reports:/workspace/reports:ro
+      # Fails (instead of silently creating an empty directory) when config.live.json is absent.
+      - type: bind
+        source: ./config.live.json
+        target: /workspace/config.live.json
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:8081:8081"
+    restart: "no"
+    stop_grace_period: 60s

@@ -1,0 +1,5 @@
+# Extra tools layered on the pinned Freqtrade image (everything else comes from the base image).
+pytest==9.2.0
+pytest-timeout==2.4.0
+httpx==0.28.1
+ruff==0.17.6

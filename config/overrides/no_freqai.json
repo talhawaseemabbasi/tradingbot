@@ -1,0 +1,4 @@
+{
+  "_comment": "Merged after config.paper.json for non-ML baselines (EMA, random, buy-and-hold).",
+  "freqai": {"enabled": false}
+}
