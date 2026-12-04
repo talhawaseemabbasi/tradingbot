@@ -1,0 +1,56 @@
+{
+  "_comment": "PRE-REGISTERED one-time cross-market evaluation of the FROZEN BO_V3@4h rule (owner-authorized Proposal A, V6). Committed BEFORE any data for the new markets was downloaded or scored. No parameter, filter, exit, cost or criterion may change after results are seen. Budget: exactly one research-simulator run and one Freqtrade run; a re-run is allowed only to fix a verified implementation defect, logged in reports/PROTOCOL_CHANGES.md with the pre-fix result preserved.",
+  "protocol_version": "cross-market-v6.0",
+  "authorized_by_owner": "V6 prompt, 2026-12-04: Proposal A authorized; Proposal B not authorized",
+  "strategy": {
+    "experiment_registry": "config/experiments/EXP_BO4H_V3_v1/registry.json",
+    "frozen_hash": "19d068d4a5b0289738628d6eeb17311a409a18e23915637e16e1b20283e3d371",
+    "config_hash": "04438780ddb07eabd6e0afdbb9d01d8c174b962d2d66250bd8ed17a2dd02dab9",
+    "family": "C3_breakout", "tf": "4h",
+    "params": {"n": 20, "exit": "donchian_half", "htf_trend": false, "quality_filter": false},
+    "rules": "entry: close > Donchian-20 high + 0.1*ATR14, volume z >= 1.5, ATR14 > ATR50; stop: 2*ATR14/close clipped to the 4h stop bounds; exit: close < Donchian-10 low (next open), stop/gap first, 100-bar time limit; no regime gate; 0.5% risk per trade",
+    "code_sha256_prefix": {"research_v3/strategies_v3.py": "86daa488a86be334", "research_v3/simulator_v3.py": "9f5d7ee292ece218",
+                           "research_v3/engine_v3.py": "3f858398f34440ac", "research/engine.py": "f79bc4995d2429e9",
+                           "research/simulator.py": "f8b8927e6075c14f", "research/features_v2.py": "c64abc18cd234fcb",
+                           "research/regimes_v2.py": "ea22c059941bc887", "user_data/strategies/TradeMindV2Strategy.py": "3646da41885c2977",
+                           "EXP_BO4H_V3_v1/registry.json": "af9b26cea5d016a2", "EXP_BO4H_V3_v1/risk.json": "e93203b4cb4aebce"}
+  },
+  "universe": {
+    "source_snapshot": "https://coinmarketcap.com/historical/20181230/ (ranks 1-20 read 2026-12-04; last weekly snapshot BEFORE the window start)",
+    "top15_by_market_cap_2018_12_30": ["BTC", "XRP", "ETH", "BCH", "EOS", "XLM", "LTC", "USDT", "BSV", "TRX", "ADA", "MIOTA", "XMR", "BNB", "DASH"],
+    "excluded_by_rule": {"BTC": "already used in development", "ETH": "already used in development", "USDT": "stablecoin", "BNB": "exchange token"},
+    "candidates": ["XRP", "BCH", "EOS", "XLM", "LTC", "BSV", "TRX", "ADA", "MIOTA", "XMR", "DASH"],
+    "binance_symbol": {"XRP": "XRPUSDT", "BCH": "BCHUSDT", "EOS": "EOSUSDT", "XLM": "XLMUSDT", "LTC": "LTCUSDT", "BSV": "BCHSVUSDT",
+                       "TRX": "TRXUSDT", "ADA": "ADAUSDT", "MIOTA": "IOTAUSDT", "XMR": "XMRUSDT", "DASH": "DASHUSDT"},
+    "data_source": "https://data.binance.vision monthly spot klines (public, free; includes delisted symbols). Only months 2018-01 .. 2025-05 are downloaded: no candle at or after 2025-06-01 is fetched.",
+    "eligibility": "continuous 4h data covering >= 36 months within 2019-01-01..2025-06-01 (gaps > 7 days end a segment) AND median daily quote volume >= 5,000,000 USDT over the covered window. Assets that delisted are KEPT for the period they traded. Eligibility is computed from data availability and volume only, before any strategy result.",
+    "never_changed_after_results": true
+  },
+  "window": {"start": "2019-01-01", "end_exclusive": "2025-06-01", "indicator_warmup_from": "2018-01-01",
+             "holdout_2025_06_01_onwards": "excluded entirely (not downloaded)"},
+  "execution": {
+    "primary_research_simulator": "the V3 research simulator, exactly as used for BO_V3@4h (which matched Freqtrade 143/143 entries, mean ratio 1.008); one position per asset",
+    "costs": {"fee_per_side": 0.001, "half_spread": 0.0002, "slippage_per_side": 0.0003, "stop_extra_slippage": 0.0005,
+              "note": "same as development (0.15%/side all-in); sensitivity reported at 2x and 3x because altcoin spreads are wider"},
+    "portfolio": "V3 combine_portfolio: 0.5% risk/trade, <= 2 open positions, <= 1% aggregate open risk, earliest entry wins, ties by asset order in this file",
+    "freqtrade_path": "secondary: Freqtrade backtest of the frozen experiment registry (TradeMindV2Strategy, 15m execution, production risk engine with the experiment risk config, 1000 USDT virtual as in V3 dual evaluation) on eligible assets still listed on Binance; delisted assets cannot be loaded by Freqtrade and are research-path only",
+    "liquidity_caveat": "OHLCV does not prove historical fill quality; costs are assumptions, not measurements"
+  },
+  "statistics": {
+    "primary_hypothesis": "H0: mean net per-trade r (fraction of equity, pooled over all eligible assets, standalone per asset) <= 0",
+    "test": "one-sided calendar-month block bootstrap (all trades entered in the same month resampled together, so cross-asset dependence is kept), 10000 draws, seed 41",
+    "alpha": 0.01,
+    "multiplicity": "single pre-specified replication test of a frozen rule on new instruments: no selection inside this experiment. Prior history (77 hypotheses, 301 trials) is acknowledged by the strict alpha and by reporting PSR and DSR(N=302)",
+    "effective_sample": "time-overlap clusters across assets and the design effect 1 + (m-1)*rho",
+    "benchmarks": ["cash", "equal-weight buy-and-hold of eligible assets", "random entries with the same exits, count and asset/year mix (200 draws)"]
+  },
+  "acceptance": {
+    "SUPPORTIVE_requires_all": ["bootstrap p <= 0.01", "pooled PF >= 1.3", "pooled mean r > 0 at 2x costs", ">= 60% of eligible assets with positive net r",
+                                "top 5 trades < 50% of pooled net profit", "no single asset > 40% of pooled net profit",
+                                "Freqtrade path (listed assets): portfolio net > 0 and PF >= 1.3"],
+    "NEGATIVE_if_any": ["pooled mean r <= 0 at base costs", "pooled PF < 1.0"],
+    "INCONCLUSIVE": "everything else (including positive but p > 0.01)",
+    "meaning": "SUPPORTIVE = supporting (not confirmatory) evidence; it approves nothing and changes no gate. NEGATIVE weakens the generalization hypothesis; it does not prove every breakout implementation unprofitable."
+  },
+  "termination_rule": "This is the last historical experiment on BO_V3@4h. Whatever the outcome, no parameter search, filter, universe expansion or re-run follows. If INCONCLUSIVE or NEGATIVE, the recommendation is to stop active strategy research and keep only the (cheap) forward paper accounts."
+}
