@@ -5,11 +5,12 @@
 Binance's own terms and your eligibility; if the site is unavailable to you, stop there and tell me. Never use a
 real (mainnet) key for any of this.
 
-**Status: PENDING.** The checker, its safety guards and the keyless sandbox check exist and work
-(`reports/testnet/testnet_public.json`: endpoints `https://testnet.binance.vision/api/v3`, reachable). The
-order-placing checks have **not** run, because they need testnet API keys that only you can create.
-**Never paste keys into a chat, an issue, a log or a commit.** The live preflight refuses to start until a complete,
-fully passing testnet run is recorded.
+**Status: PASSED on 2026-12-04 (run 21:15:00 → 21:21:17 UTC): all 11 checks, cleanup `clean`, real-clock
+reconciliation (365 s), no test-generated orders or exposure left** (`reports/testnet/testnet_check.json`). The first
+run (21:01 UTC) failed one check and its cleanup; that report is preserved as
+`reports/testnet/testnet_check_2026-12-04T2101Z_FAILED_original.json`, and the causes are explained in
+`reports/ORDER_EXECUTION_SAFETY_REVIEW.md` (V6). The testnet proves exchange API behaviour and the TradeMind order
+journal. It does **not** verify Freqtrade's live trading loop (see the table below).
 
 ## What the testnet proves, and what it does not
 
@@ -72,7 +73,7 @@ ever changed its sandbox URLs, the checker would refuse instead of continuing.
 
 ```bash
 make testnet-plan      # lists the 11 checks (no network)
-make testnet-check     # runs them on the TESTNET; places a few tiny test orders (about 2 minutes)
+make testnet-check     # runs them on the TESTNET; places a few tiny test orders (about 7 minutes: one check waits real time)
 ```
 Every check is isolated, so one failure doesn't stop the others. A cleanup step always runs: it cancels open test
 orders and sells back any test BTC bought during the run. Results are always written, even after a failure.
@@ -142,3 +143,21 @@ outside recvWindow" → sync the host clock (System Settings → General → Dat
 * The checker refuses to run unless sandbox mode is on and the endpoints are the testnet; it refuses mainnet endpoints.
 * It refuses without `--execute` and without keys. Keys are never printed or logged.
 * The live preflight requires a completed, fully passing run that includes the journal checks.
+
+## V6 changes to the checker
+
+* **`min_notional_rejected`:** builds an order that can only fail the NOTIONAL filter (price inside the
+  PERCENT_PRICE_BY_SIDE band and on the tick, quantity = LOT_SIZE minimum) and passes only on Binance code **-1013
+  `Filter failure: NOTIONAL`**. The old order (0.5 × last price) was rejected by PERCENT_PRICE_BY_SIDE instead.
+* **`duplicate_client_id_rejected`:** passes only on Binance **-2010 `Duplicate order sent.`**, not on any InvalidOrder.
+* **`journal_resolves_never_placed_order`:** runs on the **real clock** (about 6 minutes) and must stay uncertain until
+  at least 3 lookups over at least 5 minutes plus an order-history check. `--simulated-clock` exists for development
+  only, and its result can never satisfy the live guard.
+* **Cleanup:** touches only orders whose client id starts with `tmtest`/`tmtn-`. It sells exactly the test-generated
+  net position, absorbing dust from earlier runs, rounded down to the lot step, and only if it clears the minimum
+  notional. Anything left is classified as `dust_only` (quantity and value recorded) or `unresolved`. `all_passed`
+  requires cleanup `clean` or `dust_only`, and the live preflight checks this too.
+* **Errors:** recorded as exception type + Binance code + message, plus the symbol filters, quantity and notional used.
+  Never keys, headers, signatures or URLs.
+* **Read-only account reconciliation:** `.venv/bin/python scripts/testnet_reconcile.py --since <ISO time>` lists
+  test-generated orders, fills, fees and the remaining test exposure without changing anything.

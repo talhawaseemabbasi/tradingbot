@@ -22,7 +22,29 @@ host, free or paid, guarantees uninterrupted operation.**
 Install the watchdog: `make watchdog-install` (macOS LaunchAgent). Dry run: `make watchdog-check`.
 Remove: `make watchdog-uninstall`. Log: `user_data/logs/host_watchdog.log`.
 
-## 2. macOS: settings this Mac needs (measured on 2026-12-04)
+## 2. macOS: settings this Mac needs (re-measured 2026-12-04 21:27 UTC, V6)
+
+**Recorded original settings** (`pmset -g custom`):
+* AC power: `sleep 1`, `displaysleep 20`, `disksleep 10`, `womp 1`, `standby 1`, `powernap 1`.
+* Battery: `sleep 1`, `displaysleep 0`, `disksleep 10`, `womp 0`.
+* Power source: **battery, 57%, discharging**.
+* Docker Desktop `AutoStart: false`.
+* Host watchdog: not installed.
+
+Change only the AC profile: `sudo pmset -c sleep 0 disksleep 0`. **Undo:** `sudo pmset -c sleep 1 disksleep 10`.
+
+### Limits of running on a laptop
+
+* A closed lid, an empty battery, a macOS update reboot, Wi-Fi loss or a crash stops everything. The watchdog runs on
+  the same Mac, so it **cannot report a total host failure**. Only an outside signal can: e.g. noticing that the
+  daily Telegram summary did not arrive.
+* After a reboot, Docker Desktop starts only after you log in.
+* For a real-money future, exchange-side stop-loss orders (`stoploss_on_exchange: true` in the live config) keep
+  protecting open positions while the Mac is offline. TradeMind's time-limit and signal exits do **not** run while
+  it is offline.
+
+### Previous measurement
+
 
 `pmset -g` on this Mac shows **`sleep 1`**: the system sleeps after 1 minute idle, and sleep is currently held off
 only because some process is preventing it. If that process stops, the Mac sleeps and **every bot stops**. A

@@ -1,6 +1,6 @@
 # Live-readiness report
 
-Generated 2026-12-04T21:04 UTC · git `unknown` · code fingerprint `a1fd16f23a628555…`
+Generated 2026-12-04T21:32 UTC · git `unknown` · code fingerprint `2a85f334ed656f10…`
 
 ## Verdicts
 
@@ -31,7 +31,7 @@ Generated 2026-12-04T21:04 UTC · git `unknown` · code fingerprint `a1fd16f23a6
 | 7 | no unresolved data leakage | PASS | truncation test: no lookahead detected |
 | 8 | no unresolved critical defects | PASS | tests failed=0 |
 | 9 | successful prospective paper validation | PENDING | no approved strategy -> no approved prospective paper trial; 4 EXPERIMENTAL paper accounts running since 2026-12-04T19:10:29+00:00 (day 0.1/90) do not count as approved validation |
-| 10 | successful exchange reconciliation testing | PENDING | offline adversarial tests pass (tests/test_exchange_reliability.py, failed=0); testnet: FAIL; live reconciliation drill not run |
+| 10 | successful exchange reconciliation testing | PENDING | offline adversarial tests pass (tests/test_exchange_reliability.py, failed=0); testnet: PASS; live reconciliation drill not run |
 | 11 | verified security controls | PASS | security_status.json overall=PASS |
 | 12 | verified exchange authorization and account eligibility | PENDING | owner: config/compliance.json |
 | 13 | verified Pakistan compliance (PVARA) | PENDING | owner: verify licence on the regulator's register |
@@ -49,7 +49,7 @@ Generated 2026-12-04T21:04 UTC · git `unknown` · code fingerprint `a1fd16f23a6
 * Stop rule applied: no further optimisation on the development data; only prospective evidence can change the picture.
 * Execution parity (research simulator vs Freqtrade) after fixing the fee-biased stop placement: 99.2% of entries matched, mean return ratio 0.991. See EXECUTION_PARITY_REPORT.md.
 * Forward experiments: 4 isolated experimental paper accounts since 2026-12-04T19:10:29+00:00; INCONCLUSIVE until at least 90 days and 30 trades each (FORWARD_EXPERIMENTS.md).
-* Exchange reliability: adversarial offline tests pass; testnet FAIL (docs/TESTNET_SETUP.md, docs/EXCHANGE_RELIABILITY.md).
+* Exchange reliability: adversarial offline tests pass; testnet PASS (docs/TESTNET_SETUP.md, docs/EXCHANGE_RELIABILITY.md).
 * The locked holdout was not opened. The boundary audit passes (research_v3/holdout_audit.json).
 
 **Real-money verdict: NOT READY.** No strategy has statistically credible, independently validated profitability. Live trading stays locked, and the gates were not relaxed.
@@ -77,7 +77,7 @@ Requirement totals: **4 PASS, 6 FAIL, 10 PENDING** of 20. Live eligibility: **NO
 | explicit maximum capital allocation | 16 | NOT MET |
 
 * Forward experiments: 5 experimental paper accounts (incl. EXP_BO4H_V3_v1 for BO_V3@4h). Pre-registered single confirmatory test per account at a power-based trade count; at current trade frequency the first confirmatory tests are about 6-8 years away (PROSPECTIVE_VALIDATION_PROTOCOL.md).
-* Execution: write-ahead order journal with automatic lookup-based reconciliation (EXECUTION_RELIABILITY.md). Testnet: FAIL. The live preflight now refuses without a complete passing testnet run.
+* Execution: write-ahead order journal with automatic lookup-based reconciliation (EXECUTION_RELIABILITY.md). Testnet: PASS. The live preflight now refuses without a complete passing testnet run.
 * Operations: 14 databases intact; backups verified=True; restore test PASS; outages are recorded automatically.
 * Holdout: sealed, not opened. Integrity audit: rule-based families: SEALED for performance but information-exposed; ML forecasting: PARTIALLY CONTAMINATED (AI-shadow trained inside the window) (HOLDOUT_INTEGRITY.md).
 * After any legitimate future activation, routine trades within the approved strategy, capital and risk limits would run automatically. Capital increases, material strategy changes and risk-limit increases need explicit owner authorization. The system never deposits, borrows, uses leverage, or raises risk after losses.
@@ -94,3 +94,13 @@ Requirements: **4 PASS, 6 FAIL, 10 PENDING** of 20 (unchanged). Live eligibility
 * Operations: all 5 experiment accounts evaluate every candle; the Mac runs on battery with sleep after ~20 min idle on power. Owner action required (docs/OWNER_QUICKSTART.md).
 
 **Real-money verdict: NOT READY.** No strategy has credible evidence of profitability, and none can obtain it quickly from forward data. Engineering is not the bottleneck.
+
+## V6 update (testnet, cross-market validation, operations)
+
+Requirements: **4 PASS, 6 FAIL, 10 PENDING** of 20. Live eligibility: **NOT ELIGIBLE**.
+
+* Exchange testnet integration: **PASS** (11/11 checks, real-clock reconciliation, cleanup clean). It verifies exchange behaviour and the order journal, not Freqtrade's live loop (still PENDING).
+* Cross-market replication of the frozen BO_V3@4h rule: **INCONCLUSIVE**. Positive on average across 8 new markets (649 trades, PF 1.80), but not significant (p 0.050 vs 0.01), dominated by a few trades, and the realistic portfolio breached the 10% drawdown limit. No commercially usable edge is demonstrated.
+* Requirement 10 stays PENDING: testnet passed, but Freqtrade's production order loop has never run against an exchange.
+
+**Real-money verdict: NOT READY.** Active strategy research has reached its pre-registered end point.

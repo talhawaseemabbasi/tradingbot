@@ -30,7 +30,12 @@ sys.path.insert(0, str(ROOT / "backend"))
 MAGIC = b"TMBK1\n"
 CONFIG_FILES = ["config.paper.json", "config/prospective_v4.json", "config/risk.example.json",
                 "config/approved_strategies.json", "reports/research_v3/forward_ledger.json",
-                "reports/research_v4/checkpoint_log.json", "reports/ops/outages.json"]
+                "reports/research_v4/checkpoint_log.json", "reports/ops/outages.json",
+                # audit logs / manifests (V6): model promotion log of the AI shadow, cross-market protocol + results, testnet evidence
+                "user_data/models/trademind-ai-shadow-v1/trademind_registry.jsonl", "config/cross_market_v6.json",
+                "reports/CROSS_MARKET_RESULTS.json", "reports/testnet/testnet_check.json",
+                "reports/testnet/testnet_check_2026-12-04T2101Z_FAILED_original.json", "reports/EXPERIMENT_REGISTRY.json",
+                "reports/VALIDATION_GATE.json"]
 
 
 def _key(passphrase: str, salt: bytes) -> bytes:

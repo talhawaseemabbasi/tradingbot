@@ -91,3 +91,24 @@ Questions the developer tried to break, with the honest answer. A reviewer shoul
    nothing is exposed beyond localhost.
 6. Regulatory and exchange eligibility for the owner's jurisdiction (Pakistan; PVARA licensing status). A lawyer or
    compliance professional, not a software reviewer, should confirm this.
+
+## 6. V6 additions for the reviewer
+
+* **Cross-market replication** (owner-authorized, one-time): `config/cross_market_v6.json` was committed in a54bf77
+  **before** any new-market data existed locally; eligibility was fixed in a5baff8 before scoring. Results:
+  `reports/CROSS_MARKET_VALIDATION.md` / `CROSS_MARKET_RESULTS.json`, trades in `reports/research_v6/trades.csv`;
+  reproduce with `scripts/v6_cross_market.py` (download → eligibility → research → report). **Verdict INCONCLUSIVE.**
+  Please check:
+  * the universe rule and the CoinMarketCap snapshot;
+  * survivorship (XMR kept; BSV excluded by the 36-month rule);
+  * the calendar-month block bootstrap;
+  * the harness check (exact reproduction of the stored V3 statistics on BTC/ETH).
+* **Binance spot testnet:** the failed original run is preserved next to the passing run. Root causes and fixes are in
+  `reports/ORDER_EXECUTION_SAFETY_REVIEW.md` (V6). Please check:
+  * that the passing checks require exchange codes (-1013, -2010), not exception names;
+  * that the never-placed reconciliation ran on the real clock;
+  * that cleanup touches only test-generated orders.
+* **Still unverified by anyone:** Freqtrade's live order loop against a real exchange (no supported testnet mode).
+* **Git history:** a full-history scan (V6) found no credential, environment file, database or key in any of the 20
+  commits. The two pattern hits are fake tokens in test fixtures. The repository is public; local commits after
+  `41dab24` are not pushed.

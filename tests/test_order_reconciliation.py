@@ -38,7 +38,7 @@ class FakeExchange:
         self.history_extra: list[dict[str, Any]] = []
         self.base_balance: float | None = None  # spot: sells may not exceed the free base balance
 
-    def fetch_orders(self, symbol: str, since: int | None = None) -> list[dict[str, Any]]:
+    def fetch_orders(self, symbol: str, since: int | None = None, limit: int | None = None) -> list[dict[str, Any]]:
         self.calls.append(("history", symbol))
         if self.history_error:
             raise self.history_error

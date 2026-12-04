@@ -228,6 +228,10 @@ def preflight(
         missing = sorted(REQUIRED_TESTNET_CHECKS - passed)
         if not tn.get("all_passed") or not tn.get("completed") or missing:
             failures.append(f"testnet checks incomplete or failing (missing/failed: {', '.join(missing) or 'see report'})")
+        if (tn.get("cleanup") or {}).get("status") not in ("clean", "dust_only"):
+            failures.append("testnet cleanup did not finish cleanly (test-generated orders/exposure may remain)")
+        if tn.get("clock_mode") != "real":
+            failures.append("testnet reconciliation check must run on the real clock (not --simulated-clock)")
         evidence["testnet_sha256"] = _sha256_file(tn_path)
 
     for k in REQUIRED_SECRET_ENV + REQUIRED_API_ENV:

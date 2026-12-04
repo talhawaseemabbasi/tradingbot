@@ -34,3 +34,49 @@ cover this module (`tests/test_order_reconciliation.py`).
 * An `orphan_protective` sell and Freqtrade's own new stop for the same position can't both rest (the coins are locked),
   so Freqtrade's stop placement fails until it adopts the orphan. Entries stay blocked meanwhile, and the operator is
   alerted.
+
+---
+
+# V6 update: testnet failures resolved, full order-path coverage
+
+## The three testnet issues (owner's run 2026-12-04 21:01 UTC; original report preserved)
+
+| issue | root cause (verified with exchange evidence) | fix | result (run 21:15–21:21 UTC) |
+|---|---|---|---|
+| A. `min_notional_rejected: InvalidOrder` | The test order (0.00001 BTC at **0.5 × last price**) violated Binance's **PERCENT_PRICE_BY_SIDE** filter (`bidMultiplierDown` 0.5 × the 5-minute average price), so Binance answered `Filter failure: PERCENT_PRICE_BY_SIDE`, not NOTIONAL. The check correctly refused to pass it. A correctly built order (0.9 × average price, minimum lot) is rejected `{"code":-1013,"msg":"Filter failure: NOTIONAL"}`, which ccxt raises as **BadRequest** (so an error class name alone proves nothing) | the order is constructed so only NOTIONAL can fail; the check passes only on code -1013 + NOTIONAL. The duplicate-id check likewise requires -2010 "Duplicate order sent." | PASS (-1013 NOTIONAL; -2010 Duplicate) |
+| B. `cleanup incomplete: InvalidOrder` | Read-only reconciliation (`reports/testnet/testnet_reconcile_20261204T2111Z.json`): no open orders, no locked funds, **zero testnet fees**. The exit sold `filled × 0.998` (a fee guess) = 0.0001597, rounded **down** to 0.00015, leaving **0.00001 BTC (~0.48 USDT)**: one lot step, below the 5 USDT minimum notional. Cleanup then asked ccxt to round 0.00000999 BTC, and **ccxt raised InvalidOrder locally** (below the minimum precision). It was not an exchange rejection, and nothing was oversold or left open | the exit sells the exact test-generated net position (fills minus actual base fees, plus earlier test dust), rounded down; cleanup touches only `tmtest`/`tmtn-` orders, never raises on dust, classifies the residual as `clean`/`dust_only`/`unresolved`, and `all_passed` (and the live preflight) require `clean` or `dust_only` | cleanup **clean**: the earlier 0.00001 BTC dust was absorbed (0.00017 sold); remaining test exposure **0**; open test orders **0** |
+| C. 24-second run vs a 5-minute rule | The check called `reconcile()` with **simulated timestamps** (+61/+122/+183/+365 s) while only 12 s of real time passed. Production always uses the real clock (the bot loop's current time), so production could not resolve early; but the test did not prove real elapsed-time behaviour | the check now waits **real** time; `--simulated-clock` exists only for development and can never satisfy the live guard. Order-history pagination: a full page (1,000 orders) now means "cannot prove absence" | PASS on the real clock: states `not_found_once → not_found_once → not_found_once → not_placed`, 365 s elapsed, order history checked |
+
+## Coverage of Freqtrade's order paths
+
+✓ = verified; — = not applicable. "Offline" = Freqtrade's real code or the strategy with an exchange stub; "testnet" =
+ccxt + journal against Binance's sandbox; "live Freqtrade" = never run (needs a supervised live drill, i.e. real money
+and full authorization).
+
+| path | journal / risk control | offline | testnet | live Freqtrade |
+|---|---|---|---|---|
+| entry order (`execute_entry` → `create_order`) | client id + write-ahead journal; entries blocked while any order is uncertain; risk gate before every entry | ✓ (real `Binance.create_order`) | ✓ | unverified |
+| normal exit (`execute_trade_exit`) | journaled as `exit`; never blocked | ✓ | ✓ | unverified |
+| emergency / force exit (market) | journaled as `exit`; never blocked | ✓ | ✓ (market exit) | unverified |
+| exchange stop-loss (`create_stoploss`) | journaled as `stoploss`; an unknown resting stop is **never auto-cancelled** | ✓ (real `create_stoploss`) | ✓ (stop-limit rests) | unverified |
+| stop-loss replacement (Freqtrade cancels and re-creates) | the new stop is journaled; if its confirmation is lost it is found and kept (`orphan_protective`), entries blocked, operator alerted | logic ✓ | partly | unverified |
+| order refresh / status updates | Freqtrade's own `fetch_order`; the journal is not involved | upstream | ✓ (lookups) | unverified |
+| client order identifiers | `tm-` + 24 hex, ≤ 36 characters, unique; reuse refused | ✓ | ✓ (exchange echoes it) | unverified |
+| persistent order intents | risk-engine intents: one per pair; unresolved → all entries blocked | ✓ | — | unverified |
+| partial fills | tracked: Freqtrade; orphan: cancel remainder + escalate | ✓ | — | unverified |
+| unknown order state | blocked until converging evidence or operator resolution | ✓ | ✓ | unverified |
+| duplicate requests | never resent; the exchange rejects a duplicate open client id | ✓ | ✓ (-2010) | unverified |
+| concurrent submissions | journal lock; unique ids | ✓ (8 threads) | — | unverified |
+| unexpected cancellations | handled by state on lookup; a missing exchange stop for more than 10 min halts entries | ✓ | — | unverified |
+| exchange timeouts | `ambiguous` → lookup-based resolution, never resent | ✓ | ✓ (real-clock) | unverified |
+| wallet synchronisation / unexpected balances | 15-min balance and open-order check with a two-observation rule → halt + alert | ✓ | — | unverified |
+| unknown exit fills | wait for Freqtrade's `handle_onexchange_order` (30 min), then escalate | ✓ | — | unverified |
+| restart recovery | `sending` → `ambiguous` at startup; Freqtrade refreshes its known orders; risk engine reconciles before the first entry | ✓ | — | unverified |
+| database failures | entry refused if the journal can't be written; exits still sent; spot balance prevents overselling | ✓ | — | unverified |
+| kill switch / emergency stop | new entries blocked; exits and exchange stops untouched (RUNBOOK table) | ✓ | — | unverified |
+
+**Not claimed:** automatic recovery cannot resolve every exchange failure. Contradictory exchange records, lookups
+failing for 30+ minutes, unknown fills and protective orders of unknown origin always go to a human (`ACTION
+REQUIRED`), with `tm.py orders` / `resolve-order` as the manual fallback. No unsupported Freqtrade testnet override
+was used. Freqtrade's complete live loop against a real exchange remains **unverified** until a supervised
+minimal-capital drill, which requires all 20 live requirements and your explicit authorization.

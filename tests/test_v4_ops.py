@@ -230,3 +230,44 @@ def test_every_alert_says_simulated_or_real_money_and_flags_manual_action(caplog
     assert "SIMULATED, no real money] ACTION REQUIRED order_reconciliation_failed" in msgs[0]
     assert "LIVE - REAL MONEY] RISK WARNING halt:max_drawdown" in msgs[1]
     assert "SIMULATED" in msgs[2] and "ACTION REQUIRED" not in msgs[2]
+
+
+
+def test_kill_switch_and_new_halts_alert_once(tmp_path: Path) -> None:
+    from trademind.risk import killswitch
+    from trademind.risk.state import RiskStateStore
+
+    root = _state_root(tmp_path)
+    s = _sched(root)
+    s._risk_state_watch()
+    assert s.notifier.sent == []
+    killswitch.engage(root / "user_data" / "state" / "paper", "test")
+    st = RiskStateStore(root / "user_data" / "state" / "experiments" / "EXP_A_v1" / "risk_state.sqlite")
+    st.set("halts", {"max_drawdown": {"message": "x"}}, T0)
+    st.close()
+    s._risk_state_watch()
+    s._risk_state_watch()  # no duplicates
+    kinds = s.notifier.kinds()
+    assert kinds.count("kill_switch") == 1 and kinds.count("halt:max_drawdown") == 1
+
+
+def test_telegram_setup_writes_env_without_echoing_and_keeps_other_lines(tmp_path: Path, monkeypatch: Any, capsys: Any) -> None:
+    import importlib
+    import sys as _s
+
+    _s.path.insert(0, str(ROOT / "scripts"))
+    ts = importlib.import_module("telegram_setup")
+    env = tmp_path / ".env"
+    env.write_text("TRADEMIND_API_TOKEN=keepme\nTRADEMIND_TELEGRAM_CHAT_ID=old\n")
+    monkeypatch.setattr(ts, "ENV", env)
+    tok = "123456789:AAH" + "x" * 32
+    monkeypatch.setattr(ts.getpass, "getpass", lambda prompt: tok)
+    monkeypatch.setattr("builtins.input", lambda prompt: "y")
+    replies = {"getMe": {"ok": True, "result": {"username": "tm_bot"}},
+               "getUpdates": {"ok": True, "result": [{"message": {"chat": {"id": 42, "type": "private", "first_name": "T"}}}]}}
+    monkeypatch.setattr(ts, "call", lambda token, method: replies[method])
+    assert ts.main() == 0
+    text = env.read_text()
+    assert "TRADEMIND_API_TOKEN=keepme" in text and f"TRADEMIND_TELEGRAM_BOT_TOKEN={tok}" in text
+    assert "TRADEMIND_TELEGRAM_CHAT_ID=42" in text and "=old" not in text
+    assert tok not in capsys.readouterr().out and (env.stat().st_mode & 0o777) == 0o600

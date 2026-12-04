@@ -1,90 +1,87 @@
 # Owner quickstart: what YOU need to do
 
-Plain-language checklist. Everything else runs automatically. Nothing here trades real money: live trading is locked
-and stays locked until every one of the 20 requirements passes and you explicitly authorize it.
+Everything else runs automatically. Nothing here trades real money: live trading is locked and stays locked until all
+20 requirements pass **and** you explicitly authorize it.
 
-## Today (about 15 minutes)
+## Where things stand (2026-12-04)
 
-### 1. Keep the Mac awake while plugged in (most important)
+* **Binance spot testnet:** done. You set up the keys, and all 11 checks passed after the V6 fixes. Nothing more to do.
+* **Strategy evidence:** no strategy has shown a usable edge. The best one (BO_V3@4h) was re-tested on 8 other
+  coins: **INCONCLUSIVE** (positive on average, but not statistically reliable, carried by a few big trades, and its
+  realistic portfolio hit the 10% loss limit). See `reports/CROSS_MARKET_VALIDATION.md`.
+* **5 experiment accounts:** running on simulated money, collecting evidence. Expect very few trades.
 
-Measured on 2026-12-04, your Mac:
-* was running on **battery** (63%, discharging);
-* on power, it is set to **sleep about 20 minutes after your last activity** (`sleep 1`, `displaysleep 20`).
+## 1. Today: keep the Mac running (most important; about 10 minutes)
 
-When it sleeps, every bot stops and the experiments record downtime.
+Measured 2026-12-04 21:27 UTC: the Mac was **on battery (57%, about 5 h 40 min left)**. On power it is set to sleep
+**about 20 minutes after your last activity**. Battery empty or sleep = every bot stops.
 
-1. **Plug the Mac into power** and keep the **lid open** (a closed MacBook lid sleeps the Mac).
-2. Open **Terminal** and run (it asks for your Mac password):
+1. **Plug the Mac into power** and keep the **lid open**.
+2. Terminal (asks for your Mac password):
    ```bash
-   sudo pmset -c sleep 0          # on charger: never sleep (the screen can still turn off)
-   sudo pmset -c disksleep 0      # on charger: keep the disk awake
-   pmset -g custom                # check: under "AC Power" you should now see "sleep 0"
+   sudo pmset -c sleep 0 disksleep 0     # on charger only: never sleep (the screen may still turn off)
+   pmset -g custom                       # check: under "AC Power" -> sleep 0, disksleep 0
    ```
-   **To undo** (back to how it was): `sudo pmset -c sleep 1 && sudo pmset -c disksleep 10`.
-   These change only the "on charger" profile. On battery the Mac still sleeps normally, which protects the battery.
-3. **Docker Desktop** → Settings (gear) → General → tick **"Start Docker Desktop when you sign in"**.
-4. Check everything is fine: in Terminal, `cd ~/dev/tradingbot && make daily`. The last line should say
-   `all checks OK`. For about a day after 2026-12-04 it will still list two already-fixed log errors.
+   **Undo** (your original values, recorded 2026-12-04): `sudo pmset -c sleep 1 disksleep 10`.
+   Battery behaviour is not changed.
+3. **Docker Desktop** → Settings → General → tick **"Start Docker Desktop when you sign in"** (it is currently **off**).
+4. **Watchdog** (alerts and auto-restarts if a bot or Docker stalls):
+   ```bash
+   cd ~/dev/tradingbot && make watchdog-install
+   ```
+   Remove any time: `make watchdog-uninstall`. If the whole Mac is off, nothing on it can alert you; only Telegram
+   *silence* will tell you (see "Limits" in `docs/ALWAYS_ON_DEPLOYMENT.md`).
 
-### 2. Optional, recommended: the watchdog
+## 2. Today: Telegram (about 5 minutes)
+
+Follow `docs/TELEGRAM_SETUP.md`. In short: create a bot with @BotFather → send it "hi" → `make telegram-setup` (hidden
+prompt, never paste the token anywhere else) → `docker compose up -d --force-recreate tradebot tradebot-scheduler` →
+`make telegram-test`.
+
+## 3. Weekly: an off-computer backup (2 minutes)
 
 ```bash
-cd ~/dev/tradingbot && make watchdog-install
+cd ~/dev/tradingbot
+make backup && make backup-export OUT=/Volumes/<your USB drive>
 ```
-Every 5 minutes it checks Docker and restarts a stuck bot. With Telegram set up, it messages you when Docker is down.
-Remove it any time with `make watchdog-uninstall`.
+Choose a passphrase (12+ characters) and keep it in your password manager. Without it, the backup can't be opened.
 
-### 3. Optional: Telegram alerts on your phone
-
-Follow `docs/TELEGRAM_SETUP.md` (5 minutes). Every message says **SIMULATED, no real money** (or, only after a future
-authorized live start, **REAL MONEY**). Messages that need you say **ACTION REQUIRED**.
-
-## This week
-
-### 4. Binance spot testnet (test money only)
-
-Follow `docs/TESTNET_SETUP.md`. In short:
-1. go to https://testnet.binance.vision and create a testnet API key;
-2. put it in the file `.env.testnet` (never paste it into a chat);
-3. run `make testnet-public`, then `make testnet-check`.
-
-This proves the order-handling code against the real Binance test API. It is **not** a profit test.
-
-### 5. An encrypted backup off this computer
-
-Plug in a USB drive, then:
-```bash
-make backup && make backup-export OUT=/Volumes/<your USB drive name>
-```
-Choose a passphrase of 12+ characters and store it in your password manager: without it, the backup can't be opened.
-Repeat weekly.
-
-## Decisions only you can make (no rush)
-
-| decision | what it means | where |
-|---|---|---|
-| Approve the **independent evidence proposal**? | a one-time, pre-registered test of BO_V3@4h on other coins. The fastest way to learn the edge is probably **not** real; it can't approve anything by itself | `reports/INDEPENDENT_EVIDENCE_PROPOSAL.md` |
-| Approve **anytime-valid monitoring** (prospective-v5.0)? | a slightly faster, still statistically valid way to evaluate the 5 accounts. Only possible **before** they trade | `reports/PRACTICAL_VALIDATION_REVIEW.md` section 4 |
-| Push the local commits to GitHub? | the repository is **public**; nothing is pushed without your OK | ask me |
-
-## Every day (1 minute)
+## 4. Daily: one command (1 minute)
 
 ```bash
 cd ~/dev/tradingbot && make daily
 ```
-`all checks OK` = nothing to do. Otherwise read the `[ATTN]` lines. Most explain themselves, and
-`docs/RUNBOOK.md` covers each one. Emergency: `make kill` blocks new entries (positions stay protected).
+It answers:
+* is everything running (containers, heartbeats)?
+* are the 5 experiments healthy, and did they trade (closed/open counts, equity)?
+* is data current? are backups current and verified?
+* was there any error or risk limit?
+* is live trading still locked?
+
+The last line `all checks OK` means nothing to do; otherwise read the `[ATTN]` lines (`docs/RUNBOOK.md` explains each).
+`make experiments` shows just the account table.
+
+## Emergency commands: what happens to positions
+
+| command | new trades | open (simulated) positions | protective stop orders |
+|---|---|---|---|
+| `make kill` | blocked (stays blocked after restarts) | still managed: stops and exits keep working | untouched |
+| `make stop` | none (bots stopped) | **not managed** while stopped, and **not sold**. They resume on `make paper` | stay on the exchange (live only; none today) |
+| `make emergency-stop` | blocked, then all trading bots stopped | **not managed, not sold**. Nothing is ever liquidated automatically | stay on the exchange (live only) |
+
+Resume: `make paper` (and `make unkill` after you've checked why you stopped).
 
 ## What to expect
 
-* The 5 experiment accounts trade rarely (about 1–6 times a month each). Expect weeks with no trades, and early losses
-  are normal even for a good strategy.
-* The first review date is **2027-03-04** (day 90). It is an operational check, not an approval.
-* **Honest outlook:** no strategy is currently proven profitable, and forward evidence alone will take years. Real money
-  stays locked. See `reports/PRACTICAL_VALIDATION_REVIEW.md`.
+* Few trades: about 1–6 a month per account. Weeks with none are normal, and so are early losses.
+* Day 90 (2027-03-04) is an operational review, **not** proof of profitability.
+* **Honest outlook:** with the evidence so far, real-money trading is not justified, and more strategy research is
+  not recommended (see `reports/LIVE_READINESS_REPORT.md`, V6). The experiments can keep running cheaply as passive
+  monitoring.
 
-## Later, only if a strategy ever qualifies
+## Only if a strategy ever qualifies (not now)
 
-Legal and compliance check for your country (Pakistan, PVARA), an independent qualified review, a dedicated always-on
-machine (`docs/ALWAYS_ON_DEPLOYMENT.md`), and trade-only exchange API keys with withdrawals disabled and IP
-restriction. You will never be asked to paste keys into a chat.
+Pakistan regulatory check (current PVARA status from the regulator itself; a Binance testnet account proves nothing
+about real-account eligibility or licensing), an independent qualified review, an always-on machine
+(`docs/ALWAYS_ON_DEPLOYMENT.md`), and trade-only exchange keys with withdrawals disabled and IP restriction. You will
+never be asked to paste keys into a chat.

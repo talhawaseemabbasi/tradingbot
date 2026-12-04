@@ -131,6 +131,34 @@ class Scheduler:
             self.notifier.send("bot_recovered", f"{self.mode} bot heartbeat is fresh again")
         self.state["alerts"]["bot_unresponsive"] = stale
         self.state["bot_heartbeat_age_s"] = age
+        self._risk_state_watch()
+
+    def _risk_state_watch(self) -> None:
+        """Alert once when the main bot's kill switch is engaged/released or a new halt appears (all accounts)."""
+        from trademind.risk import killswitch
+
+        for label, d in ops.state_dirs(self.root).items():
+            kill = killswitch.is_engaged(d)
+            key = f"kill_{label}"
+            if kill and not self.state["alerts"].get(key):
+                self.notifier.send("kill_switch", f"{label}: KILL SWITCH ENGAGED - new entries blocked; existing positions "
+                                                  "keep their stops and exits")
+            if not kill and self.state["alerts"].get(key):
+                self.notifier.send("kill_switch_released", f"{label}: kill switch released")
+            self.state["alerts"][key] = kill
+            db = d / "risk_state.sqlite"
+            halts = []
+            if db.exists():
+                st = RiskStateStore(db, read_only=True)
+                try:
+                    halts = sorted(st.get("halts", {}) or {})
+                finally:
+                    st.close()
+            seen = set(self.state["alerts"].get(f"halts_{label}", []))
+            for h in halts:
+                if h not in seen:
+                    self.notifier.send(f"halt:{h}", f"{label}: risk limit reached ({h}) - new entries halted until reviewed")
+            self.state["alerts"][f"halts_{label}"] = halts
 
     def data_sync(self, now: datetime) -> dict[str, Any]:
         # Normally the last 30 days; after a long outage, backfill from the last stored candle so no gap remains.
@@ -293,6 +321,8 @@ class Scheduler:
 
         if period == "weekly" and now.weekday() != 0:
             return None
+        if period == "monthly" and now.day != 1:
+            return None
         lines = []
         for e in X.summary(self.root, now)["experiments"]:
             if e["status"] == "not_started":
@@ -300,7 +330,8 @@ class Scheduler:
             pf = "n/a" if e.get("profit_factor") is None else f"{e['profit_factor']:.2f}"
             lines.append(f"{e['experiment_id']}: {e['status']}, day {e['days_elapsed']:.0f}, {e['closed_trades']} trades, "
                          f"net {e['net_pnl_usdt']:+.2f} USDT, PF {pf}, maxDD {e['max_drawdown'] or 0:.1%}")
-        title = "daily experiment summary" if period == "daily" else "weekly strategy comparison"
+        title = {"daily": "daily experiment summary", "weekly": "weekly strategy comparison",
+                 "monthly": "monthly experiment summary"}[period]
         self.notifier.send(f"experiments_{period}", f"{title} - SIMULATED experimental paper (descriptive, not validation)",
                            {"accounts": "\n" + "\n".join(lines)})
         return {"accounts": len(lines)}
@@ -374,6 +405,7 @@ class Scheduler:
             ("experiments_report", timedelta(hours=1), 25, None, self.experiments_report),
             ("experiments_daily", timedelta(days=1), 8, 0, lambda n: self.experiments_digest(n, "daily")),
             ("experiments_weekly", timedelta(days=7), 9, 0, lambda n: self.experiments_digest(n, "weekly")),
+            ("experiments_monthly", timedelta(days=28), 10, 0, lambda n: self.experiments_digest(n, "monthly")),
             ("integrity", timedelta(days=1), 30, 0, self.integrity_job),
             ("backup_verify", timedelta(days=1), 35, 0, self.backup_verify),
             ("restore_test", timedelta(days=1), 45, 0, self.restore_job),

@@ -1,4 +1,6 @@
-# Execution reliability: order submission, ambiguity and reconciliation (V4, amended in V5)
+# Execution reliability: order submission, ambiguity and reconciliation (V4, amended in V5 and V6)
+
+> **V6 status:** Binance spot testnet **PASSED** (all 11 checks, real-clock reconciliation, cleanup clean; run 2026-12-04 21:15–21:21 UTC). Freqtrade's live loop is still **unverified** (no supported testnet mode). Full path-by-path coverage: `ORDER_EXECUTION_SAFETY_REVIEW.md` (V6 section).
 
 > V5 amendments (`reports/ORDER_EXECUTION_SAFETY_REVIEW.md`): stricter evidence before `not_placed`; protective sells are never auto-cancelled; journal lock for concurrent submissions; runtime check that the wrapper is installed.
 

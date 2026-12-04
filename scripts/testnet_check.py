@@ -33,14 +33,14 @@ PAIR = "BTC/USDT"
 CHECKS = [
     ("sandbox_guard", "client is in sandbox mode and every API URL points at testnet.binance.vision"),
     ("permissions", "account can trade spot; no margin/futures used (withdrawal permission cannot be read on testnet)"),
-    ("min_notional_rejected", "an order below the exchange minimum is rejected (no partial state left)"),
+    ("min_notional_rejected", "valid price (inside the band, on the tick) + minimum lot, notional < minimum -> exchange code -1013 NOTIONAL"),
     ("limit_order_lifecycle", "far-from-market limit buy with our clientOrderId: create -> fetch by clientOrderId -> cancel"),
-    ("duplicate_client_id_rejected", "a second open order with the SAME clientOrderId is rejected by the exchange"),
+    ("duplicate_client_id_rejected", "a second open order with the SAME clientOrderId is rejected (exchange says Duplicate)"),
     ("lookup_after_ambiguous_timeout", "an order can be found by clientOrderId alone (recovery path after a timeout)"),
     ("market_buy_and_exchange_stop", "tiny market buy, then a stop-loss-limit sell on the exchange, verify it is open, cancel it"),
     ("emergency_market_exit", "market-sell the test position back to USDT; no open orders remain"),
     ("journal_client_id_roundtrip", "TradeMind order journal assigns+records the client id; exchange echoes the same id"),
-    ("journal_resolves_never_placed_order", "order that never reached Binance -> NOT_PLACED only after >= 3 lookups over 5 min + history check"),
+    ("journal_resolves_never_placed_order", "order that never reached Binance -> NOT_PLACED only after >= 3 lookups over >= 5 REAL minutes + history check"),
     ("journal_cancels_orphan_open_order", "order accepted but response 'lost' -> found by client id, cancelled automatically"),
 ]
 
@@ -96,63 +96,133 @@ def public_check() -> dict[str, Any]:
             "server_time_skew_s": round(skew, 2), "btc_usdt_listed": PAIR in m}
 
 
-def run(execute: bool) -> dict[str, Any]:
+PREFIXES = ("tmtest", "tmtn-")  # every order this checker sends uses one of these client-id prefixes
+TRACK_WINDOW = timedelta(hours=23)  # Binance allOrders time windows are limited; stay inside 24 h
+
+
+def is_test(coid: Any) -> bool:
+    return bool(coid) and str(coid).startswith(PREFIXES)
+
+
+def floor_qty(ex: Any, qty: float, step: float) -> float:
+    """Round DOWN to the lot step (ccxt truncates for Binance); 0 when below one step (never raises on dust)."""
+    if qty < step - 1e-15:
+        return 0.0
+    return float(ex.amount_to_precision(PAIR, qty + 1e-15))
+
+
+def exchange_error(e: BaseException) -> dict[str, Any]:
+    """Sanitized error: exception class, Binance code and message only (never headers, URLs or keys)."""
+    import re as _re
+
+    msg = str(e)
+    m = _re.search(r'"code"\s*:\s*(-?\d+)\s*,\s*"msg"\s*:\s*"([^"]*)"', msg)
+    code, text = (int(m.group(1)), m.group(2)) if m else (None, msg.replace("binance ", "", 1)[:200])
+    return {"type": type(e).__name__, "code": code, "msg": text[:200]}
+
+
+def symbol_filters(ex: Any, symbol_id: str) -> dict[str, Any]:
+    info = ex.public_get_exchangeinfo({"symbol": symbol_id})["symbols"][0]
+    f = {x["filterType"]: x for x in info["filters"]}
+    return {"tick": float(f["PRICE_FILTER"]["tickSize"]), "min_qty": float(f["LOT_SIZE"]["minQty"]),
+            "step": float(f["LOT_SIZE"]["stepSize"]), "min_notional": float(f["NOTIONAL"]["minNotional"]),
+            "bid_down": float(f["PERCENT_PRICE_BY_SIDE"]["bidMultiplierDown"]),
+            "bid_up": float(f["PERCENT_PRICE_BY_SIDE"]["bidMultiplierUp"]),
+            "market_lot": {k: f.get("MARKET_LOT_SIZE", {}).get(k) for k in ("minQty", "stepSize")}}
+
+
+def test_exposure(ex: Any, since: datetime) -> dict[str, Any]:
+    """Net base-asset position created by test-generated orders since `since` (fills minus base-denominated fees)."""
+    base = PAIR.split("/")[0]
+    ms = int(since.timestamp() * 1000)
+    orders = ex.fetch_orders(PAIR, ms, 1000)
+    ids = {str(o["id"]) for o in orders if is_test(o.get("clientOrderId"))}
+    trades = [t for t in ex.fetch_my_trades(PAIR, ms, 1000) if str(t.get("order")) in ids]
+    net = 0.0
+    for t in trades:
+        fee = t.get("fee") or {}
+        fee_base = float(fee.get("cost") or 0) if fee.get("currency") == base else 0.0
+        net += (float(t["amount"]) - fee_base) if t["side"] == "buy" else -float(t["amount"])
+    open_test = [o for o in ex.fetch_open_orders(PAIR) if is_test(o.get("clientOrderId"))]
+    return {"net_base": round(net, 12), "fills": len(trades), "test_orders": len(ids), "open_test_orders": len(open_test),
+            "history_complete": len(orders) < 1000, "open_test_order_ids": [str(o["id"]) for o in open_test]}
+
+
+def run(execute: bool, real_clock: bool = True) -> dict[str, Any]:
     if not execute:
         raise SystemExit("add --execute to place tiny TESTNET orders")
     sys.path.insert(0, str(ROOT / "backend"))
     from trademind.ft import order_journal as OJ
 
     ex = make_client()
-    res: dict[str, Any] = {"started_at": datetime.now(UTC).isoformat(), "exchange": "binance spot TESTNET",
+    started = datetime.now(UTC)
+    res: dict[str, Any] = {"started_at": started.isoformat(), "exchange": "binance spot TESTNET",
                            "scope": "exchange API behaviour + TradeMind order-journal reconciliation against the real API "
                                     "semantics, via ccxt. NOT the Freqtrade production order loop (see docs/TESTNET_SETUP.md).",
-                           "checks": {}, "completed": False}
+                           "clock_mode": "real" if real_clock else "simulated", "checks": {}, "completed": False}
 
     def rec(name: str, ok: bool, detail: Any) -> None:
         res["checks"][name] = {"ok": bool(ok), "detail": detail}
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {str(detail)[:120]}")
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {str(detail)[:150]}", flush=True)
 
     def attempt(name: str, fn: Any) -> Any:
         try:
             return fn()
         except Exception as e:  # noqa: BLE001 - record and continue; cleanup runs in `finally`
-            rec(name, False, f"{type(e).__name__}: {str(e)[:150]}")
+            rec(name, False, {"error": exchange_error(e)})
             return None
 
     rec("sandbox_guard", True, "sandbox mode on; spot endpoints on testnet.binance.vision")
     m: dict[str, Any] = {}
     base = PAIR.split("/")[0]
-    start_base = 0.0
+    window_start = started - TRACK_WINDOW
     try:
         ex.load_markets()
         m = ex.market(PAIR)
-        start_base = float(ex.fetch_balance().get(base, {}).get("total") or 0.0)
+        flt = symbol_filters(ex, m["id"])
+        res["symbol_filters"] = flt
+        prior = test_exposure(ex, window_start)  # test-generated exposure left by earlier runs (e.g. dust)
+        res["prior_test_exposure"] = prior
         acct = ex.private_get_account()
         rec("permissions", bool(acct.get("canTrade")), {"canTrade": acct.get("canTrade"), "accountType": acct.get("accountType")})
         px = float(ex.fetch_ticker(PAIR)["last"])
-        min_cost = float((m.get("limits", {}).get("cost", {}) or {}).get("min") or 5.0)
-        lim_px = float(ex.price_to_precision(PAIR, px * 0.7))
-        amt = float(ex.amount_to_precision(PAIR, (min_cost * 1.5) / lim_px))
+        avg = float(ex.public_get_avgprice({"symbol": m["id"]})["price"])
 
         def min_notional() -> None:
+            # Price well inside the PERCENT_PRICE_BY_SIDE band and on the tick; quantity = LOT_SIZE minimum (on the step):
+            # ONLY the NOTIONAL filter can fail. The exchange must reject it with -1013 "Filter failure: NOTIONAL".
+            price = float(ex.price_to_precision(PAIR, avg * 0.9))
+            qty = float(ex.amount_to_precision(PAIR, flt["min_qty"]))
+            notional = price * qty
+            ok_price = flt["bid_down"] * avg < price < flt["bid_up"] * avg
+            detail = {"price": price, "qty": qty, "notional": round(notional, 4), "min_notional": flt["min_notional"],
+                      "price_within_band": ok_price}
+            if not ok_price or notional >= flt["min_notional"]:
+                rec("min_notional_rejected", False, {**detail, "error": "test order not constructed as intended"})
+                return
             try:
-                ex.create_order(PAIR, "limit", "buy", ex.amount_to_precision(PAIR, 0.00001), ex.price_to_precision(PAIR, px * 0.5),
-                                {"newClientOrderId": cid()})
-                rec("min_notional_rejected", False, "order below minimum was accepted")
+                o = ex.create_order(PAIR, "limit", "buy", qty, price, {"newClientOrderId": cid()})
+                ex.cancel_order(o["id"], PAIR)
+                rec("min_notional_rejected", False, {**detail, "error": "order below minimum notional was ACCEPTED"})
             except Exception as e:  # noqa: BLE001
-                rec("min_notional_rejected", "NOTIONAL" in str(e).upper() or "MIN" in str(e).upper(), type(e).__name__)
+                err = exchange_error(e)
+                rec("min_notional_rejected", err["code"] == -1013 and "NOTIONAL" in err["msg"].upper(), {**detail, "rejection": err})
         attempt("min_notional_rejected", min_notional)
+
+        lim_px = float(ex.price_to_precision(PAIR, max(px * 0.7, flt["bid_down"] * avg * 1.05)))
+        amt = float(ex.amount_to_precision(PAIR, (flt["min_notional"] * 1.5) / lim_px))
 
         def lifecycle() -> None:
             c1 = cid()
             o = ex.create_order(PAIR, "limit", "buy", amt, lim_px, {"newClientOrderId": c1})
             found = ex.fetch_order(o["id"], PAIR)
-            rec("limit_order_lifecycle", found["status"] == "open", {"status": found["status"]})
+            rec("limit_order_lifecycle", found["status"] == "open", {"status": found["status"], "qty": amt, "price": lim_px})
             try:
                 ex.create_order(PAIR, "limit", "buy", amt, lim_px, {"newClientOrderId": c1})
                 rec("duplicate_client_id_rejected", False, "duplicate clientOrderId accepted")
             except Exception as e:  # noqa: BLE001
-                rec("duplicate_client_id_rejected", True, type(e).__name__)
+                err = exchange_error(e)
+                rec("duplicate_client_id_rejected", "DUPLICATE" in err["msg"].upper(), {"rejection": err})
             by_cid = ex.private_get_order({"symbol": m["id"], "origClientOrderId": c1})
             rec("lookup_after_ambiguous_timeout", str(by_cid.get("orderId")) == str(o["id"]), {"status": by_cid.get("status")})
             ex.cancel_order(o["id"], PAIR)
@@ -169,20 +239,33 @@ def run(execute: bool) -> dict[str, Any]:
             row = next(r for r in j.rows() if r["exchange_order_id"] == str(o["id"]))
             ok = row["state"] == OJ.ACKNOWLEDGED and o.get("clientOrderId") == row["coid"]
             ex.cancel_order(o["id"], PAIR)
+            j.set_state(row["coid"], OJ.TRACKED, datetime.now(UTC))  # it is ours and handled: keep it out of later checks
             rec("journal_client_id_roundtrip", ok, {"journal_state": row["state"], "client_id_matches": o.get("clientOrderId") == row["coid"]})
         attempt("journal_client_id_roundtrip", journal_roundtrip)
 
         def journal_not_placed() -> None:
-            now = datetime.now(UTC)
+            # A journaled order whose request never reached Binance. Production rule: >= 3 not-found lookups, each
+            # >= 60 s apart, spanning >= 5 min, plus a clean order-history check. With real_clock the waits are REAL.
+            t0 = datetime.now(UTC)
             coid = j.new_coid()
-            j.begin(coid, PAIR, "buy", "market", amt, None, "entry", now)  # journaled, request "lost" before the exchange
-            j.set_state(coid, OJ.AMBIGUOUS, now)
-            time.sleep(12)  # Binance receive window (10 s) has passed
-            ev = []
-            for sec in (61, 122, 183, 365):  # V5 rule: >= 3 not-found lookups over >= 5 min + real order-history check
-                ev += OJ.reconcile(ex, j, set(), now + timedelta(seconds=sec), settle_s=60)
-            rec("journal_resolves_never_placed_order", j.get(coid)["state"] == OJ.NOT_PLACED,
-                {"state": j.get(coid)["state"], "events": [e["kind"] for e in ev]})
+            j.begin(coid, PAIR, "buy", "market", amt, None, "entry", t0)
+            j.set_state(coid, OJ.AMBIGUOUS, t0)
+            states, ev = [], []
+            offsets = (61, 122, 183, 365)
+            for off in offsets:
+                if real_clock:
+                    time.sleep(max(0.0, (t0 + timedelta(seconds=off) - datetime.now(UTC)).total_seconds()))
+                    now = datetime.now(UTC)
+                else:
+                    now = t0 + timedelta(seconds=off)
+                ev += [e["kind"] for e in OJ.reconcile(ex, j, set(), now, settle_s=60)]
+                states.append(j.get(coid)["state"])
+            final = j.get(coid)
+            premature = OJ.NOT_PLACED in states[:-1]
+            elapsed = (datetime.now(UTC) - t0).total_seconds()
+            rec("journal_resolves_never_placed_order", final["state"] == OJ.NOT_PLACED and not premature,
+                {"clock": "real" if real_clock else "simulated", "real_elapsed_s": round(elapsed),
+                 "states_after_each_lookup": states, "not_found_count": final["not_found_count"], "events": ev})
         attempt("journal_resolves_never_placed_order", journal_not_placed)
 
         def journal_orphan_open() -> None:
@@ -199,44 +282,73 @@ def run(execute: bool) -> dict[str, Any]:
         ex.create_order = raw_create  # back to the plain client for the remaining checks
 
         def stop_and_exit() -> None:
-            buy_cost = min_cost * 1.6
-            mb = ex.create_order(PAIR, "market", "buy", float(ex.amount_to_precision(PAIR, buy_cost / px)), None,
-                                 {"newClientOrderId": cid()})
+            buy_qty = float(ex.amount_to_precision(PAIR, flt["min_notional"] * 1.6 / px))
+            mb = ex.create_order(PAIR, "market", "buy", buy_qty, None, {"newClientOrderId": cid()})
             time.sleep(1)
-            filled = float(ex.fetch_order(mb["id"], PAIR).get("filled") or 0)
-            sell_amt = float(ex.amount_to_precision(PAIR, filled * 0.998))
+            o = ex.fetch_order(mb["id"], PAIR)
+            filled = float(o.get("filled") or 0)
+            fills = [t for t in ex.fetch_my_trades(PAIR, int(started.timestamp() * 1000) - 60_000, 1000)
+                     if str(t.get("order")) == str(mb["id"])]
+            fee_base = sum(float((t.get("fee") or {}).get("cost") or 0) for t in fills
+                           if (t.get("fee") or {}).get("currency") == base)
+            # Sell exactly what the tests hold: this buy (net of base fees) + earlier test dust, rounded DOWN to the step.
+            holding = filled - fee_base + max(0.0, prior["net_base"])
+            sell_amt = floor_qty(ex, holding, flt["step"])
             stop_px = float(ex.price_to_precision(PAIR, px * 0.95))
             st = ex.create_order(PAIR, "STOP_LOSS_LIMIT", "sell", sell_amt, float(ex.price_to_precision(PAIR, stop_px * 0.99)),
                                  {"stopPrice": stop_px, "newClientOrderId": cid()})
             st_open = ex.fetch_order(st["id"], PAIR)["status"] == "open"
             ex.cancel_order(st["id"], PAIR)
-            rec("market_buy_and_exchange_stop", filled > 0 and st_open, {"filled": filled, "stop_open": st_open})
+            rec("market_buy_and_exchange_stop", filled > 0 and st_open,
+                {"filled": filled, "fee_base": fee_base, "stop_qty": sell_amt, "stop_open": st_open})
             ex.create_order(PAIR, "market", "sell", sell_amt, None, {"newClientOrderId": cid()})
             time.sleep(1)
-            left = ex.fetch_open_orders(PAIR)
-            rec("emergency_market_exit", len(left) == 0, {"open_orders_left": len(left)})
+            left = [x for x in ex.fetch_open_orders(PAIR) if is_test(x.get("clientOrderId"))]
+            rec("emergency_market_exit", len(left) == 0, {"sold": sell_amt, "open_test_orders_left": len(left)})
         attempt("market_buy_and_exchange_stop", stop_and_exit)
         res["completed"] = True
     except Exception as e:  # noqa: BLE001
-        rec("run_aborted", False, f"{type(e).__name__}: {str(e)[:150]}")
-    finally:  # leave the testnet account clean even after a failure
-        cleanup: dict[str, Any] = {}
-        try:
-            for o in ex.fetch_open_orders(PAIR):
-                ex.cancel_order(o["id"], PAIR)
-                cleanup.setdefault("cancelled", []).append(o["id"])
-            extra = float(ex.fetch_balance().get(base, {}).get("total") or 0.0) - start_base
-            if m and extra > 0:
-                q = float(ex.amount_to_precision(PAIR, extra * 0.999))
-                if q * float(ex.fetch_ticker(PAIR)["last"]) > float((m.get("limits", {}).get("cost", {}) or {}).get("min") or 5.0):
-                    ex.create_order(PAIR, "market", "sell", q, None, {"newClientOrderId": cid()})
-                    cleanup["sold_back"] = q
-        except Exception as e:  # noqa: BLE001
-            cleanup["error"] = f"{type(e).__name__}: cleanup incomplete - check the testnet account"
-        res["cleanup"] = cleanup
+        rec("run_aborted", False, {"error": exchange_error(e)})
+    finally:  # leave the testnet account clean: only TEST-GENERATED orders and exposure are touched
+        res["cleanup"] = cleanup(ex, window_start, m)
     res["finished_at"] = datetime.now(UTC).isoformat()
-    res["all_passed"] = res["completed"] and all(c["ok"] for c in res["checks"].values())
+    res["all_passed"] = (res["completed"] and all(c["ok"] for c in res["checks"].values())
+                         and res["cleanup"].get("status") in ("clean", "dust_only") and res["clock_mode"] == "real")
     return res
+
+
+def cleanup(ex: Any, since: datetime, m: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {"cancelled_test_orders": 0, "sold_back_base": 0.0}
+    try:
+        for o in ex.fetch_open_orders(PAIR):
+            if is_test(o.get("clientOrderId")):  # never touch orders this checker did not create
+                ex.cancel_order(o["id"], PAIR)
+                out["cancelled_test_orders"] += 1
+        exp = test_exposure(ex, since)
+        net = exp["net_base"]
+        px = float(ex.fetch_ticker(PAIR)["last"])
+        step = float(m["precision"]["amount"]) if m else 1e-5
+        min_cost = float((m.get("limits", {}).get("cost", {}) or {}).get("min") or 5.0) if m else 5.0
+        if net >= step and net * px >= min_cost:  # tradable test exposure left: sell it once, rounded down
+            q = floor_qty(ex, net, step)
+            ex.create_order(PAIR, "market", "sell", q, None, {"newClientOrderId": cid()})
+            out["sold_back_base"] = q
+            time.sleep(1)
+            exp = test_exposure(ex, since)
+            net = exp["net_base"]
+        out["remaining_test_exposure_base"] = net
+        out["remaining_test_exposure_usdt"] = round(net * px, 4)
+        out["open_test_orders_after"] = exp["open_test_orders"]
+        tradable = net >= step and net * px >= min_cost
+        out["status"] = ("unresolved" if exp["open_test_orders"] or tradable or net < -1e-12 or not exp["history_complete"]
+                         else "clean" if abs(net) < 1e-12 else "dust_only")
+        if out["status"] == "dust_only":
+            out["dust_note"] = (f"{net:.8f} {PAIR.split('/')[0]} (~{net * px:.2f} USDT) test-generated, below lot step "
+                                f"{step} or min notional {min_cost}: not sellable on its own")
+    except Exception as e:  # noqa: BLE001
+        out["status"] = "unresolved"
+        out["error"] = exchange_error(e)
+    return out
 
 
 def write(res: dict[str, Any], name: str) -> Path:
@@ -250,10 +362,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["plan", "public", "run"])
     ap.add_argument("--execute", action="store_true")
+    ap.add_argument("--simulated-clock", action="store_true",
+                    help="development only: the never-placed check uses simulated time (all_passed is then always false)")
     a = ap.parse_args()
     if a.cmd == "plan":
         for name, desc in CHECKS:
             print(f"  {name:36} {desc}")
+        print("  (takes about 7 minutes: the never-placed reconciliation check waits real time, >= 5 min)")
         return 0
     if a.cmd == "public":
         r = {"at": datetime.now(UTC).isoformat(), **public_check()}
@@ -261,7 +376,8 @@ def main() -> int:
         print(f"wrote {write(r, 'testnet_public.json').relative_to(ROOT)} (no keys used, no orders placed)")
         return 0
     load_env_file(ROOT / ".env.testnet")
-    res = run(a.execute)
+    res = run(a.execute, real_clock=not a.simulated_clock)
+    print(f"cleanup: {res['cleanup']}")
     print(f"wrote {write(res, 'testnet_check.json').relative_to(ROOT)}  all_passed={res['all_passed']}")
     return 0 if res["all_passed"] else 1
 

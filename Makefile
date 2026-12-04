@@ -28,7 +28,7 @@ EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-e
         train research research-holdout dashboard backup restore live-check security test-local \
         dashboard status logs stop kill unkill emergency-stop risk-reset paper-report live-preflight live \
         compose-check frontend experiments experiments-verify daily testnet-plan testnet-check backup-verify \
-        restore-test backup-export telegram-test watchdog-check watchdog-install watchdog-uninstall testnet-public
+        restore-test backup-export telegram-setup telegram-test watchdog-check watchdog-install watchdog-uninstall testnet-public
 
 help:  ## list commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n", $$1, $$2}'
@@ -62,7 +62,7 @@ analysis:  ## Freqtrade lookahead-analysis + recursive-analysis
 
 report validate:  ## V1 metrics + V2/V3 reports, VALIDATION_GATE.json, LIVE_READINESS_REPORT.md, README status -> reports/
 	$(PY) scripts/report.py
-	$(REPORT_PY) scripts/report_v5.py
+	$(REPORT_PY) scripts/report_v6.py
 
 research:  ## V2 pre-registered research (strategy families, ML, signal study, gates, stress) -> reports/research_v2
 	$(PY) scripts/research_v2.py run
@@ -167,6 +167,9 @@ daily:  ## ONE daily monitoring command: containers+health, CPU/memory, heartbea
 	@test ! -f user_data/state/OPERATOR_STOPPED || echo "NOTE: operator stop marker present - run 'make paper' to resume"
 	@docker compose exec -T tradebot-scheduler python scripts/daily_check.py; rc=$$?; \
 	docker compose exec -T tradebot-scheduler python scripts/experiments.py status; exit $$rc
+
+telegram-setup:  ## one-time secure Telegram setup: hidden token prompt, finds your chat id, writes .env (docs/TELEGRAM_SETUP.md)
+	/usr/bin/python3 scripts/telegram_setup.py
 
 telegram-test:  ## send ONE test alert through the outbound-only notifier (needs TRADEMIND_TELEGRAM_* in .env; docs/TELEGRAM_SETUP.md)
 	docker compose exec -T tradebot-scheduler python scripts/telegram_test.py

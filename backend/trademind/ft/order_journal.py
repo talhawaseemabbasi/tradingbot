@@ -45,6 +45,7 @@ NOT_FOUND_ONCE, NOT_PLACED, TRACKED = "not_found_once", "not_placed", "tracked"
 ORPHAN_CANCELLED, AWAIT_FREQTRADE, ORPHAN_FILL, ORPHAN_OPEN = "orphan_cancelled", "await_freqtrade", "orphan_fill", "orphan_open"
 ORPHAN_PROTECTIVE = "orphan_protective"  # unknown resting SELL (exit/stop): never auto-cancelled
 NOT_PLACED_MIN_LOOKUPS, NOT_PLACED_MIN_SPAN_S = 3, 300.0
+HISTORY_PAGE = 1000  # Binance allOrders maximum page size
 RESOLVED_OPERATOR = "resolved_operator"
 FINAL = {REJECTED, NOT_PLACED, TRACKED, ORPHAN_CANCELLED, RESOLVED_OPERATOR}
 BLOCKING = {AMBIGUOUS, NOT_FOUND_ONCE, AWAIT_FREQTRADE, ORPHAN_FILL, ORPHAN_OPEN, ORPHAN_PROTECTIVE}
@@ -233,10 +234,15 @@ def _seen_in_history(api: Any, symbol: str, coid: str, created: datetime) -> boo
     """Independent check via the account's order history (Binance allOrders). None = could not check."""
     try:
         since = int(created.timestamp() * 1000) - 60_000
-        orders = api.fetch_orders(symbol, since)
+        orders = api.fetch_orders(symbol, since, HISTORY_PAGE)
     except Exception:  # noqa: BLE001
         return None
-    return any((o.get("clientOrderId") or (o.get("info") or {}).get("clientOrderId")) == coid for o in orders or [])
+    orders = orders or []
+    if any((o.get("clientOrderId") or (o.get("info") or {}).get("clientOrderId")) == coid for o in orders):
+        return True
+    if len(orders) >= HISTORY_PAGE:
+        return None  # a full page: later orders may be cut off (pagination) -> cannot prove absence
+    return False
 
 
 def reconcile(api: Any, journal: OrderJournal, known_order_ids: set[str], now: datetime, settle_s: float = 60.0,

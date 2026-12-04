@@ -1,7 +1,8 @@
 {
-  "started_at": "2026-12-04T21:01:21.398003+00:00",
+  "started_at": "2026-12-04T21:15:00.090200+00:00",
   "exchange": "binance spot TESTNET",
   "scope": "exchange API behaviour + TradeMind order-journal reconciliation against the real API semantics, via ccxt. NOT the Freqtrade production order loop (see docs/TESTNET_SETUP.md).",
+  "clock_mode": "real",
   "checks": {
     "sandbox_guard": {
       "ok": true,
@@ -15,18 +16,37 @@
       }
     },
     "min_notional_rejected": {
-      "ok": false,
-      "detail": "InvalidOrder"
+      "ok": true,
+      "detail": {
+        "price": 43584.47,
+        "qty": 1e-05,
+        "notional": 0.4358,
+        "min_notional": 5.0,
+        "price_within_band": true,
+        "rejection": {
+          "type": "BadRequest",
+          "code": -1013,
+          "msg": "Filter failure: NOTIONAL"
+        }
+      }
     },
     "limit_order_lifecycle": {
       "ok": true,
       "detail": {
-        "status": "open"
+        "status": "open",
+        "qty": 0.00022,
+        "price": 33855.59
       }
     },
     "duplicate_client_id_rejected": {
       "ok": true,
-      "detail": "InvalidOrder"
+      "detail": {
+        "rejection": {
+          "type": "InvalidOrder",
+          "code": -2010,
+          "msg": "Duplicate order sent."
+        }
+      }
     },
     "lookup_after_ambiguous_timeout": {
       "ok": true,
@@ -44,9 +64,16 @@
     "journal_resolves_never_placed_order": {
       "ok": true,
       "detail": {
-        "state": "not_placed",
+        "clock": "real",
+        "real_elapsed_s": 365,
+        "states_after_each_lookup": [
+          "not_found_once",
+          "not_found_once",
+          "not_found_once",
+          "not_placed"
+        ],
+        "not_found_count": 4,
         "events": [
-          "orphan_cancelled",
           "not_placed"
         ]
       }
@@ -65,20 +92,48 @@
       "ok": true,
       "detail": {
         "filled": 0.00016,
+        "fee_base": 0.0,
+        "stop_qty": 0.00017,
         "stop_open": true
       }
     },
     "emergency_market_exit": {
       "ok": true,
       "detail": {
-        "open_orders_left": 0
+        "sold": 0.00017,
+        "open_test_orders_left": 0
       }
     }
   },
   "completed": true,
-  "cleanup": {
-    "error": "InvalidOrder: cleanup incomplete - check the testnet account"
+  "symbol_filters": {
+    "tick": 0.01,
+    "min_qty": 1e-05,
+    "step": 1e-05,
+    "min_notional": 5.0,
+    "bid_down": 0.5,
+    "bid_up": 1.2,
+    "market_lot": {
+      "minQty": "0.00000000",
+      "stepSize": "0.00000000"
+    }
   },
-  "finished_at": "2026-12-04T21:01:45.171112+00:00",
-  "all_passed": false
+  "prior_test_exposure": {
+    "net_base": 1e-05,
+    "fills": 2,
+    "test_orders": 6,
+    "open_test_orders": 0,
+    "history_complete": true,
+    "open_test_order_ids": []
+  },
+  "cleanup": {
+    "cancelled_test_orders": 0,
+    "sold_back_base": 0.0,
+    "remaining_test_exposure_base": 0.0,
+    "remaining_test_exposure_usdt": 0.0,
+    "open_test_orders_after": 0,
+    "status": "clean"
+  },
+  "finished_at": "2026-12-04T21:21:17.200065+00:00",
+  "all_passed": true
 }

@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-04T21:11:53+00:00",
+  "since": "2026-12-04T20:50:00+00:00",
+  "pair": "BTC/USDT",
+  "orders_since_total": 6,
+  "test_orders": [
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:23.867Z"
+    },
+    {
+      "client_id_prefix": "tmtn-d",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:26.261Z"
+    },
+    {
+      "client_id_prefix": "tmtn-f",
+      "side": "buy",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00022,
+      "filled": 0.0,
+      "price": 34068.52,
+      "average": null,
+      "time": "2026-12-04T21:01:39.972Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "buy",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00016,
+      "filled": 0.00016,
+      "price": 48653.29,
+      "average": 48653.29,
+      "time": "2026-12-04T21:01:41.038Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "limit",
+      "status": "canceled",
+      "amount": 0.00015,
+      "filled": 0.0,
+      "price": 45773.49,
+      "average": null,
+      "time": "2026-12-04T21:01:42.775Z"
+    },
+    {
+      "client_id_prefix": "tmtest",
+      "side": "sell",
+      "type": "market",
+      "status": "closed",
+      "amount": 0.00015,
+      "filled": 0.00015,
+      "price": 48653.28,
+      "average": 48653.28,
+      "time": "2026-12-04T21:01:43.415Z"
+    }
+  ],
+  "test_fills": 2,
+  "test_bought_base": 0.00016,
+  "test_sold_base": 0.00015,
+  "test_fees_base": 0.0,
+  "test_fees_quote": 0.0,
+  "test_net_base_exposure": 1.0000000000000026e-05,
+  "test_net_base_value_usdt": 0.48400000000000126,
+  "price": 48400.0,
+  "open_orders_total": 0,
+  "open_test_orders": [],
+  "open_non_test_orders": 0,
+  "account_balances_btc_usdt": {
+    "BTC": {
+      "free": 1.00001,
+      "used": 0.0
+    },
+    "USDT": {
+      "free": 9999.5134656,
+      "used": 0.0
+    }
+  },
+  "lot_step": 1e-05,
+  "min_notional": 5.0,
+  "residual_classification": "untradable dust (below lot step or below min notional)"
+}

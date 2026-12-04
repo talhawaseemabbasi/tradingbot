@@ -1,6 +1,6 @@
 # TradeMind AI - Research Report
 
-Generated 2026-12-04T21:04:00.285897+00:00 from actual Freqtrade backtest exports. Nothing here is a forecast.
+Generated 2026-12-04T21:32:37.007434+00:00 from actual Freqtrade backtest exports. Nothing here is a forecast.
 Profitability is an unproven hypothesis; a backtest - even a good one - does not establish future profit.
 
 ## Development period (20220101 -> 20250601, identical dates and starting balance 100 USDT for every row)

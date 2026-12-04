@@ -12,8 +12,10 @@ not demonstrate a commercially usable edge.
 * **Strategy:** the exact `EXP_BO4H_V3_v1` entry (frozen_hash `19d068d4…`, config_hash `04438780…`).
   * **Harness check:** the same code on the original BTC/ETH data reproduces the stored V3 statistics exactly (157 trades,
     expectancy 0.004670), so the pipeline is unchanged.
-* **Window:** entries 2019-01-01 → 2025-06-01 (development period). Nothing at or after 2025-06-01 was downloaded; the
-  holdout was not touched.
+* **Window:** entries 2019-01-01 → 2025-06-01 (development period). The research path downloaded nothing at or after
+  2025-06-01. Freqtrade's downloader for the secondary path overshot the requested end date; those candles were
+  **never loaded or scored** (backtest evaluated only to 2025-06-01) and were deleted afterwards (PROTOCOL_CHANGES #12).
+  No strategy result exists for the holdout window.
 * **Universe:** the top 15 by market capitalisation on CoinMarketCap 2018-12-30, minus BTC, ETH, USDT and BNB, gives
   11 candidates. **Eligible (8):** XRP, BCH, EOS, XLM, LTC, TRX, ADA, XMR (delisted 2024-02, kept for the period it
   traded). **Excluded by rule:**

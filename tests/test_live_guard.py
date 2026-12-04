@@ -51,7 +51,8 @@ def make_root(tmp_path: Path) -> Path:
     (root / "reports" / "paper_evidence.json").write_text(json.dumps({"continuous_days": 90, "unresolved_incidents": False}))
     (root / "reports" / "testnet").mkdir()
     (root / "reports" / "testnet" / "testnet_check.json").write_text(json.dumps(
-        {"completed": True, "all_passed": True, "checks": {k: {"ok": True} for k in G.REQUIRED_TESTNET_CHECKS}}))
+        {"completed": True, "all_passed": True, "clock_mode": "real", "cleanup": {"status": "clean"},
+         "checks": {k: {"ok": True} for k in G.REQUIRED_TESTNET_CHECKS}}))
     return root
 
 
@@ -264,3 +265,18 @@ def test_testnet_checker_covers_every_check_the_live_guard_requires() -> None:
     import testnet_check
 
     assert {n for n, _ in testnet_check.CHECKS} >= G.REQUIRED_TESTNET_CHECKS
+
+
+
+def test_live_requires_clean_testnet_cleanup_and_real_clock(tmp_path: Path) -> None:
+    root = make_root(tmp_path)
+    tn = root / "reports" / "testnet" / "testnet_check.json"
+    good = json.loads(tn.read_text())
+    for bad, needle in (({**good, "cleanup": {"status": "unresolved"}}, "cleanup"),
+                        ({**good, "cleanup": {"error": "InvalidOrder"}}, "cleanup"),
+                        ({**good, "clock_mode": "simulated"}, "real clock")):
+        tn.write_text(json.dumps(bad))
+        res = G.preflight(root / "config.live.json", root, ENV, NOW)
+        assert not res.ok and any(needle in f for f in res.failures)
+    tn.write_text(json.dumps({**good, "cleanup": {"status": "dust_only"}}))
+    assert not any("testnet" in f for f in G.preflight(root / "config.live.json", root, ENV, NOW).failures)

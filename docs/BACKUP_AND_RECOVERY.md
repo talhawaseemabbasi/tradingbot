@@ -8,7 +8,8 @@
 | kill switch, strategy status, activation records | `user_data/state/<account>/*.json` | copied into each snapshot |
 | experiment start ledger, checkpoint log, outage log, protocol, frozen configs | `reports/`, `config/` | committed to git; also included in the encrypted export |
 | market data | `user_data/data` | **not backed up**: re-downloadable with `make data` |
-| AI shadow models | `user_data/models` | **not backed up**: the shadow bot retrains (it never trades) |
+| AI shadow models | `user_data/models` | model binaries **not backed up** (the shadow bot retrains; it never trades); its **promotion audit log** `trademind_registry.jsonl` **is** in the encrypted export (V6) |
+| audit records: experiment ledger, checkpoint log, outage log, experiment registry, validation gate, cross-market protocol and results, testnet reports (incl. the preserved failed run) | `reports/`, `config/` | local git commits + encrypted export (V6) |
 | `.env` (local credentials) | repo root | **not backed up by default**: keep a copy in your password manager. `--include-env` adds it to the encrypted export |
 | logs | `user_data/logs` | rotated; not backed up |
 

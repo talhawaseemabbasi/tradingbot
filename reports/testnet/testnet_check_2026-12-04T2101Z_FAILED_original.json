@@ -1,0 +1,84 @@
+{
+  "started_at": "2026-12-04T21:01:21.398003+00:00",
+  "exchange": "binance spot TESTNET",
+  "scope": "exchange API behaviour + TradeMind order-journal reconciliation against the real API semantics, via ccxt. NOT the Freqtrade production order loop (see docs/TESTNET_SETUP.md).",
+  "checks": {
+    "sandbox_guard": {
+      "ok": true,
+      "detail": "sandbox mode on; spot endpoints on testnet.binance.vision"
+    },
+    "permissions": {
+      "ok": true,
+      "detail": {
+        "canTrade": true,
+        "accountType": "SPOT"
+      }
+    },
+    "min_notional_rejected": {
+      "ok": false,
+      "detail": "InvalidOrder"
+    },
+    "limit_order_lifecycle": {
+      "ok": true,
+      "detail": {
+        "status": "open"
+      }
+    },
+    "duplicate_client_id_rejected": {
+      "ok": true,
+      "detail": "InvalidOrder"
+    },
+    "lookup_after_ambiguous_timeout": {
+      "ok": true,
+      "detail": {
+        "status": "NEW"
+      }
+    },
+    "journal_client_id_roundtrip": {
+      "ok": true,
+      "detail": {
+        "journal_state": "acknowledged",
+        "client_id_matches": true
+      }
+    },
+    "journal_resolves_never_placed_order": {
+      "ok": true,
+      "detail": {
+        "state": "not_placed",
+        "events": [
+          "orphan_cancelled",
+          "not_placed"
+        ]
+      }
+    },
+    "journal_cancels_orphan_open_order": {
+      "ok": true,
+      "detail": {
+        "journal_state": "orphan_cancelled",
+        "exchange_status": "CANCELED",
+        "events": [
+          "orphan_cancelled"
+        ]
+      }
+    },
+    "market_buy_and_exchange_stop": {
+      "ok": true,
+      "detail": {
+        "filled": 0.00016,
+        "stop_open": true
+      }
+    },
+    "emergency_market_exit": {
+      "ok": true,
+      "detail": {
+        "open_orders_left": 0
+      }
+    }
+  },
+  "completed": true,
+  "cleanup": {
+    "error": "InvalidOrder: cleanup incomplete - check the testnet account"
+  },
+  "finished_at": "2026-12-04T21:01:45.171112+00:00",
+  "all_passed": false
+}

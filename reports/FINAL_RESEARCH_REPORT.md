@@ -1,6 +1,6 @@
 # TradeMind AI — final research report
 
-Generated 2026-12-04T21:04 UTC · git `unknown` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
+Generated 2026-12-04T21:32 UTC · git `unknown` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
 
 ## 1. Verdicts
 
@@ -122,5 +122,5 @@ make research        # V2 (resumable; code-hashed checkpoints)
 make backtest && make analysis   # V1 Freqtrade batch + lookahead/recursive/truncation
 make test && make security && make report
 ```
-Tests: 959 run, 0 failed, 0 skipped (Docker image). Security: PASS.
+Tests: 970 run, 0 failed, 0 skipped (Docker image). Security: PASS.
 

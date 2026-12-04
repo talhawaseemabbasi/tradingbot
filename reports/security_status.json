@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T21:04:10.387354+00:00",
+  "generated_at": "2026-12-04T21:31:12.653641+00:00",
   "secret_scan": {
-    "files_scanned": 292,
+    "files_scanned": 306,
     "findings": []
   },
   "hardening_failures": [],

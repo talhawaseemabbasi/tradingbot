@@ -1,0 +1,30 @@
+{
+  "_comment": "V6 equivalence: HEAD (before the order-history pagination fix) vs working tree; development data 2024-01..2025-06",
+  "results": {
+    "EXP_BO1H_v1": {
+      "old": 98,
+      "new": 98,
+      "identical": true
+    },
+    "EXP_BO4H_v1": {
+      "old": 36,
+      "new": 36,
+      "identical": true
+    },
+    "EXP_MOM4H_v1": {
+      "old": 15,
+      "new": 15,
+      "identical": true
+    },
+    "EXP_ADAPT4H_v1": {
+      "old": 49,
+      "new": 49,
+      "identical": true
+    },
+    "EXP_BO4H_V3_v1": {
+      "old": 37,
+      "new": 37,
+      "identical": true
+    }
+  }
+}
