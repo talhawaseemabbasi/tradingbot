@@ -43,6 +43,14 @@ Automated scan results: `reports/security_status.json` (`make security`).
 * Gate code: deflated-Sharpe dispersion inflated by 1–5-trade configurations; random benchmark missing for adaptive/meta candidates; un-evaluable checks counted as FAIL → corrected (PROTOCOL_CHANGES #7; the verdict is unchanged).
 * V1: memory leak (exception tracebacks pinned training data in Freqtrade's log buffer); OOM in 8 GB Docker → fixed (behaviour equivalence verified, see FINAL report).
 
+* **SQLite across the host/VM boundary (found during the live kill-switch drill):** `make kill` ran on the host and wrote
+  to the risk database while the bot (inside the Docker VM) had it open in WAL mode. WAL shared-memory locking does not
+  work across that boundary: the host connection checkpointed and removed the WAL files, after which the bot's writes
+  went to an orphaned WAL (risk heartbeat frozen; API could not open the DB). Integrity check stayed `ok`; ~1 minute of
+  heartbeat/decision writes was lost; the bot was restarted. Fixes: operator commands that touch the databases now run
+  inside the running `tradebot` container (`make status/kill/unkill/paper-report`), the API mounts only the state
+  directory writable (needed for SQLite's lock file; code is SELECT-only), regression test added, RUNBOOK warning.
+
 ## 4. Open risks
 1. No independent external review (requirement #14).
 2. No exchange testnet run and no live reconciliation against a real account (needs owner keys).

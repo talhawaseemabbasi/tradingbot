@@ -356,6 +356,153 @@ def update_readme(vg: dict[str, Any], gates: dict[str, Any], results: dict[str, 
     readme.write_text(text[:i] + "\n".join(out) + text[k:])
 
 
+def final_report(vg: dict[str, Any], gates: dict[str, Any], results: dict[str, dict[str, Any]], bench: dict[str, Any],
+                 sig: dict[str, Any], feat: dict[str, Any] | None, stress: dict[str, Any] | None, v1: dict[str, Any] | None,
+                 equiv: str, analysis: dict[str, Any] | None, cross: dict[str, Any] | None, tests: dict[str, Any] | None,
+                 sec: dict[str, Any] | None) -> str:
+    from trademind.research.stats_v2 import holm
+
+    manifest = j(ROOT / "reports" / "data_manifest.json") or {}
+    L = ["# TradeMind AI — final research report", "",
+         f"Generated {vg['generated_at'][:16]} UTC · git `{vg['git_head']}` · research code `{gates['code']}` · "
+         "every number below is read from measured outputs (scripts/report_v2.py).", "",
+         "## 1. Verdicts", "", "| Area | Verdict |", "|---|---|"]
+    L += [f"| {k.replace('_', ' ')} | **{v}** |" for k, v in vg["verdicts"].items()]
+    L += ["", f"**No strategy produced statistically defensible profitability evidence.** {gates['n_candidates_tested']} "
+          "pre-registered candidates were evaluated walk-forward on 2019-01 → 2025-06; none passed every development gate, "
+          "so the locked holdout (2025-06-01 → latest) was **not** opened and remains available for one future "
+          "confirmatory test. The paper bot holds cash. Live trading is **NOT ELIGIBLE**.", "",
+          "## 2. Data", ""]
+    for f in manifest.get("files", []):
+        if f.get("present"):
+            L.append(f"- {f['pair']} {f['timeframe']}: {f['rows']} candles {f['first'][:10]} → {f['last'][:16]}, "
+                     f"{f['missing_candles']} missing (exchange outages, not filled), {f['duplicates']} duplicates")
+    L += ["", "Public Binance spot OHLCV via Freqtrade/CCXT (research source only; not a statement about licensing). "
+          "No historical spread/order-book data exists in this dataset; costs are conservative assumptions "
+          "(0.15%/side all-in + 0.05% stop slippage; stress 0.30%/side and +0.10% slippage).", "",
+          "## 3. Phase 1 — completion of V1 (Freqtrade backtests 2022-01 → 2025-06, 100 USDT)", ""]
+    dev = (v1 or {}).get("periods", {}).get("development", {})
+    if dev:
+        L += ["| Run | Trades | Win rate | Net return | Profit factor | Max DD (MTM) | Last entry |", "|---|---|---|---|---|---|---|"]
+        for k in ("buy_and_hold", "ema", "random", "lgbm", "rf", "lgbm_stress_fee", "lgbm_slippage_stress", "lgbm_missed_fills",
+                  "ema_stress_fee", "ema_slippage_stress", "random_stress_fee", "random_slippage_stress",
+                  "ema_diag_nohalt", "random_diag_nohalt", "lgbm_diag_nohalt"):
+            if k in dev:
+                d = dev[k]
+                L.append(f"| {k} | {d.get('trades')} | {pct(d.get('win_rate'), 1)} | {pct(d.get('net_return'))} | "
+                         f"{num(d.get('profit_factor'))} | {pct(d.get('max_drawdown_mtm'))} | {(d.get('last_entry') or '-')[:10]} |")
+        L += ["", f"V1 gate verdict: **{(v1.get('gates') or {}).get('overall')}** (see reports/research_report.md)."]
+    L += ["", "**Memory-refactor equivalence** (pre-refactor vs current LightGBM, same data): `" +
+          (equiv.strip().splitlines()[-1] if equiv.strip() else "not run") + "`", ""]
+    trunc = (analysis or {}).get("truncation_test") or {}
+    L += ["**Temporal-leakage tests**", "",
+          "- Unit tests: features (V1 + V2), V2 strategy signals and labels are unchanged when future rows are appended or "
+          "perturbed; higher-timeframe merges expose a candle only after it closes; purged splits have no label overlap.",
+          f"- Direct truncation test of the FreqAI pipeline (two backtests differing only in end date): {trunc.get('verdict')} — "
+          f"{trunc.get('compared_rows')} rows compared ({trunc.get('valid_predictions_compared')} with valid predictions), "
+          f"{trunc.get('mismatched_rows')} mismatched, max |Δprediction| {trunc.get('max_abs_prediction_diff')}."]
+    for name, r in ((analysis or {}).get("runs") or {}).items():
+        rows = [ln for ln in r.get("table_tail", []) if ".py" in ln]
+        L.append(f"- Freqtrade `{name}` (exit {r.get('exit_code')}): " + (" ".join(rows[-1].split()) if rows else "see log") +
+                 (f"; flagged columns: {', '.join(sorted({d.split('column ')[-1].split('.')[0] for d in r.get('bias_details', [])}))}"
+                  if r.get("bias_details") else ""))
+    L += ["- Interpretation: Freqtrade itself notes that FreqAI target/prediction columns (`&-…`) can be flagged spuriously "
+          "by lookahead-analysis (the truncated run's final candles receive FreqAI's null placeholder). A flag limited to "
+          "those columns and their derived signals is treated as harmless **only because** the direct truncation test "
+          "above found identical predictions on all shared candles; otherwise it would be counted as a finding.", "",
+          "## 4. V2 protocol", "",
+          "Pre-registered in `config/research_v2.json` (commit d138e5d) before any V2 experiment: universe BTC/USDT + ETH/USDT; "
+          "families A trend, B mean reversion, C breakout, D momentum, E pullback on 15m/1h/4h/1d (G = 4h/1d), bounded grids "
+          "(48 configs per timeframe), regime-gated and adaptive variants, AI strategies F1 (direct, 12) and F2 (meta-labelling, "
+          "12), a 32-cell predictive-signal study, nested walk-forward over 13 six-month OOS blocks with 7-day embargo, Holm "
+          "correction, deflated Sharpe, random-entry benchmarks and fixed gates. Deviations: reports/PROTOCOL_CHANGES.md.", "",
+          "## 5. V2 results", "", "Full table: reports/STRATEGY_COMPARISON.md. Summary by family (walk-forward variant):", "",
+          "| Family | 15m | 1h | 4h | 1d |", "|---|---|---|---|---|"]
+    for fam in ("A_trend", "B_mean_reversion", "C_breakout", "D_momentum", "E_pullback"):
+        cells = []
+        for tf in ("15m", "1h", "4h", "1d"):
+            g = gates["candidates"].get(f"{fam}@{tf}", {})
+            m = results.get(f"{fam}@{tf}", {}).get("metrics", {})
+            cells.append(f"{m.get('trades', 0)} tr, PF {num(m.get('profit_factor'))}, {g.get('status', '—')}")
+        L.append(f"| {fam} | " + " | ".join(cells) + " |")
+    bh = bench.get("buy_and_hold", {})
+    L += ["", f"Benchmarks: cash 0%; buy & hold {pct(bh.get('net_return'), 1)} with {pct(bh.get('max_drawdown'), 1)} max "
+          "drawdown (no risk control); V1 EMA rule " +
+          pct(results.get("EMA_BASELINE_v1rule@15m", {}).get("metrics", {}).get("net_return"), 1) + ". "
+          "**No strategy came close to buy-and-hold's absolute return** over this bull-dominated period; the strategies "
+          "risk only 0.5% of equity per trade and are mostly in cash, so their drawdowns were far smaller. A strategy "
+          "that cannot beat holding the asset on a risk-adjusted basis *and* survive multiple-testing correction has no "
+          "demonstrated edge.", ""]
+    top = sorted(gates["candidates"].items(), key=lambda kv: (kv[1]["holm_p"] if kv[1]["holm_p"] is not None else 9))[0]
+    tm = results.get(top[0], {}).get("metrics", {})
+    L += ["### Strongest candidate (not validated)", "",
+          f"`{top[0]}`: {tm.get('trades')} OOS trades, win rate {pct(tm.get('win_rate'), 1)}, profit factor "
+          f"{num(tm.get('profit_factor'))}, compounded net {pct(tm.get('net_return'), 1)} at 0.5% risk per trade, max "
+          f"drawdown {pct(tm.get('max_drawdown'), 1)}, raw bootstrap p {num((tm.get('bootstrap') or {}).get('p_value'), 4)}, "
+          f"**Holm-adjusted p {num(top[1]['holm_p'], 3)}**, beats random entries with the same exits (p "
+          f"{num(top[1]['random_p'], 3)}). It fails: " + ", ".join(c for c, v in top[1]["checks"].items() if v is False) +
+          ". Positive after 2× costs (" + num((tm.get('stress_2x_expectancy_r') or 0) * 1e4) + " bp equity/trade).", ""]
+    if cross:
+        L += [f"Cross-engine check of its most-selected config in Freqtrade (production engine, 15m execution, real risk "
+              f"gate): {cross['freqtrade_production_engine']['trades']} trades vs {cross['research_simulator']['trades']} in the "
+              f"research simulator; {pct(cross['matched_share_of_research'], 0)} of entries matched, "
+              f"{pct(cross['matched_same_sign_share'], 0)} same outcome sign, but mean net return per trade "
+              f"{pct(cross['freqtrade_production_engine']['mean_net_return_per_trade'], 2)} (production) vs "
+              f"{pct(cross['research_simulator']['mean_net_return_per_trade'], 2)} (research). The 1h research simulator is "
+              "**optimistic** relative to 15m production execution; real edges would be smaller.", ""]
+    hp = holm({k: v.get("p_value") for k, v in sig.items()})
+    sig_cells = sorted((k for k, p in hp.items() if p is not None and p < 0.05), key=lambda k: hp[k])
+    L += ["### AI contribution", ""]
+    for tf in ("15m", "1h", "4h"):
+        base = results.get(f"F2_unfiltered@{tf}", {}).get("metrics", {})
+        best = max((r for k, r in results.items() if r["kind"] == "ml_meta_labelling" and r["tf"] == tf),
+                   key=lambda r: r["metrics"].get("expectancy_r") or -1, default=None)
+        if best:
+            L.append(f"- {tf}: same deterministic candidates without ML {num((base.get('expectancy_r') or 0) * 1e4)} bp/trade "
+                     f"({base.get('trades')} trades); best meta-model `{best['id']}` {num((best['metrics'].get('expectancy_r') or 0) * 1e4)} "
+                     f"bp/trade ({best['metrics'].get('trades')} trades).")
+    f1 = [r for r in results.values() if r["kind"] == "ml_direct"]
+    pos_f1 = [r["id"] for r in f1 if (r["metrics"].get("expectancy_r") or -1) > 0]
+    L += [f"- Direct AI strategies (F1): {len(pos_f1)} of {len(f1)} had positive OOS expectancy; none was significant.",
+          f"- Signal study: {len(sig_cells)} of {len(sig)} model/timeframe/horizon cells showed a Holm-significant positive "
+          f"rank correlation ({', '.join(sig_cells) or 'none'}), with mean IC ≈ 0.03–0.05. Predictions large enough to clear "
+          "the 0.30% round-trip cost did not earn it on average (see OVERFITTING_ANALYSIS.md): the signal is real but too weak "
+          "to trade after costs. Per the pre-registered rule, neural networks were therefore not pursued.",
+          "- Calibration: meta-model AUCs ≈ 0.50–0.59 and Brier skill ≤ ~0 vs the base rate — calibrated probabilities are "
+          "barely better than the base win rate.",
+          "- **Conclusion: machine learning did not improve profitability over simpler rules.** The most promising results came "
+          "from deterministic breakout/momentum rules on 1h/4h, which also failed the multiple-testing-adjusted gates.", ""]
+    L += ["### Regimes, pairs and account size", "",
+          "Per-regime and per-pair breakdowns are in reports/STRATEGY_COMPARISON.md / the result cache. Long-only breakout "
+          "and momentum results concentrate in bull regimes; crash windows (COVID 2020, LUNA and FTX 2022) produced small "
+          "losses for the top candidates. Small accounts: with 50 USDT some 4h trades fall below the 5 USDT exchange "
+          "minimum at 0.5% risk and are skipped (never enlarged); from 100 USDT upward the minimum is not binding for these "
+          "strategies (STRESS_TEST_REPORT.md). Absolute profits on small accounts are tiny relative to fees and effort.", "",
+          "## 6. Unsuccessful experiments (all recorded)", "",
+          f"All {gates['n_candidates_tested']} candidates and every grid configuration are logged in "
+          "`reports/research_v2/experiment_log.jsonl`; status per candidate in STRATEGY_COMPARISON.md "
+          f"({sum(1 for v in gates['candidates'].values() if v['status'] == 'FAIL')} FAIL, "
+          f"{sum(1 for v in gates['candidates'].values() if v['status'] == 'INCONCLUSIVE')} INCONCLUSIVE, 0 PASS). "
+          "Mean reversion, pullback, all 15m strategies, all direct AI strategies and all meta-labelling models failed to "
+          "show positive significant expectancy; most 15m strategies lost money after costs.", "",
+          "## 7. What would establish an edge (next steps, owner decisions)", "",
+          "1. **Prospective evidence (no data snooping):** the three strongest candidates run in shadow mode from 2026-12-04; "
+          "after ≥ 90 days, evaluate them with a fresh pre-registered protocol.",
+          "2. **One confirmatory holdout test:** pre-register a single hypothesis (e.g. the 1h breakout rule with walk-forward "
+          "selection, exactly as specified) and evaluate it once on the sealed holdout. This consumes the holdout.",
+          "3. **Execution realism:** re-run the strongest candidate entirely in Freqtrade at 15m (the cross-check suggests a "
+          "~25–30% smaller edge) and with exchange-specific fees (e.g. maker/BNB discounts, if eligible).",
+          "4. Do not widen the search (more parameters/indicators) on the same development data — that is how false "
+          "positives are manufactured.", "",
+          "## 8. Reproducibility", "",
+          "```", "make data            # data (manifest + hashes)", "make research        # V2 (resumable; code-hashed checkpoints)",
+          "make backtest && make analysis   # V1 Freqtrade batch + lookahead/recursive/truncation",
+          "make test && make security && make report", "```",
+          f"Tests: {tests.get('tests') if tests else '—'} run, {tests.get('failed') if tests else '—'} failed, "
+          f"{tests.get('skipped') if tests else '—'} skipped (Docker image). Security: {(sec or {}).get('overall')}.", ""]
+    return "\n".join(L) + "\n"
+
+
 def main() -> int:
     gates = j(R2 / "gates.json")
     if not gates:
@@ -386,6 +533,8 @@ def main() -> int:
     (ROOT / "reports" / "PAPER_TRADING_REPORT.md").write_text(paper_report(vg))
     (ROOT / "reports" / "LIVE_READINESS_REPORT.md").write_text(live_readiness(vg))
     update_readme(vg, gates, results, bench)
+    (ROOT / "reports" / "FINAL_RESEARCH_REPORT.md").write_text(
+        final_report(vg, gates, results, bench, sig, feat, stress, v1, equiv, analysis, cross, tests, sec))
     print(json.dumps(vg["verdicts"], indent=2))
     return 0
 

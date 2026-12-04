@@ -98,6 +98,8 @@ services:
     volumes:
       - ./backend:/workspace/backend:ro
       - ./user_data:/workspace/user_data:ro
+      # SQLite WAL readers must be able to update the -shm lock file; the API code only opens read-only connections.
+      - ./user_data/state:/workspace/user_data/state
       - ./config:/workspace/config:ro
       - ./config.paper.json:/workspace/config.paper.json:ro
       - ./reports:/workspace/reports:ro

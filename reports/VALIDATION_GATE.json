@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-04T10:50:16.843510+00:00",
+  "git_head": "39cd84f",
+  "code_fingerprint": "e46923d85700495d2607848c79503e7e754227bdd30ec4e113526e6c267caea4",
+  "verdicts": {
+    "software_correctness": "INCONCLUSIVE",
+    "research_validity": "INCONCLUSIVE",
+    "profitability_evidence": "FAIL",
+    "risk_management": "INCONCLUSIVE",
+    "security": "PASS",
+    "paper_trading_validation": "INCONCLUSIVE",
+    "real_money_readiness": "FAIL"
+  },
+  "research": {
+    "overall": "NO_CANDIDATE_PASSED_DEVELOPMENT",
+    "dev_pass": [],
+    "candidates_tested": 71,
+    "holdout": "SEALED (no candidate qualified)"
+  },
+  "backtesting_status": "complete (development walk-forward); holdout sealed",
+  "cross_engine_check": {
+    "config": "C_breakout 1h n=55 vz_min=1.5 stop_atr=2.0, 2021-01-01 -> 2025-06-01, 0.15%/side",
+    "research_simulator": {
+      "trades": 364,
+      "mean_net_return_per_trade": 0.005403273806769111,
+      "win_rate": 0.27472527472527475
+    },
+    "freqtrade_production_engine": {
+      "trades": 365,
+      "mean_net_return_per_trade": 0.0039364206748046205,
+      "win_rate": 0.2410958904109589,
+      "total_profit_abs_on_100usdt": 36.64000675
+    },
+    "matched_entries_same_pair_and_hour": 345,
+    "matched_share_of_research": 0.9478021978021978,
+    "matched_return_correlation": 0.7635479578255395,
+    "matched_same_sign_share": 0.9594202898550724,
+    "notes": "Freqtrade evaluates stops/exits on 15m candles (research: 1h bars) and applies the live risk engine (cooldowns, daily loss, exposure caps) -> small differences expected. Uses a cross-check approval fixture, not a real approval."
+  },
+  "requirements": [
+    {
+      "id": 1,
+      "name": "passing research validation report",
+      "status": "FAIL",
+      "evidence": "research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT"
+    },
+    {
+      "id": 2,
+      "name": "positive independently evaluated OOS net returns",
+      "status": "FAIL",
+      "evidence": "no candidate passed; holdout sealed"
+    },
+    {
+      "id": 3,
+      "name": "statistically credible positive expectancy",
+      "status": "FAIL",
+      "evidence": "Holm-adjusted bootstrap p >= 0.05 for every candidate"
+    },
+    {
+      "id": 4,
+      "name": "acceptable profit factor",
+      "status": "FAIL",
+      "evidence": "see STRATEGY_COMPARISON.md"
+    },
+    {
+      "id": 5,
+      "name": "acceptable maximum drawdown",
+      "status": "FAIL",
+      "evidence": "see STRATEGY_COMPARISON.md"
+    },
+    {
+      "id": 6,
+      "name": "successful stress testing",
+      "status": "FAIL",
+      "evidence": "only meaningful for a passing candidate"
+    },
+    {
+      "id": 7,
+      "name": "no unresolved data leakage",
+      "status": "FAIL",
+      "evidence": "truncation test: None"
+    },
+    {
+      "id": 8,
+      "name": "no unresolved critical defects",
+      "status": "FAIL",
+      "evidence": "tests failed=None"
+    },
+    {
+      "id": 9,
+      "name": "successful prospective paper validation",
+      "status": "PENDING",
+      "evidence": "continuous paper days=0 (needs >= 90 with a validated strategy)"
+    },
+    {
+      "id": 10,
+      "name": "successful exchange reconciliation testing",
+      "status": "PENDING",
+      "evidence": "offline tests only; testnet/live reconciliation not run"
+    },
+    {
+      "id": 11,
+      "name": "verified security controls",
+      "status": "PASS",
+      "evidence": "security_status.json overall=PASS"
+    },
+    {
+      "id": 12,
+      "name": "verified exchange authorization and account eligibility",
+      "status": "PENDING",
+      "evidence": "owner: config/compliance.json"
+    },
+    {
+      "id": 13,
+      "name": "verified Pakistan compliance (PVARA)",
+      "status": "PENDING",
+      "evidence": "owner: verify licence on the regulator's register"
+    },
+    {
+      "id": 14,
+      "name": "independent human/qualified external review",
+      "status": "PENDING",
+      "evidence": "reports/INDEPENDENT_REVIEW.json absent"
+    },
+    {
+      "id": 15,
+      "name": "explicit owner authorization",
+      "status": "PENDING",
+      "evidence": "make live typed confirmation (not given)"
+    },
+    {
+      "id": 16,
+      "name": "predefined capital limit",
+      "status": "PENDING",
+      "evidence": "config/risk.live.json absent"
+    },
+    {
+      "id": 17,
+      "name": "verified API permissions",
+      "status": "PENDING",
+      "evidence": "owner"
+    },
+    {
+      "id": 18,
+      "name": "withdrawal permissions disabled",
+      "status": "PENDING",
+      "evidence": "owner"
+    },
+    {
+      "id": 19,
+      "name": "functioning emergency kill switch",
+      "status": "FAIL",
+      "evidence": "kill-switch tests pass; drill on paper documented in RUNBOOK"
+    },
+    {
+      "id": 20,
+      "name": "secure production configuration",
+      "status": "PENDING",
+      "evidence": "config.live.json absent"
+    }
+  ],
+  "live_eligibility": "NOT ELIGIBLE",
+  "outstanding": [
+    "1. passing research validation report \u2014 FAIL: research_v2/gates.json overall=NO_CANDIDATE_PASSED_DEVELOPMENT",
+    "2. positive independently evaluated OOS net returns \u2014 FAIL: no candidate passed; holdout sealed",
+    "3. statistically credible positive expectancy \u2014 FAIL: Holm-adjusted bootstrap p >= 0.05 for every candidate",
+    "4. acceptable profit factor \u2014 FAIL: see STRATEGY_COMPARISON.md",
+    "5. acceptable maximum drawdown \u2014 FAIL: see STRATEGY_COMPARISON.md",
+    "6. successful stress testing \u2014 FAIL: only meaningful for a passing candidate",
+    "7. no unresolved data leakage \u2014 FAIL: truncation test: None",
+    "8. no unresolved critical defects \u2014 FAIL: tests failed=None",
+    "9. successful prospective paper validation \u2014 PENDING: continuous paper days=0 (needs >= 90 with a validated strategy)",
+    "10. successful exchange reconciliation testing \u2014 PENDING: offline tests only; testnet/live reconciliation not run",
+    "12. verified exchange authorization and account eligibility \u2014 PENDING: owner: config/compliance.json",
+    "13. verified Pakistan compliance (PVARA) \u2014 PENDING: owner: verify licence on the regulator's register",
+    "14. independent human/qualified external review \u2014 PENDING: reports/INDEPENDENT_REVIEW.json absent",
+    "15. explicit owner authorization \u2014 PENDING: make live typed confirmation (not given)",
+    "16. predefined capital limit \u2014 PENDING: config/risk.live.json absent",
+    "17. verified API permissions \u2014 PENDING: owner",
+    "18. withdrawal permissions disabled \u2014 PENDING: owner",
+    "19. functioning emergency kill switch \u2014 FAIL: kill-switch tests pass; drill on paper documented in RUNBOOK",
+    "20. secure production configuration \u2014 PENDING: config.live.json absent"
+  ],
+  "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS."
+}

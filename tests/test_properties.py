@@ -123,3 +123,10 @@ def test_compose_recovery_and_resource_policies() -> None:
     assert "healthcheck:" in blocks["tradebot"] and "healthcheck:" in blocks["tradebot-scheduler"]
     assert 'restart: "no"' in blocks["tradebot-live"] and 'profiles: ["live"]' in blocks["tradebot-live"]
     assert "max-size" in compose  # log rotation
+
+
+def test_db_touching_operator_commands_run_inside_the_bot_container() -> None:
+    mk = (ROOT / "Makefile").read_text()
+    for target in ("status:", "kill:", "unkill:", "paper-report:"):
+        body = mk.split("\n" + target, 1)[1].split("\n\n", 1)[0]
+        assert "$(BOT_UP)" in body and "docker compose exec" in mk, target

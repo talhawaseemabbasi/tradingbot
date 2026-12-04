@@ -13,6 +13,12 @@ else
 endif
 HOSTPY := PYTHONPATH=backend python3
 
+# SQLite WAL locking is not reliable across the host <-> Docker VM file-sharing boundary, so commands that touch the
+# state databases run INSIDE the running tradebot container; the host is used only when the bot is not running.
+BOT_UP = docker ps --format '{{.Names}}' 2>/dev/null | grep -qx tradebot
+TM_EXEC = docker compose exec -T tradebot python scripts/tm.py
+TM_TTY = docker compose exec tradebot python scripts/tm.py
+
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \
         train research research-holdout dashboard backup restore live-check security test-local \
@@ -96,7 +102,7 @@ frontend:  ## build the dashboard (served by tradebot-api at http://127.0.0.1:80
 	cd frontend && npm ci && npm run build
 
 status:  ## risk / kill switch / heartbeat / last decisions
-	$(HOSTPY) scripts/tm.py status
+	@if $(BOT_UP); then $(TM_EXEC) status; else $(HOSTPY) scripts/tm.py status; fi
 
 logs:  ## follow paper bot + scheduler logs
 	docker compose logs -f --tail 200 tradebot tradebot-scheduler
@@ -105,19 +111,20 @@ stop:  ## graceful stop of paper services (positions are NOT liquidated)
 	docker compose stop tradebot tradebot-ai-shadow tradebot-scheduler tradebot-api
 
 kill:  ## ENGAGE persistent kill switch (blocks entries; exits/stops stay managed)
-	$(HOSTPY) scripts/tm.py kill --reason "$${REASON:-manual kill switch}"
+	@if $(BOT_UP); then $(TM_EXEC) kill --reason "$${REASON:-manual kill switch}"; \
+	else $(HOSTPY) scripts/tm.py kill --reason "$${REASON:-manual kill switch}"; fi
 
 emergency-stop: kill  ## kill switch, then stop the bot process (no liquidation; see docs/RUNBOOK.md)
 	docker compose stop tradebot
 
 unkill:  ## disengage kill switch (interactive, human review)
-	$(HOSTPY) scripts/tm.py unkill
+	@if $(BOT_UP); then $(TM_TTY) unkill; else $(HOSTPY) scripts/tm.py unkill; fi
 
 risk-reset:  ## clear a halt after review: make risk-reset KIND=max_drawdown
 	$(PY) scripts/tm.py risk-reset $(KIND)
 
 paper-report:  ## paper-trading evidence (days, continuity, incidents) -> reports/paper_evidence.json
-	$(HOSTPY) scripts/tm.py paper-report
+	@if $(BOT_UP); then $(TM_EXEC) paper-report; else $(HOSTPY) scripts/tm.py paper-report; fi
 
 live-preflight:  ## check every live prerequisite (expected to FAIL until the checklist is complete)
 	docker compose --profile live run --rm --no-deps --entrypoint "" tradebot-live python scripts/tm.py --mode live live-preflight

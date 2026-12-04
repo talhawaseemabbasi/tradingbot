@@ -4,6 +4,10 @@ Principles: **stop new risk first, never blind-liquidate on an error, reconcile 
 have a human review every critical event.** All commands are local. The dashboard and notifications are
 read-only on purpose.
 
+> **Never open the state databases (`user_data/state/*/*.sqlite`) from the host while the containers run** (sqlite3
+> CLI, DB browsers, host Python). SQLite WAL locking does not work across the host↔Docker-VM boundary and can lose
+> writes or corrupt the database. The Make targets run such commands inside the `tradebot` container automatically.
+
 ## 0. Universal first step: block new entries
 
 ```bash
