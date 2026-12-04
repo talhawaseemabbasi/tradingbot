@@ -1,15 +1,15 @@
 # TradeMind AI — final research report
 
-Generated 2026-12-04T10:50 UTC · git `39cd84f` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
+Generated 2026-12-04T10:59 UTC · git `78881b4` · research code `d9753774b8e8` · every number below is read from measured outputs (scripts/report_v2.py).
 
 ## 1. Verdicts
 
 | Area | Verdict |
 |---|---|
-| software correctness | **INCONCLUSIVE** |
-| research validity | **INCONCLUSIVE** |
+| software correctness | **PASS** |
+| research validity | **PASS** |
 | profitability evidence | **FAIL** |
-| risk management | **INCONCLUSIVE** |
+| risk management | **PASS** |
 | security | **PASS** |
 | paper trading validation | **INCONCLUSIVE** |
 | real money readiness | **FAIL** |
@@ -39,15 +39,30 @@ Public Binance spot OHLCV via Freqtrade/CCXT (research source only; not a statem
 | ema | 75 | 25.3% | -9.97% | 0.34 | 10.12% | 2022-07-29 |
 | random | 104 | 26.9% | -8.49% | 0.56 | 10.06% | 2022-07-28 |
 | lgbm | 39 | 35.9% | -3.73% | 0.39 | 4.17% | 2025-05-21 |
+| rf | 11 | 27.3% | -1.42% | 0.22 | 1.57% | 2024-06-06 |
+| lgbm_stress_fee | 40 | 17.5% | -8.49% | 0.10 | 8.60% | 2025-05-21 |
+| lgbm_slippage_stress | 37 | 24.3% | -6.70% | 0.16 | 6.82% | 2025-05-21 |
+| lgbm_missed_fills | 40 | 35.0% | -4.15% | 0.36 | 4.59% | 2025-05-21 |
+| ema_stress_fee | 44 | 13.6% | -10.16% | 0.13 | 10.23% | 2022-05-31 |
+| ema_slippage_stress | 53 | 18.9% | -10.11% | 0.20 | 10.20% | 2022-07-06 |
+| random_stress_fee | 58 | 19.0% | -10.20% | 0.31 | 10.27% | 2022-04-21 |
+| random_slippage_stress | 64 | 20.3% | -9.07% | 0.40 | 9.94% | 2022-06-01 |
+| ema_diag_nohalt | 501 | 20.2% | -49.45% | 0.31 | 49.53% | 2025-01-19 |
+| random_diag_nohalt | 622 | 26.5% | -48.75% | 0.42 | 49.63% | 2024-09-22 |
+| lgbm_diag_nohalt | 39 | 35.9% | -3.73% | 0.39 | 4.17% | 2025-05-21 |
 
 V1 gate verdict: **FAIL** (see reports/research_report.md).
 
-**Memory-refactor equivalence** (pre-refactor vs current LightGBM, same data): `not run`
+**Memory-refactor equivalence** (pre-refactor vs current LightGBM, same data): `IDENTICAL trades`
 
 **Temporal-leakage tests**
 
 - Unit tests: features (V1 + V2), V2 strategy signals and labels are unchanged when future rows are appended or perturbed; higher-timeframe merges expose a candle only after it closes; purged splits have no label overlap.
-- Direct truncation test of the FreqAI pipeline (two backtests differing only in end date): None — None rows compared (None with valid predictions), None mismatched, max |Δprediction| None.
+- Direct truncation test of the FreqAI pipeline (two backtests differing only in end date): no lookahead detected — 9598 rows compared (4442 with valid predictions), 0 mismatched, max |Δprediction| 0.0.
+- Freqtrade `lookahead_ema` (exit 0): │ AnalysisWrappers.py │ EmaBaselineSignalsOnly │ No │ 20 │ 0 │ 0 │ │
+- Freqtrade `recursive_ema` (exit 0): see log
+- Freqtrade `lookahead_model` (exit 0): │ AnalysisWrappers.py │ TradeMindSignalsOnly │ Yes │ 10 │ 0 │ 0 │ &-fwd_ret, &-fwd_ret_mean, &-fwd_ret_std, do_predict, enter_tag, enter_long, │; flagged columns: &-fwd_ret, &-fwd_ret_mean, &-fwd_ret_std, do_predict, enter_long, enter_tag, exit_long, exit_tag
+- Recursive analysis (indicator value vs startup-candle count; EMA warm-up sensitivity, not lookahead; "No lookahead bias on indicators found"): | ema50_1h | 0.000% | -0.000% | - | - |; | ema200_1h | -0.128% | -0.196% | 0.003% | -0.000% |; | ema50 | 0.000% | - | - | - |; | tm_ema200 | 0.034% | 0.005% | -0.001% | -0.000% |. Production V2 loads 600 candles per timeframe (≤ 0.003% deviation).
 - Interpretation: Freqtrade itself notes that FreqAI target/prediction columns (`&-…`) can be flagged spuriously by lookahead-analysis (the truncated run's final candles receive FreqAI's null placeholder). A flag limited to those columns and their derived signals is treated as harmless **only because** the direct truncation test above found identical predictions on all shared candles; otherwise it would be counted as a finding.
 
 ## 4. V2 protocol
@@ -66,7 +81,7 @@ Full table: reports/STRATEGY_COMPARISON.md. Summary by family (walk-forward vari
 | D_momentum | 707 tr, PF 1.13, FAIL | 369 tr, PF 1.07, FAIL | 255 tr, PF 1.62, FAIL | 25 tr, PF 1.10, INCONCLUSIVE |
 | E_pullback | 36 tr, PF 0.35, FAIL | 69 tr, PF 1.10, INCONCLUSIVE | 90 tr, PF 0.99, INCONCLUSIVE | 0 tr, PF —, INCONCLUSIVE |
 
-Benchmarks: cash 0%; buy & hold 2182.5% with 76.9% max drawdown (no risk control); V1 EMA rule -97.4%.
+Benchmarks: cash 0%; buy & hold 2182.5% with 76.9% max drawdown (no risk control); V1 EMA rule -97.4%. **No strategy came close to buy-and-hold's absolute return** over this bull-dominated period; the strategies risk only 0.5% of equity per trade and are mostly in cash, so their drawdowns were far smaller. A strategy that cannot beat holding the asset on a risk-adjusted basis *and* survive multiple-testing correction has no demonstrated edge.
 
 ### Strongest candidate (not validated)
 
@@ -107,5 +122,5 @@ make research        # V2 (resumable; code-hashed checkpoints)
 make backtest && make analysis   # V1 Freqtrade batch + lookahead/recursive/truncation
 make test && make security && make report
 ```
-Tests: — run, — failed, — skipped (Docker image). Security: PASS.
+Tests: 877 run, 0 failed, 0 skipped (Docker image). Security: PASS.
 

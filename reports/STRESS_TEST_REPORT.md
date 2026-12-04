@@ -102,13 +102,22 @@ Account-size scenarios (deployable rules: lot rounding down, 5 USDT minimum, dai
 | Run | Trades | Net return | Profit factor | Max DD |
 |---|---|---|---|---|
 | lgbm | 39 | -3.73% | 0.39 | 4.17% |
+| lgbm_stress_fee | 40 | -8.49% | 0.10 | 8.60% |
+| lgbm_slippage_stress | 37 | -6.70% | 0.16 | 6.82% |
+| lgbm_missed_fills | 40 | -4.15% | 0.36 | 4.59% |
+| lgbm_diag_nohalt | 39 | -3.73% | 0.39 | 4.17% |
+| rf | 11 | -1.42% | 0.22 | 1.57% |
 | ema | 75 | -9.97% | 0.34 | 10.12% |
+| ema_stress_fee | 44 | -10.16% | 0.13 | 10.23% |
+| ema_slippage_stress | 53 | -10.11% | 0.20 | 10.20% |
+| ema_diag_nohalt | 501 | -49.45% | 0.31 | 49.53% |
 | random | 104 | -8.49% | 0.56 | 10.06% |
+| random_diag_nohalt | 622 | -48.75% | 0.42 | 49.63% |
 
 ## Software stress (automated tests, offline fixtures)
 
 Covered by the test suite: exchange API failure (orderbook errors → entries blocked, connectivity event), stale data, invalid/stale model, corrupted kill-switch file (treated as engaged), corrupted model-promotion state (nothing approved), unknown order states, pending/partial entries, duplicate-order retries, restarts with unresolved intents (dry-run cancels; live halts for review), exchange reconciliation failures (unknown orders, unexpected/missing balances, unreachable exchange → critical halt), consecutive losses (cooldown), daily loss and drawdown halts surviving restart, database snapshot/restore, scheduler job failures, live activation tampering.
-Latest run: — tests, — failed, — skipped.
+Latest run: 877 tests, 0 failed, 0 skipped.
 
 Not performed: exchange testnet runs (need owner-created testnet keys), real network-partition tests against an exchange, multi-day soak tests, load tests.
 

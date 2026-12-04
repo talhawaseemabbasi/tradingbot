@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-04T10:50:16.843510+00:00",
-  "git_head": "39cd84f",
+  "generated_at": "2026-12-04T10:59:18.352860+00:00",
+  "git_head": "78881b4",
   "code_fingerprint": "e46923d85700495d2607848c79503e7e754227bdd30ec4e113526e6c267caea4",
   "verdicts": {
-    "software_correctness": "INCONCLUSIVE",
-    "research_validity": "INCONCLUSIVE",
+    "software_correctness": "PASS",
+    "research_validity": "PASS",
     "profitability_evidence": "FAIL",
-    "risk_management": "INCONCLUSIVE",
+    "risk_management": "PASS",
     "security": "PASS",
     "paper_trading_validation": "INCONCLUSIVE",
     "real_money_readiness": "FAIL"
@@ -77,20 +77,20 @@
     {
       "id": 7,
       "name": "no unresolved data leakage",
-      "status": "FAIL",
-      "evidence": "truncation test: None"
+      "status": "PASS",
+      "evidence": "truncation test: no lookahead detected"
     },
     {
       "id": 8,
       "name": "no unresolved critical defects",
-      "status": "FAIL",
-      "evidence": "tests failed=None"
+      "status": "PASS",
+      "evidence": "tests failed=0"
     },
     {
       "id": 9,
       "name": "successful prospective paper validation",
       "status": "PENDING",
-      "evidence": "continuous paper days=0 (needs >= 90 with a validated strategy)"
+      "evidence": "continuous paper days=0.01 (needs >= 90 with a validated strategy)"
     },
     {
       "id": 10,
@@ -149,7 +149,7 @@
     {
       "id": 19,
       "name": "functioning emergency kill switch",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": "kill-switch tests pass; drill on paper documented in RUNBOOK"
     },
     {
@@ -167,9 +167,7 @@
     "4. acceptable profit factor \u2014 FAIL: see STRATEGY_COMPARISON.md",
     "5. acceptable maximum drawdown \u2014 FAIL: see STRATEGY_COMPARISON.md",
     "6. successful stress testing \u2014 FAIL: only meaningful for a passing candidate",
-    "7. no unresolved data leakage \u2014 FAIL: truncation test: None",
-    "8. no unresolved critical defects \u2014 FAIL: tests failed=None",
-    "9. successful prospective paper validation \u2014 PENDING: continuous paper days=0 (needs >= 90 with a validated strategy)",
+    "9. successful prospective paper validation \u2014 PENDING: continuous paper days=0.01 (needs >= 90 with a validated strategy)",
     "10. successful exchange reconciliation testing \u2014 PENDING: offline tests only; testnet/live reconciliation not run",
     "12. verified exchange authorization and account eligibility \u2014 PENDING: owner: config/compliance.json",
     "13. verified Pakistan compliance (PVARA) \u2014 PENDING: owner: verify licence on the regulator's register",
@@ -178,7 +176,6 @@
     "16. predefined capital limit \u2014 PENDING: config/risk.live.json absent",
     "17. verified API permissions \u2014 PENDING: owner",
     "18. withdrawal permissions disabled \u2014 PENDING: owner",
-    "19. functioning emergency kill switch \u2014 FAIL: kill-switch tests pass; drill on paper documented in RUNBOOK",
     "20. secure production configuration \u2014 PENDING: config.live.json absent"
   ],
   "note": "Technical completion is not evidence of profitability. real_money_readiness can only be PASS when all 20 requirements are PASS."

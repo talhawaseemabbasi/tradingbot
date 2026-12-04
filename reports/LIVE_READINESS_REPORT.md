@@ -1,15 +1,15 @@
 # Live-readiness report
 
-Generated 2026-12-04T10:50 UTC · git `39cd84f` · code fingerprint `e46923d85700495d…`
+Generated 2026-12-04T10:59 UTC · git `78881b4` · code fingerprint `e46923d85700495d…`
 
 ## Verdicts
 
 | Area | Verdict |
 |---|---|
-| software correctness | **INCONCLUSIVE** |
-| research validity | **INCONCLUSIVE** |
+| software correctness | **PASS** |
+| research validity | **PASS** |
 | profitability evidence | **FAIL** |
-| risk management | **INCONCLUSIVE** |
+| risk management | **PASS** |
 | security | **PASS** |
 | paper trading validation | **INCONCLUSIVE** |
 | real money readiness | **FAIL** |
@@ -26,9 +26,9 @@ Generated 2026-12-04T10:50 UTC · git `39cd84f` · code fingerprint `e46923d8570
 | 4 | acceptable profit factor | FAIL | see STRATEGY_COMPARISON.md |
 | 5 | acceptable maximum drawdown | FAIL | see STRATEGY_COMPARISON.md |
 | 6 | successful stress testing | FAIL | only meaningful for a passing candidate |
-| 7 | no unresolved data leakage | FAIL | truncation test: None |
-| 8 | no unresolved critical defects | FAIL | tests failed=None |
-| 9 | successful prospective paper validation | PENDING | continuous paper days=0 (needs >= 90 with a validated strategy) |
+| 7 | no unresolved data leakage | PASS | truncation test: no lookahead detected |
+| 8 | no unresolved critical defects | PASS | tests failed=0 |
+| 9 | successful prospective paper validation | PENDING | continuous paper days=0.01 (needs >= 90 with a validated strategy) |
 | 10 | successful exchange reconciliation testing | PENDING | offline tests only; testnet/live reconciliation not run |
 | 11 | verified security controls | PASS | security_status.json overall=PASS |
 | 12 | verified exchange authorization and account eligibility | PENDING | owner: config/compliance.json |
@@ -38,5 +38,5 @@ Generated 2026-12-04T10:50 UTC · git `39cd84f` · code fingerprint `e46923d8570
 | 16 | predefined capital limit | PENDING | config/risk.live.json absent |
 | 17 | verified API permissions | PENDING | owner |
 | 18 | withdrawal permissions disabled | PENDING | owner |
-| 19 | functioning emergency kill switch | FAIL | kill-switch tests pass; drill on paper documented in RUNBOOK |
+| 19 | functioning emergency kill switch | PASS | kill-switch tests pass; drill on paper documented in RUNBOOK |
 | 20 | secure production configuration | PENDING | config.live.json absent |

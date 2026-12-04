@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:19:17.823524+00:00",
+  "generated_at": "2026-12-04T10:58:08.154068+00:00",
   "periods": {
     "development": {
       "buy_and_hold": {
@@ -7,7 +7,7 @@
         "freqaimodel": null,
         "fee_per_side": 0.0015,
         "timerange": "20220101-20250601",
-        "export": "reports/runs/development/buy_and_hold/backtest-result-2026-12-03_21-03-46.zip",
+        "export": "reports/runs/development/buy_and_hold/backtest-result-2026-12-04_10-16-47.zip",
         "start": "2022-01-01 00:00:00+00:00",
         "end": "2025-06-01 00:00:00+00:00",
         "days": 1247.0,
@@ -73,7 +73,7 @@
         "freqaimodel": null,
         "fee_per_side": 0.0015,
         "timerange": "20220101-20250601",
-        "export": "reports/runs/development/ema/backtest-result-2026-12-03_21-03-53.zip",
+        "export": "reports/runs/development/ema/backtest-result-2026-12-04_10-16-55.zip",
         "start": "2022-01-01 00:00:00+00:00",
         "end": "2025-06-01 00:00:00+00:00",
         "days": 1247.0,
@@ -159,12 +159,297 @@
         "first_entry": "2022-01-16 14:30:00+00:00",
         "last_entry": "2022-07-29 16:00:00+00:00"
       },
+      "ema_diag_nohalt": {
+        "strategy": "EmaBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.0015,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/ema_diag_nohalt/backtest-result-2026-12-04_10-56-03.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 501,
+        "wins": 101,
+        "losses": 400,
+        "win_rate": 0.20159680638722555,
+        "avg_win": 0.2217992805940594,
+        "avg_loss": -0.17962018442500002,
+        "expectancy_abs": -0.09869530225548902,
+        "expectancy_ratio": -0.0031284843206043945,
+        "profit_factor": 0.3117930121788983,
+        "gross_profit": 22.40172734,
+        "gross_loss": 71.84807377000001,
+        "net_profit": -49.44634643,
+        "fees_paid": 46.87332472425,
+        "avg_duration_minutes": 68.83233532934132,
+        "net_return": -0.4944634642999999,
+        "freqtrade_profit_total": -0.4944634643,
+        "max_drawdown_mtm": 0.49532475795599185,
+        "sharpe_daily_ann": -5.0202789334173845,
+        "sortino_daily_ann": -5.63001851717525,
+        "exposure": 0.01749198075380914,
+        "turnover_ann": 127.00201077493281,
+        "exit_reasons": {
+          "stop_loss": 274,
+          "time_limit": 183,
+          "take_profit": 30,
+          "ema_cross_down": 14
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -5.020278933417365,
+            "lo": -6.184642898385517,
+            "hi": -3.9111372695295405
+          },
+          "net_return_ci95": {
+            "point": -0.494463464299999,
+            "lo": -0.5715896012504595,
+            "hi": -0.4108519592888557
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.0031284843206043945,
+            "lo": -0.0037471601462616974,
+            "hi": -0.0024808908305570874
+          }
+        },
+        "regimes": {
+          "bear": {
+            "trades": 7,
+            "expectancy_ratio": -0.008486329951045476,
+            "net_profit": -2.2898662,
+            "win_rate": 0.0
+          },
+          "bull": {
+            "trades": 276,
+            "expectancy_ratio": -0.0031235943456845677,
+            "net_profit": -26.95065108,
+            "win_rate": 0.1956521739130435
+          },
+          "high_vol": {
+            "trades": 22,
+            "expectancy_ratio": -0.0036838587023380084,
+            "net_profit": -2.81700186,
+            "win_rate": 0.2727272727272727
+          },
+          "sideways": {
+            "trades": 196,
+            "expectancy_ratio": -0.0028816806331893193,
+            "net_profit": -17.38882729,
+            "win_rate": 0.20918367346938777
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 123,
+            "net_profit": -16.43064635
+          },
+          "2023": {
+            "trades": 155,
+            "net_profit": -17.92699922
+          },
+          "2024": {
+            "trades": 213,
+            "net_profit": -13.798218239999999
+          },
+          "2025": {
+            "trades": 10,
+            "net_profit": -1.29048262
+          }
+        },
+        "first_entry": "2022-01-16 14:30:00+00:00",
+        "last_entry": "2025-01-19 01:15:00+00:00"
+      },
+      "ema_slippage_stress": {
+        "strategy": "EmaBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.0025,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/ema_slippage_stress/backtest-result-2026-12-04_10-55-16.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 53,
+        "wins": 10,
+        "losses": 43,
+        "win_rate": 0.18867924528301888,
+        "avg_win": 0.24778131499999997,
+        "avg_loss": -0.29264161511627906,
+        "expectancy_abs": -0.1906750245283019,
+        "expectancy_ratio": -0.005142508038955794,
+        "profit_factor": 0.19690829551022898,
+        "gross_profit": 2.47781315,
+        "gross_loss": 12.58358945,
+        "net_profit": -10.1057763,
+        "fees_paid": 10.253477874500001,
+        "avg_duration_minutes": 53.77358490566038,
+        "net_return": -0.10105776299999991,
+        "freqtrade_profit_total": -0.10105776300000001,
+        "max_drawdown_mtm": 0.1019866522916358,
+        "sharpe_daily_ann": -1.8208436155598515,
+        "sortino_daily_ann": -1.9871602166711548,
+        "exposure": 0.0014367816091954023,
+        "turnover_ann": 13.25070562194574,
+        "exit_reasons": {
+          "stop_loss": 34,
+          "time_limit": 16,
+          "trailing_stop_loss": 2,
+          "take_profit": 1
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.8208436155599124,
+            "lo": -2.642850454489745,
+            "hi": -0.9469449225622828
+          },
+          "net_return_ci95": {
+            "point": -0.10105776300000036,
+            "lo": -0.1733883600558007,
+            "hi": -0.03808738088511611
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.005142508038955794,
+            "lo": -0.007256621101160355,
+            "hi": -0.0028440311840528818
+          }
+        },
+        "regimes": {
+          "bear": {
+            "trades": 6,
+            "expectancy_ratio": -0.009474884301719243,
+            "net_profit": -2.07766945,
+            "win_rate": 0.0
+          },
+          "bull": {
+            "trades": 13,
+            "expectancy_ratio": -0.006842087600760032,
+            "net_profit": -3.33374475,
+            "win_rate": 0.07692307692307693
+          },
+          "high_vol": {
+            "trades": 9,
+            "expectancy_ratio": -0.00594822477065519,
+            "net_profit": -1.71972071,
+            "win_rate": 0.2222222222222222
+          },
+          "sideways": {
+            "trades": 25,
+            "expectancy_ratio": -0.0029288983403425806,
+            "net_profit": -2.9746413900000004,
+            "win_rate": 0.28
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 53,
+            "net_profit": -10.1057763
+          }
+        },
+        "first_entry": "2022-01-16 14:30:00+00:00",
+        "last_entry": "2022-07-06 04:15:00+00:00"
+      },
+      "ema_stress_fee": {
+        "strategy": "EmaBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.003,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/ema_stress_fee/backtest-result-2026-12-04_10-55-01.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 44,
+        "wins": 6,
+        "losses": 38,
+        "win_rate": 0.13636363636363635,
+        "avg_win": 0.2573739083333333,
+        "avg_loss": -0.30810542052631584,
+        "expectancy_abs": -0.23099460295454544,
+        "expectancy_ratio": -0.0059782175193574035,
+        "profit_factor": 0.13189636669454446,
+        "gross_profit": 1.5442434499999997,
+        "gross_loss": 11.708005980000003,
+        "net_profit": -10.16376253,
+        "fees_paid": 10.439923719,
+        "avg_duration_minutes": 39.20454545454545,
+        "net_return": -0.10163762530000042,
+        "freqtrade_profit_total": -0.10163762529999999,
+        "max_drawdown_mtm": 0.10226447720840934,
+        "sharpe_daily_ann": -1.8565688505201237,
+        "sortino_daily_ann": -1.9898504430483983,
+        "exposure": 0.0008520449077786688,
+        "turnover_ann": 11.266782267323611,
+        "exit_reasons": {
+          "stop_loss": 25,
+          "time_limit": 10,
+          "trailing_stop_loss": 8,
+          "take_profit": 1
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.8565688505201454,
+            "lo": -2.713938618540339,
+            "hi": -0.8988214091207525
+          },
+          "net_return_ci95": {
+            "point": -0.10163762529999998,
+            "lo": -0.1838575834870373,
+            "hi": -0.031092577307562087
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.0059782175193574035,
+            "lo": -0.00788811988653527,
+            "hi": -0.00346100577228492
+          }
+        },
+        "regimes": {
+          "bear": {
+            "trades": 4,
+            "expectancy_ratio": -0.00982492389344336,
+            "net_profit": -1.40844223,
+            "win_rate": 0.0
+          },
+          "bull": {
+            "trades": 13,
+            "expectancy_ratio": -0.007148589052650548,
+            "net_profit": -3.44021114,
+            "win_rate": 0.07692307692307693
+          },
+          "high_vol": {
+            "trades": 3,
+            "expectancy_ratio": -0.007545576156241252,
+            "net_profit": -0.96897937,
+            "win_rate": 0.0
+          },
+          "sideways": {
+            "trades": 24,
+            "expectancy_ratio": -0.004507228713532142,
+            "net_profit": -4.346129789999999,
+            "win_rate": 0.20833333333333334
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 44,
+            "net_profit": -10.16376253
+          }
+        },
+        "first_entry": "2022-01-16 14:30:00+00:00",
+        "last_entry": "2022-05-31 17:15:00+00:00"
+      },
       "lgbm": {
         "strategy": "TradeMindStrategy",
         "freqaimodel": "TradeMindLGBMRegressor",
         "fee_per_side": 0.0015,
         "timerange": "20220101-20250601",
-        "export": "reports/runs/development/lgbm/backtest-result-2026-12-03_21-10-00.zip",
+        "export": "reports/runs/development/lgbm/backtest-result-2026-12-04_10-21-25.zip",
         "start": "2022-01-01 00:00:00+00:00",
         "end": "2025-06-01 00:00:00+00:00",
         "days": 1247.0,
@@ -250,12 +535,376 @@
         "first_entry": "2022-07-24 23:00:00+00:00",
         "last_entry": "2025-05-21 17:45:00+00:00"
       },
+      "lgbm_diag_nohalt": {
+        "strategy": "TradeMindStrategy",
+        "freqaimodel": "TradeMindLGBMRegressor",
+        "fee_per_side": 0.0015,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/lgbm_diag_nohalt/backtest-result-2026-12-04_10-56-25.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 39,
+        "wins": 14,
+        "losses": 25,
+        "win_rate": 0.358974358974359,
+        "avg_win": 0.17260533214285717,
+        "avg_loss": -0.2458543728,
+        "expectancy_abs": -0.09563806846153847,
+        "expectancy_ratio": -0.003146045905862581,
+        "profit_factor": 0.39315544767076854,
+        "gross_profit": 2.4164746500000005,
+        "gross_loss": 6.14635932,
+        "net_profit": -3.72988467,
+        "fees_paid": 4.0299846711,
+        "avg_duration_minutes": 83.07692307692308,
+        "net_return": -0.037298846700000055,
+        "freqtrade_profit_total": -0.0372988467,
+        "max_drawdown_mtm": 0.041689453325000014,
+        "sharpe_daily_ann": -1.1924877242790048,
+        "sortino_daily_ann": -1.3634611403337102,
+        "exposure": 0.0018043303929430633,
+        "turnover_ann": 7.986789856673263,
+        "exit_reasons": {
+          "time_limit": 17,
+          "stop_loss": 14,
+          "signal_invalidated": 7,
+          "take_profit": 1
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.1924877242790022,
+            "lo": -2.1232032829632423,
+            "hi": -0.08637140564319742
+          },
+          "net_return_ci95": {
+            "point": -0.03729884670000028,
+            "lo": -0.07697268144762749,
+            "hi": -0.002196578670217793
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.003146045905862581,
+            "lo": -0.004672300059003494,
+            "hi": -0.0015101371427859724
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 32,
+            "expectancy_ratio": -0.002628923005927069,
+            "net_profit": -2.6088329000000003,
+            "win_rate": 0.375
+          },
+          "sideways": {
+            "trades": 7,
+            "expectancy_ratio": -0.0055100363055677806,
+            "net_profit": -1.12105177,
+            "win_rate": 0.2857142857142857
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 5,
+            "net_profit": -0.70653483
+          },
+          "2023": {
+            "trades": 3,
+            "net_profit": -0.13897438000000006
+          },
+          "2024": {
+            "trades": 29,
+            "net_profit": -2.92602685
+          },
+          "2025": {
+            "trades": 2,
+            "net_profit": 0.04165138999999998
+          }
+        },
+        "first_entry": "2022-07-24 23:00:00+00:00",
+        "last_entry": "2025-05-21 17:45:00+00:00"
+      },
+      "lgbm_missed_fills": {
+        "strategy": "TradeMindStrategy",
+        "freqaimodel": "TradeMindLGBMRegressor",
+        "fee_per_side": 0.0015,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/lgbm_missed_fills/backtest-result-2026-12-04_10-55-52.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 40,
+        "wins": 14,
+        "losses": 26,
+        "win_rate": 0.35,
+        "avg_win": 0.16968561428571433,
+        "avg_loss": -0.25113320423076924,
+        "expectancy_abs": -0.10384661775000001,
+        "expectancy_ratio": -0.0032903042090920696,
+        "profit_factor": 0.36382754404358547,
+        "gross_profit": 2.3755986000000004,
+        "gross_loss": 6.529463310000001,
+        "net_profit": -4.153864710000001,
+        "fees_paid": 4.1700632985,
+        "avg_duration_minutes": 80.625,
+        "net_return": -0.0415386471000001,
+        "freqtrade_profit_total": -0.041538647100000006,
+        "max_drawdown_mtm": 0.04594930542500009,
+        "sharpe_daily_ann": -1.2716802996172358,
+        "sortino_daily_ann": -1.4347164063167501,
+        "exposure": 0.0017959770114942528,
+        "turnover_ann": 8.275741975919805,
+        "exit_reasons": {
+          "time_limit": 17,
+          "stop_loss": 15,
+          "signal_invalidated": 7,
+          "take_profit": 1
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.2716802996172256,
+            "lo": -2.2417203525019866,
+            "hi": -0.10320875719717487
+          },
+          "net_return_ci95": {
+            "point": -0.041538647100000325,
+            "lo": -0.087515273001829,
+            "hi": -0.002620075284343533
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.0032903042090920696,
+            "lo": -0.004840751727343775,
+            "hi": -0.001721719115007614
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 33,
+            "expectancy_ratio": -0.0028194519438352905,
+            "net_profit": -3.0348181100000002,
+            "win_rate": 0.36363636363636365
+          },
+          "sideways": {
+            "trades": 7,
+            "expectancy_ratio": -0.00551003631673117,
+            "net_profit": -1.1190466,
+            "win_rate": 0.2857142857142857
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 5,
+            "net_profit": -0.70653483
+          },
+          "2023": {
+            "trades": 3,
+            "net_profit": -0.13897438000000006
+          },
+          "2024": {
+            "trades": 30,
+            "net_profit": -3.3520120600000003
+          },
+          "2025": {
+            "trades": 2,
+            "net_profit": 0.04365655999999998
+          }
+        },
+        "first_entry": "2022-07-24 23:00:00+00:00",
+        "last_entry": "2025-05-21 17:45:00+00:00"
+      },
+      "lgbm_slippage_stress": {
+        "strategy": "TradeMindStrategy",
+        "freqaimodel": "TradeMindLGBMRegressor",
+        "fee_per_side": 0.0025,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/lgbm_slippage_stress/backtest-result-2026-12-04_10-55-43.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 37,
+        "wins": 9,
+        "losses": 28,
+        "win_rate": 0.24324324324324326,
+        "avg_win": 0.14274910777777775,
+        "avg_loss": -0.28505497928571427,
+        "expectancy_abs": -0.1809945256756757,
+        "expectancy_ratio": -0.00566356849700512,
+        "profit_factor": 0.1609641827716488,
+        "gross_profit": 1.2847419699999998,
+        "gross_loss": 7.98153942,
+        "net_profit": -6.696797450000001,
+        "fees_paid": 6.376075546750001,
+        "avg_duration_minutes": 61.21621621621622,
+        "net_return": -0.06696797449999958,
+        "freqtrade_profit_total": -0.06696797450000001,
+        "max_drawdown_mtm": 0.06823485275499962,
+        "sharpe_daily_ann": -1.7135949899844272,
+        "sortino_daily_ann": -1.7850664556894724,
+        "exposure": 0.0012613605987703822,
+        "turnover_ann": 7.64517366441079,
+        "exit_reasons": {
+          "stop_loss": 20,
+          "time_limit": 10,
+          "signal_invalidated": 6,
+          "take_profit": 1
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.7135949899844125,
+            "lo": -2.4551124463492835,
+            "hi": -0.7450911275764359
+          },
+          "net_return_ci95": {
+            "point": -0.06696797450000003,
+            "lo": -0.12071072216507417,
+            "hi": -0.02008939002738344
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.00566356849700512,
+            "lo": -0.00707772769976208,
+            "hi": -0.004294590625112446
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 29,
+            "expectancy_ratio": -0.005162322518585202,
+            "net_profit": -4.713110760000001,
+            "win_rate": 0.27586206896551724
+          },
+          "sideways": {
+            "trades": 8,
+            "expectancy_ratio": -0.00748058516877732,
+            "net_profit": -1.9836866899999999,
+            "win_rate": 0.125
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 6,
+            "net_profit": -1.01003151
+          },
+          "2023": {
+            "trades": 3,
+            "net_profit": -0.22342607000000003
+          },
+          "2024": {
+            "trades": 26,
+            "net_profit": -5.199023390000001
+          },
+          "2025": {
+            "trades": 2,
+            "net_profit": -0.26431647999999996
+          }
+        },
+        "first_entry": "2022-07-24 23:00:00+00:00",
+        "last_entry": "2025-05-21 17:45:00+00:00"
+      },
+      "lgbm_stress_fee": {
+        "strategy": "TradeMindStrategy",
+        "freqaimodel": "TradeMindLGBMRegressor",
+        "fee_per_side": 0.003,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/lgbm_stress_fee/backtest-result-2026-12-04_10-55-34.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 40,
+        "wins": 7,
+        "losses": 33,
+        "win_rate": 0.175,
+        "avg_win": 0.1404404742857143,
+        "avg_loss": -0.2870161909090909,
+        "expectancy_abs": -0.2122112745,
+        "expectancy_ratio": -0.006656413765104156,
+        "profit_factor": 0.10379346036892884,
+        "gross_profit": 0.9830833200000001,
+        "gross_loss": 9.4715343,
+        "net_profit": -8.48845098,
+        "fees_paid": 8.190789201000001,
+        "avg_duration_minutes": 58.5,
+        "net_return": -0.08488450980000006,
+        "freqtrade_profit_total": -0.0848845098,
+        "max_drawdown_mtm": 0.08600649208600003,
+        "sharpe_daily_ann": -1.9132399129864472,
+        "sortino_daily_ann": -1.954083513031678,
+        "exposure": 0.0013031275060144346,
+        "turnover_ann": 8.224840298968093,
+        "exit_reasons": {
+          "stop_loss": 16,
+          "time_limit": 13,
+          "trailing_stop_loss": 6,
+          "signal_invalidated": 5
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.913239912986452,
+            "lo": -2.652620843642458,
+            "hi": -1.0067241325271126
+          },
+          "net_return_ci95": {
+            "point": -0.08488450980000006,
+            "lo": -0.14881385708505973,
+            "hi": -0.029415913068724684
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.006656413765104156,
+            "lo": -0.007872783927505664,
+            "hi": -0.005521134047372851
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 32,
+            "expectancy_ratio": -0.006297363528137561,
+            "net_profit": -6.33131143,
+            "win_rate": 0.1875
+          },
+          "sideways": {
+            "trades": 8,
+            "expectancy_ratio": -0.008092614712970538,
+            "net_profit": -2.15713955,
+            "win_rate": 0.125
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 5,
+            "net_profit": -0.92389471
+          },
+          "2023": {
+            "trades": 3,
+            "net_profit": -0.26665224
+          },
+          "2024": {
+            "trades": 30,
+            "net_profit": -7.011930739999999
+          },
+          "2025": {
+            "trades": 2,
+            "net_profit": -0.28597329000000005
+          }
+        },
+        "first_entry": "2022-07-24 23:00:00+00:00",
+        "last_entry": "2025-05-21 17:45:00+00:00"
+      },
       "random": {
         "strategy": "RandomBaselineStrategy",
         "freqaimodel": null,
         "fee_per_side": 0.0015,
         "timerange": "20220101-20250601",
-        "export": "reports/runs/development/random/backtest-result-2026-12-03_21-04-01.zip",
+        "export": "reports/runs/development/random/backtest-result-2026-12-04_10-17-03.zip",
         "start": "2022-01-01 00:00:00+00:00",
         "end": "2025-06-01 00:00:00+00:00",
         "days": 1247.0,
@@ -340,6 +989,357 @@
         "first_entry": "2022-01-16 16:00:00+00:00",
         "last_entry": "2022-07-28 12:30:00+00:00"
       },
+      "random_diag_nohalt": {
+        "strategy": "RandomBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.0015,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/random_diag_nohalt/backtest-result-2026-12-04_10-56-16.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 622,
+        "wins": 165,
+        "losses": 457,
+        "win_rate": 0.2652733118971061,
+        "avg_win": 0.2139692892727273,
+        "avg_loss": -0.1839329970897155,
+        "expectancy_abs": -0.07838013977491962,
+        "expectancy_ratio": -0.0024594001655905756,
+        "profit_factor": 0.42000991309273833,
+        "gross_profit": 35.304932730000004,
+        "gross_loss": 84.05737966999999,
+        "net_profit": -48.75244694,
+        "fees_paid": 59.2380437136,
+        "avg_duration_minutes": 79.43729903536978,
+        "net_return": -0.48752446939999916,
+        "freqtrade_profit_total": -0.4875244694,
+        "max_drawdown_mtm": 0.49633096562353446,
+        "sharpe_daily_ann": -4.280244460852833,
+        "sortino_daily_ann": -5.1463983343638695,
+        "exposure": 0.026471865811280405,
+        "turnover_ann": 161.71816266555112,
+        "exit_reasons": {
+          "time_limit": 303,
+          "stop_loss": 282,
+          "take_profit": 37
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -4.280244460852816,
+            "lo": -5.653742262668262,
+            "hi": -2.956578170913584
+          },
+          "net_return_ci95": {
+            "point": -0.4875244693999987,
+            "lo": -0.5675410768270849,
+            "hi": -0.38653428235745074
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.0024594001655905756,
+            "lo": -0.0030491486194005645,
+            "hi": -0.0018177367865595693
+          }
+        },
+        "regimes": {
+          "bear": {
+            "trades": 15,
+            "expectancy_ratio": -0.0033264665734634657,
+            "net_profit": -1.8949184899999998,
+            "win_rate": 0.13333333333333333
+          },
+          "bull": {
+            "trades": 310,
+            "expectancy_ratio": -0.002321625339792405,
+            "net_profit": -21.842734110000002,
+            "win_rate": 0.27741935483870966
+          },
+          "high_vol": {
+            "trades": 32,
+            "expectancy_ratio": -0.0036410263668568495,
+            "net_profit": -4.46010277,
+            "win_rate": 0.21875
+          },
+          "sideways": {
+            "trades": 265,
+            "expectancy_ratio": -0.0024288045483785705,
+            "net_profit": -20.55469157,
+            "win_rate": 0.2641509433962264
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 189,
+            "net_profit": -17.09931442
+          },
+          "2023": {
+            "trades": 241,
+            "net_profit": -19.092290300000002
+          },
+          "2024": {
+            "trades": 192,
+            "net_profit": -12.560842220000001
+          }
+        },
+        "first_entry": "2022-01-16 16:00:00+00:00",
+        "last_entry": "2024-09-22 01:45:00+00:00"
+      },
+      "random_slippage_stress": {
+        "strategy": "RandomBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.0025,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/random_slippage_stress/backtest-result-2026-12-04_10-55-25.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 64,
+        "wins": 13,
+        "losses": 51,
+        "win_rate": 0.203125,
+        "avg_win": 0.47438329000000007,
+        "avg_loss": -0.2987885378431373,
+        "expectancy_abs": -0.1417380103125,
+        "expectancy_ratio": -0.0034395345479733296,
+        "profit_factor": 0.4047050521322102,
+        "gross_profit": 6.166982770000001,
+        "gross_loss": 15.238215430000002,
+        "net_profit": -9.07123266,
+        "fees_paid": 12.557473448,
+        "avg_duration_minutes": 61.640625,
+        "net_return": -0.09071232660000006,
+        "freqtrade_profit_total": -0.0907123266,
+        "max_drawdown_mtm": 0.09938117322596163,
+        "sharpe_daily_ann": -1.6835081315590137,
+        "sortino_daily_ann": -1.9887560052682147,
+        "exposure": 0.0021050521251002405,
+        "turnover_ann": 16.051585658415487,
+        "exit_reasons": {
+          "stop_loss": 36,
+          "time_limit": 20,
+          "take_profit": 5,
+          "trailing_stop_loss": 3
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.6835081315589973,
+            "lo": -2.946347151652379,
+            "hi": -0.6265890979708666
+          },
+          "net_return_ci95": {
+            "point": -0.09071232660000061,
+            "lo": -0.16645979122638044,
+            "hi": -0.026207352674159124
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.0034395345479733296,
+            "lo": -0.005569502818606088,
+            "hi": -0.0011038393471000144
+          }
+        },
+        "regimes": {
+          "bear": {
+            "trades": 4,
+            "expectancy_ratio": -0.005477606479073624,
+            "net_profit": -0.9630138800000001,
+            "win_rate": 0.0
+          },
+          "bull": {
+            "trades": 16,
+            "expectancy_ratio": -0.003532011995961459,
+            "net_profit": -2.2274456799999998,
+            "win_rate": 0.25
+          },
+          "high_vol": {
+            "trades": 8,
+            "expectancy_ratio": 0.00023000869998063105,
+            "net_profit": -0.5579808200000003,
+            "win_rate": 0.125
+          },
+          "sideways": {
+            "trades": 36,
+            "expectancy_ratio": -0.0039874350782905625,
+            "net_profit": -5.322792280000001,
+            "win_rate": 0.2222222222222222
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 64,
+            "net_profit": -9.07123266
+          }
+        },
+        "first_entry": "2022-01-16 16:00:00+00:00",
+        "last_entry": "2022-06-01 05:00:00+00:00"
+      },
+      "random_stress_fee": {
+        "strategy": "RandomBaselineStrategy",
+        "freqaimodel": null,
+        "fee_per_side": 0.003,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/random_stress_fee/backtest-result-2026-12-04_10-55-09.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 58,
+        "wins": 11,
+        "losses": 47,
+        "win_rate": 0.1896551724137931,
+        "avg_win": 0.41753099454545456,
+        "avg_loss": -0.314655150212766,
+        "expectancy_abs": -0.17579226068965517,
+        "expectancy_ratio": -0.004299341953328302,
+        "profit_factor": 0.31056227725471175,
+        "gross_profit": 4.59284094,
+        "gross_loss": 14.788792060000002,
+        "net_profit": -10.19595112,
+        "fees_paid": 13.209856315800002,
+        "avg_duration_minutes": 48.36206896551724,
+        "net_return": -0.10195951120000002,
+        "freqtrade_profit_total": -0.1019595112,
+        "max_drawdown_mtm": 0.1027008317501551,
+        "sharpe_daily_ann": -1.8222098090667,
+        "sortino_daily_ann": -1.9950529505337324,
+        "exposure": 0.0014785485164394547,
+        "turnover_ann": 14.25676740881807,
+        "exit_reasons": {
+          "stop_loss": 34,
+          "time_limit": 14,
+          "trailing_stop_loss": 6,
+          "take_profit": 4
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -1.82220980906665,
+            "lo": -2.837436279986623,
+            "hi": -0.8622575297845111
+          },
+          "net_return_ci95": {
+            "point": -0.10195951120000024,
+            "lo": -0.18999482211099752,
+            "hi": -0.02636923476013734
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.004299341953328302,
+            "lo": -0.006453107157789778,
+            "hi": -0.0018756395888787352
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 15,
+            "expectancy_ratio": -0.003151026605315902,
+            "net_profit": -1.88382916,
+            "win_rate": 0.26666666666666666
+          },
+          "high_vol": {
+            "trades": 8,
+            "expectancy_ratio": -0.0006039735553093114,
+            "net_profit": -0.77459524,
+            "win_rate": 0.125
+          },
+          "sideways": {
+            "trades": 35,
+            "expectancy_ratio": -0.005636132736309385,
+            "net_profit": -7.53752672,
+            "win_rate": 0.17142857142857143
+          }
+        },
+        "by_year": {
+          "2022": {
+            "trades": 58,
+            "net_profit": -10.19595112
+          }
+        },
+        "first_entry": "2022-01-16 16:00:00+00:00",
+        "last_entry": "2022-04-21 15:00:00+00:00"
+      },
+      "rf": {
+        "strategy": "TradeMindStrategy",
+        "freqaimodel": "TradeMindRFRegressor",
+        "fee_per_side": 0.0015,
+        "timerange": "20220101-20250601",
+        "export": "reports/runs/development/rf/backtest-result-2026-12-04_10-54-52.zip",
+        "start": "2022-01-01 00:00:00+00:00",
+        "end": "2025-06-01 00:00:00+00:00",
+        "days": 1247.0,
+        "starting_balance": 100.0,
+        "trades": 11,
+        "wins": 3,
+        "losses": 8,
+        "win_rate": 0.2727272727272727,
+        "avg_win": 0.13234736333333333,
+        "avg_loss": -0.2266693225,
+        "expectancy_abs": -0.1287556809090909,
+        "expectancy_ratio": -0.002655385258093343,
+        "profit_factor": 0.2189544694562715,
+        "gross_profit": 0.39704209,
+        "gross_loss": 1.81335458,
+        "net_profit": -1.41631249,
+        "fees_paid": 1.6112244930000001,
+        "avg_duration_minutes": 69.54545454545455,
+        "net_return": -0.014163124899999935,
+        "freqtrade_profit_total": -0.014163124899999999,
+        "max_drawdown_mtm": 0.015742165364158806,
+        "sharpe_daily_ann": -0.9825967483312003,
+        "sortino_daily_ann": -0.9816924023517769,
+        "exposure": 0.0004260224538893344,
+        "turnover_ann": 3.156455421754066,
+        "exit_reasons": {
+          "stop_loss": 6,
+          "time_limit": 5
+        },
+        "rejected_signals": 0,
+        "bootstrap": {
+          "method": "circular block bootstrap, block=10 (days) / 5 (trades), n=2000",
+          "sharpe_ci95": {
+            "point": -0.982596748331198,
+            "lo": -1.7785392063234915,
+            "hi": -0.541019857275423
+          },
+          "net_return_ci95": {
+            "point": -0.014163124900000046,
+            "lo": -0.04383472810484168,
+            "hi": 0.0
+          },
+          "expectancy_ratio_ci95": {
+            "point": -0.002655385258093343,
+            "lo": -0.00367001691063428,
+            "hi": -0.001339451974204383
+          }
+        },
+        "regimes": {
+          "bull": {
+            "trades": 7,
+            "expectancy_ratio": -0.0023492811976241123,
+            "net_profit": -0.7857625799999999,
+            "win_rate": 0.2857142857142857
+          },
+          "sideways": {
+            "trades": 4,
+            "expectancy_ratio": -0.0031910673639144963,
+            "net_profit": -0.6305499099999999,
+            "win_rate": 0.25
+          }
+        },
+        "by_year": {
+          "2024": {
+            "trades": 11,
+            "net_profit": -1.41631249
+          }
+        },
+        "first_entry": "2024-06-03 04:00:00+00:00",
+        "last_entry": "2024-06-06 08:00:00+00:00"
+      },
       "cash": {
         "strategy": "cash",
         "trades": 0,
@@ -396,7 +1396,7 @@
       {
         "name": "cost_stress",
         "status": "INCONCLUSIVE",
-        "observed": null,
+        "observed": -0.006656413765104156,
         "threshold": "> 0 at stressed costs",
         "note": ""
       },
@@ -412,15 +1412,15 @@
       },
       {
         "name": "no_lookahead_bias",
-        "status": "INCONCLUSIVE",
-        "observed": null,
+        "status": "PASS",
+        "observed": 0,
         "threshold": "0 biased signals/columns",
         "note": ""
       },
       {
         "name": "tests_pass",
-        "status": "INCONCLUSIVE",
-        "observed": null,
+        "status": "PASS",
+        "observed": 0,
         "threshold": "0 failing critical tests",
         "note": ""
       },
@@ -437,12 +1437,12 @@
       "System remains PAPER-ONLY. Do not tune parameters to pass gates.",
       "Locked holdout has not been evaluated yet; gates use development walk-forward OOS only."
     ],
-    "generated_at": "2026-12-03T21:19:17.823524+00:00",
+    "generated_at": "2026-12-04T10:58:08.154068+00:00",
     "candidate": "TradeMindStrategy + TradeMindLGBMRegressor",
     "strategy_fingerprint": "f678138b80d5d479",
     "inputs": {
-      "lookahead_findings": null,
-      "critical_test_failures": null,
+      "lookahead_findings": 0,
+      "critical_test_failures": 0,
       "holdout_contaminated": false,
       "trades": 39,
       "expectancy_ratio": -0.003146045905862581,
@@ -450,7 +1450,7 @@
       "expectancy_ci_hi": -0.0015101371427859724,
       "profit_factor": 0.39315544767076854,
       "max_drawdown": 0.041689453325000014,
-      "stress_expectancy_ratio": null,
+      "stress_expectancy_ratio": -0.006656413765104156,
       "regime_expectancy": {
         "bull": {
           "trades": 32,
@@ -463,7 +1463,10 @@
       }
     },
     "analysis_notes": [
-      "lookahead/recursive analysis not run"
+      "lookahead_ema: no bias flagged",
+      "recursive_ema: exit 0 - see reports/runs/analysis/recursive_ema.log (startup-candle variance; informational)",
+      "lookahead_model: flagged only FreqAI target/prediction columns and derived signals ['&-fwd_ret', '&-fwd_ret_mean', '&-fwd_ret_std', 'do_predict', 'enter_long', 'enter_tag', 'exit_long', 'exit_tag']; explained by Freqtrade's documented FreqAI caveat because the direct truncation test passed",
+      "truncation test: no lookahead detected (9598 rows compared, 4442 with valid predictions, 0 mismatched, max |diff| 0.0)"
     ],
     "periods_included": [
       "development"

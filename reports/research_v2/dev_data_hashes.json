@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-04T10:53:24.323142+00:00",
+  "slice": "date < 2025-06-01 (development data; holdout excluded)",
+  "method": "sha256 of pandas.util.hash_pandas_object over date/open/high/low/close/volume",
+  "files": {
+    "BTC_USDT-15m.feather": {
+      "rows": 272539,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:45:00+00:00",
+      "sha256": "ade541242a33eaac90b422d1f0cc84bdb383ead9b231043e3287dbd6cb4f4651"
+    },
+    "BTC_USDT-1d.feather": {
+      "rows": 2845,
+      "first": "2017-08-17 00:00:00+00:00",
+      "last": "2025-05-31 00:00:00+00:00",
+      "sha256": "e467835d10556881e89b0baec2cee43588080441506c8ce76620ddfab2603322"
+    },
+    "BTC_USDT-1h.feather": {
+      "rows": 68148,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:00:00+00:00",
+      "sha256": "b0daf17dd75b2009c4f51948fc4ca172b904d05c0d71d9044955e0b9333bfb79"
+    },
+    "BTC_USDT-4h.feather": {
+      "rows": 17053,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "sha256": "a15d86f2e8e13132cc13ae2c7a8763a4530c7c0c5771f8321b0ef001d1ee6a15"
+    },
+    "BTC_USDT-5m.feather": {
+      "rows": 817597,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:55:00+00:00",
+      "sha256": "21cfee069e220c2dabed604e0f382f8b162808e98dc9d9cd3006abcb276c74f6"
+    },
+    "ETH_USDT-15m.feather": {
+      "rows": 272539,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:45:00+00:00",
+      "sha256": "f0c666f8a68265ef4d4efe5cbf0524f1265a27301736f6bff8f14b70410bcaf4"
+    },
+    "ETH_USDT-1d.feather": {
+      "rows": 2845,
+      "first": "2017-08-17 00:00:00+00:00",
+      "last": "2025-05-31 00:00:00+00:00",
+      "sha256": "91928caf6db4e8ce2f19b76f068297f1c60644cd7ee9e7a4cb786b1b34eec2b4"
+    },
+    "ETH_USDT-1h.feather": {
+      "rows": 68148,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:00:00+00:00",
+      "sha256": "d9dbef2d0be812552f0b8df051e0ca4900a145451ad1514bf5356006efa09247"
+    },
+    "ETH_USDT-4h.feather": {
+      "rows": 17053,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 20:00:00+00:00",
+      "sha256": "1309f87be502bc5d3622da40c7b87dee52e20af8ee36f0bc4ffa3b6bdb3f7136"
+    },
+    "ETH_USDT-5m.feather": {
+      "rows": 817597,
+      "first": "2017-08-17 04:00:00+00:00",
+      "last": "2025-05-31 23:55:00+00:00",
+      "sha256": "3c0ee8d0c1ef89844838329b5da483d689d57ad0de19fd1d7e0a65bc8a7f1b43"
+    }
+  }
+}

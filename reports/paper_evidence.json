@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-04T10:59:17.465655+00:00",
+  "first_sample": "2026-12-04T10:42:29.260325+00:00",
+  "last_sample": "2026-12-04T10:57:13.278012+00:00",
+  "span_days": 0.01,
+  "continuous_days": 0.01,
+  "outages_over_1h": [],
+  "equity_first": 99.0,
+  "equity_last": 99.0,
+  "max_drawdown_sampled": 0.0,
+  "critical_events": [],
+  "unresolved_incidents": false,
+  "note": "Paper results come from simulated fills and do not establish live profitability."
+}

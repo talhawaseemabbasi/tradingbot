@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-04T10:56:28.049611+00:00",
+  "code_hash": "829373413c",
+  "runs": {
+    "lookahead_ema": {
+      "exit_code": 0,
+      "command": "freqtrade lookahead-analysis --config config.paper.json --config config/overrides/no_freqai.json --config reports/runs/analysis/analysis_override_ema.json --strategy-path user_data/strategies_analysis --strategy EmaBaselineSignalsOnly --timerange 20240101-20240401 --fee 0.0015 --minimum-trade-amount 10 --targeted-trade-amount 20",
+      "log": "reports/runs/analysis/lookahead_ema.log",
+      "table_tail": [
+        "\u2502 AnalysisWrappers.py \u2502 EmaBaselineSignalsOnly \u2502       No \u2502            20 \u2502                    0 \u2502                   0 \u2502                   \u2502"
+      ],
+      "bias_details": []
+    },
+    "recursive_ema": {
+      "exit_code": 0,
+      "command": "freqtrade recursive-analysis --config config.paper.json --config config/overrides/no_freqai.json --config reports/runs/analysis/analysis_override_ema.json --strategy-path user_data/strategies_analysis --strategy EmaBaselineSignalsOnly --timerange 20240101-20240201 --startup-candle 300 600 1200",
+      "log": "reports/runs/analysis/recursive_ema.log",
+      "table_tail": [
+        "\u2502   ema50_1h \u2502              0.000% \u2502 -0.000% \u2502       - \u2502       - \u2502",
+        "\u2502  ema200_1h \u2502             -0.128% \u2502 -0.196% \u2502  0.003% \u2502 -0.000% \u2502",
+        "\u2502      ema50 \u2502              0.000% \u2502       - \u2502       - \u2502       - \u2502",
+        "\u2502  tm_ema200 \u2502              0.034% \u2502  0.005% \u2502 -0.001% \u2502 -0.000% \u2502"
+      ],
+      "bias_details": []
+    },
+    "lookahead_model": {
+      "exit_code": 0,
+      "command": "freqtrade lookahead-analysis --config config.paper.json --config reports/runs/analysis/analysis_override_model.json --strategy-path user_data/strategies_analysis --strategy TradeMindSignalsOnly --freqaimodel TradeMindLGBMRegressor --timerange 20240301-20240401 --fee 0.0015 --minimum-trade-amount 5 --targeted-trade-amount 10",
+      "log": "reports/runs/analysis/lookahead_model.log",
+      "table_tail": [
+        "\u2502 AnalysisWrappers.py \u2502 TradeMindSignalsOnly \u2502      Yes \u2502            10 \u2502                    0 \u2502                   0 \u2502    &-fwd_ret, &-fwd_ret_mean, &-fwd_ret_std, do_predict, enter_tag, enter_long, \u2502",
+        "\u2502                     \u2502                      \u2502          \u2502               \u2502                      \u2502                     \u2502                                                             exit_tag, exit_long \u2502"
+      ],
+      "bias_details": [
+        "=> found look ahead bias in column &-fwd_ret. 0.0013239076 != 0.0",
+        "=> found look ahead bias in column &-fwd_ret_mean. 0.0001772653 != 0.0",
+        "=> found look ahead bias in column &-fwd_ret_std. 0.005542754 != 0.0",
+        "=> found look ahead bias in column do_predict. 1.0 != 0.0",
+        "=> found look ahead bias in column enter_long. 1.0 != nan",
+        "=> found look ahead bias in column enter_tag. tm_model != ",
+        "=> found look ahead bias in column exit_long. 1.0 != nan",
+        "=> found look ahead bias in column exit_tag. signal_invalidated != "
+      ]
+    }
+  },
+  "truncation_test": {
+    "compared_rows": 9598,
+    "mismatched_rows": 0,
+    "max_abs_prediction_diff": 0.0,
+    "valid_predictions_compared": 4442,
+    "verdict": "no lookahead detected"
+  }
+}

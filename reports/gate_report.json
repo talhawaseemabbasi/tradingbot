@@ -39,7 +39,7 @@
     {
       "name": "cost_stress",
       "status": "INCONCLUSIVE",
-      "observed": null,
+      "observed": -0.006656413765104156,
       "threshold": "> 0 at stressed costs",
       "note": ""
     },
@@ -55,15 +55,15 @@
     },
     {
       "name": "no_lookahead_bias",
-      "status": "INCONCLUSIVE",
-      "observed": null,
+      "status": "PASS",
+      "observed": 0,
       "threshold": "0 biased signals/columns",
       "note": ""
     },
     {
       "name": "tests_pass",
-      "status": "INCONCLUSIVE",
-      "observed": null,
+      "status": "PASS",
+      "observed": 0,
       "threshold": "0 failing critical tests",
       "note": ""
     },
@@ -80,12 +80,12 @@
     "System remains PAPER-ONLY. Do not tune parameters to pass gates.",
     "Locked holdout has not been evaluated yet; gates use development walk-forward OOS only."
   ],
-  "generated_at": "2026-12-03T21:19:17.823524+00:00",
+  "generated_at": "2026-12-04T10:58:08.154068+00:00",
   "candidate": "TradeMindStrategy + TradeMindLGBMRegressor",
   "strategy_fingerprint": "f678138b80d5d479",
   "inputs": {
-    "lookahead_findings": null,
-    "critical_test_failures": null,
+    "lookahead_findings": 0,
+    "critical_test_failures": 0,
     "holdout_contaminated": false,
     "trades": 39,
     "expectancy_ratio": -0.003146045905862581,
@@ -93,7 +93,7 @@
     "expectancy_ci_hi": -0.0015101371427859724,
     "profit_factor": 0.39315544767076854,
     "max_drawdown": 0.041689453325000014,
-    "stress_expectancy_ratio": null,
+    "stress_expectancy_ratio": -0.006656413765104156,
     "regime_expectancy": {
       "bull": {
         "trades": 32,
@@ -106,7 +106,10 @@
     }
   },
   "analysis_notes": [
-    "lookahead/recursive analysis not run"
+    "lookahead_ema: no bias flagged",
+    "recursive_ema: exit 0 - see reports/runs/analysis/recursive_ema.log (startup-candle variance; informational)",
+    "lookahead_model: flagged only FreqAI target/prediction columns and derived signals ['&-fwd_ret', '&-fwd_ret_mean', '&-fwd_ret_std', 'do_predict', 'enter_long', 'enter_tag', 'exit_long', 'exit_tag']; explained by Freqtrade's documented FreqAI caveat because the direct truncation test passed",
+    "truncation test: no lookahead detected (9598 rows compared, 4442 with valid predictions, 0 mismatched, max |diff| 0.0)"
   ],
   "periods_included": [
     "development"

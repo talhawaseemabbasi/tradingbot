@@ -95,3 +95,30 @@ volatility at entry), calendar-year breakdown, and 95% circular block-bootstrap 
 A **FAIL** or **INCONCLUSIVE** result means: do not tune to pass, do not go live, and keep paper-trading
 only if useful for operational testing. A **PASS** still requires 60–90 days of continuous paper trading
 and the independent review in `docs/LIVE_CHECKLIST.md`. It is not evidence of future profit.
+
+---
+
+# V2 protocol (pre-registered 2026-12-04 10:30 UTC, commit `d138e5d`)
+
+The machine-readable source of truth is `config/research_v2.json`. It was committed before any V2 experiment ran.
+
+* **Universe**: BTC/USDT and ETH/USDT only. Expansion criteria (point-in-time liquidity and listing age, delisted pairs
+  included) are documented but were not used, to avoid survivorship bias and an unbounded search.
+* **Data**: 2017-08-17 → latest closed candle; 5m (signal study only), 15m, 1h, 4h, 1d. Development data is truncated
+  at 2025-06-01 *before* indicators are computed. Development-slice hashes: `reports/research_v2/dev_data_hashes.json`.
+* **Periods**: training from 2018-01-01 (expanding for rules, 730-day rolling for ML); 13 six-month OOS blocks
+  2019-01 → 2025-06 with a 7-day embargo; **holdout 2025-06-01 → latest, locked**.
+* **Execution model**: next-open entries, stop-first intrabar rule, gap fills at the open, 0.15%/side all-in costs + 0.05%
+  stop slippage, one position per pair, timeframe-specific stop bounds.
+* **Budget**: families A–E × {15m, 1h, 4h, 1d} with fixed grids (192 configurations), a regime-gated variant per family×timeframe,
+  an adaptive portfolio per timeframe, F1 direct AI (12), F2 meta-labelling (12), signal study (32 diagnostic cells).
+  No other configurations. 263 trials were counted for the deflated Sharpe ratio.
+* **Statistics**: circular block bootstrap (block 10, 2000 draws), Holm across all 71 candidates, deflated Sharpe, and a
+  random-entry benchmark (same exits and trade counts, 200 draws).
+* **Gates** (all required): ≥ 200 OOS trades; Holm-adjusted p < 0.05 with positive expectancy; profit factor ≥ 1.5;
+  max DD ≤ 10%; positive at 2× costs; beats random entries (p < 0.05); ≥ 60% of blocks positive; no regime below
+  −0.3%/trade; both pairs positive; deflated-Sharpe probability ≥ 0.95; ML candidates must beat the same candidates
+  without ML. Too few trades → INCONCLUSIVE, unless the confidence interval is wholly below zero (FAIL).
+* **Holdout policy**: opened at most once, only for frozen candidates that pass every development gate.
+* **Outcome (2026-12-04)**: 0 of 71 passed (40 FAIL, 31 INCONCLUSIVE). The holdout stays sealed. Deviations are listed in
+  `reports/PROTOCOL_CHANGES.md` (#5–#7); none changed the outcome.

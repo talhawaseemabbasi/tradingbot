@@ -1,6 +1,6 @@
 # Strategy comparison (V2, development walk-forward OOS)
 
-Generated 2026-12-04T10:50 UTC from measured results (research code `d9753774b8e8`, protocol `config/research_v2.json`). OOS period 2019-01-01 → 2025-06-01 (13 six-month blocks; every block's parameters were selected on earlier data only).
+Generated 2026-12-04T10:59 UTC from measured results (research code `d9753774b8e8`, protocol `config/research_v2.json`). OOS period 2019-01-01 → 2025-06-01 (13 six-month blocks; every block's parameters were selected on earlier data only).
 
 Returns are per-trade P&L as a fraction of equity under 0.5%-risk sizing (expectancy in basis points of equity). Costs: 0.15%/side all-in + 0.05% extra on stops. Net return compounds those trade returns. Max DD is on compounded trade equity without the permanent drawdown halt (see protocol).
 

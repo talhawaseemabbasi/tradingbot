@@ -406,6 +406,12 @@ def final_report(vg: dict[str, Any], gates: dict[str, Any], results: dict[str, d
         L.append(f"- Freqtrade `{name}` (exit {r.get('exit_code')}): " + (" ".join(rows[-1].split()) if rows else "see log") +
                  (f"; flagged columns: {', '.join(sorted({d.split('column ')[-1].split('.')[0] for d in r.get('bias_details', [])}))}"
                   if r.get("bias_details") else ""))
+    rec = ((analysis or {}).get("runs") or {}).get("recursive_ema", {})
+    rec_rows = [" ".join(ln.replace("│", "|").split()) for ln in rec.get("table_tail", []) if "%" in ln]
+    if rec_rows:
+        L += ["- Recursive analysis (indicator value vs startup-candle count; EMA warm-up sensitivity, not lookahead; "
+              "\"No lookahead bias on indicators found\"): " + "; ".join(rec_rows) +
+              ". Production V2 loads 600 candles per timeframe (≤ 0.003% deviation)."]
     L += ["- Interpretation: Freqtrade itself notes that FreqAI target/prediction columns (`&-…`) can be flagged spuriously "
           "by lookahead-analysis (the truncated run's final candles receive FreqAI's null placeholder). A flag limited to "
           "those columns and their derived signals is treated as harmless **only because** the direct truncation test "
