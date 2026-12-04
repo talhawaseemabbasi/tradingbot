@@ -30,7 +30,7 @@ How often the training-window selection changed configuration between consecutiv
 | A_trend@15m | 4 | 2 | 1 | `ema=(10, 30),adx_min=20,stop_atr=3.0` (2×) |
 | A_trend@1d | 0 | 0 | 0 | (abstained in every block) |
 | A_trend@1h | 12 | 4 | 4 | `ema=(20, 50),adx_min=20,stop_atr=3.0` (8×) |
-| A_trend@4h | 4 | 2 | 1 | `ema=(20, 50),adx_min=20,stop_atr=2.0` (2×) |
+| A_trend@4h | 4 | 2 | 1 | `ema=(10, 30),adx_min=20,stop_atr=2.0` (2×) |
 | B_mean_reversion@15m | 3 | 2 | 1 | `rsi_low=25,bb_std=2.0,stop_atr=2.5,regime_filter=uptrend_close_gt_ema200` (2×) |
 | B_mean_reversion@1d | 0 | 0 | 0 | (abstained in every block) |
 | B_mean_reversion@1h | 0 | 0 | 0 | (abstained in every block) |

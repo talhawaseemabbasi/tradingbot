@@ -62,7 +62,7 @@ analysis:  ## Freqtrade lookahead-analysis + recursive-analysis
 
 report validate:  ## V1 metrics + V2/V3 reports, VALIDATION_GATE.json, LIVE_READINESS_REPORT.md, README status -> reports/
 	$(PY) scripts/report.py
-	$(REPORT_PY) scripts/report_v4.py
+	$(REPORT_PY) scripts/report_v5.py
 
 research:  ## V2 pre-registered research (strategy families, ML, signal study, gates, stress) -> reports/research_v2
 	$(PY) scripts/research_v2.py run

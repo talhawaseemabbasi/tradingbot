@@ -23,6 +23,12 @@
           "kind": "code_update",
           "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
           "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T21:01:11+00:00",
+          "kind": "code_update",
+          "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
+          "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
         }
       ]
     },
@@ -48,6 +54,12 @@
           "kind": "code_update",
           "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
           "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T21:01:11+00:00",
+          "kind": "code_update",
+          "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
+          "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
         }
       ]
     },
@@ -73,6 +85,12 @@
           "kind": "code_update",
           "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
           "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T21:01:12+00:00",
+          "kind": "code_update",
+          "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
+          "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
         }
       ]
     },
@@ -98,6 +116,12 @@
           "kind": "code_update",
           "message": "V4 restart (commit de40e27): base_strategy signal-audit fix (int(NaN) in record_signal). TradeMindV2Strategy does not call that method, so experiment trading behaviour is unchanged. Same DB/state, no reset; restart downtime counted.",
           "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T21:01:12+00:00",
+          "kind": "code_update",
+          "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
+          "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
         }
       ]
     },
@@ -129,6 +153,12 @@
           "kind": "note",
           "message": "Correction to the previous note: the startup crash-loop (20:12:46 to about 20:14:55 UTC, ~2 min) is shorter than the pre-registered 15-minute gap threshold, so it does not appear in downtime_hours. It is disclosed here instead.",
           "code_fingerprint": "6614c2bbb2110ecb3f159b65c6a62f8e5f1d897e97ef34ee4d6e05e24b5c52ed"
+        },
+        {
+          "ts": "2026-12-04T21:01:12+00:00",
+          "kind": "code_update",
+          "message": "V5 restart (commit 0c72e90): live-only order-journal safety fixes (evidence rule for not-placed, protective sells never auto-cancelled, lock, install check). Backtests of all 5 accounts identical with old vs new code (reports/research_v5/equivalence_v5.json). Same DB/state, no reset.",
+          "code_fingerprint": "7c9f7b3e6d73ee92b66f4046d5846295ae0b8dcc19f2558b4981183901573a8f"
         }
       ]
     }

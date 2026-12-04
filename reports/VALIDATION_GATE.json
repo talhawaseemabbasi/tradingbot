@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T20:36:37.343953+00:00",
+  "generated_at": "2026-12-04T21:04:04.054768+00:00",
   "git_head": "unknown",
-  "code_fingerprint": "cfed121e273338539e479f8d4852bb99030c64a9bdfb89fdf5a6dbc12f5d0b70",
+  "code_fingerprint": "a1fd16f23a62855560d14d9fa5a6be5a3b982f8abf525f5084d218ea55581ffc",
   "verdicts": {
     "software_correctness": "PASS",
     "research_validity": "PASS",
@@ -12,9 +12,10 @@
     "real_money_readiness": "FAIL",
     "execution_parity": "PASS",
     "forward_experiments": "INCONCLUSIVE - collecting prospective evidence (5 experimental paper accounts; first confirmatory test years away at current trade frequency)",
-    "execution_reliability": "PENDING - order journal + reconciliation implemented and tested offline; testnet PENDING; live drill not run",
+    "execution_reliability": "PENDING - order journal + reconciliation implemented and tested offline; testnet FAIL; live drill not run",
     "operational_reliability": "PARTIAL - automated restarts, healthchecks, outage logging, verified backups and restore tests in place; single macOS host (sleep risk), host watchdog not installed",
-    "holdout_integrity": "rule-based families: SEALED for performance but information-exposed; ML forecasting: PARTIALLY CONTAMINATED (AI-shadow trained inside the window)"
+    "holdout_integrity": "rule-based families: SEALED for performance but information-exposed; ML forecasting: PARTIALLY CONTAMINATED (AI-shadow trained inside the window)",
+    "practical_validation": "NO forward-only validation shorter than several years is statistically defensible (reports/PRACTICAL_VALIDATION_REVIEW.md)"
   },
   "research": {
     "overall": "NO_CANDIDATE_PASSED_DEVELOPMENT",
@@ -101,7 +102,7 @@
       "id": 10,
       "name": "successful exchange reconciliation testing",
       "status": "PENDING",
-      "evidence": "order journal + automatic reconciliation implemented; offline adversarial tests pass (failed=0); testnet: PENDING (owner-created testnet keys needed; keyless sandbox check passed); Freqtrade live order loop and a live reconciliation drill not verified"
+      "evidence": "order journal + automatic reconciliation implemented; offline adversarial tests pass (failed=0); testnet: FAIL; Freqtrade live order loop and a live reconciliation drill not verified; V5 safety review fixed 2 defects (premature not_placed, protective-order cancellation)"
     },
     {
       "id": 11,
@@ -173,7 +174,7 @@
     "5. acceptable maximum drawdown - FAIL: see STRATEGY_COMPARISON.md",
     "6. successful stress testing - FAIL: only meaningful for a passing candidate",
     "9. successful prospective paper validation - PENDING: no approved strategy -> no approved prospective paper trial. 5 EXPERIMENTAL paper accounts collect forward evidence under a pre-registered protocol (prospective-v4.1); they never count as approved validation",
-    "10. successful exchange reconciliation testing - PENDING: order journal + automatic reconciliation implemented; offline adversarial tests pass (failed=0); testnet: PENDING (owner-created testnet keys needed; keyless sandbox check passed); Freqtrade live order loop and a live reconciliation drill not verified",
+    "10. successful exchange reconciliation testing - PENDING: order journal + automatic reconciliation implemented; offline adversarial tests pass (failed=0); testnet: FAIL; Freqtrade live order loop and a live reconciliation drill not verified; V5 safety review fixed 2 defects (premature not_placed, protective-order cancellation)",
     "12. verified exchange authorization and account eligibility - PENDING: owner: config/compliance.json",
     "13. verified Pakistan compliance (PVARA) - PENDING: owner: verify licence on the regulator's register",
     "14. independent human/qualified external review - PENDING: reports/INDEPENDENT_REVIEW.json absent",
@@ -242,32 +243,32 @@
       "accounts": {
         "EXP_ADAPT4H_v1": {
           "status": "running",
-          "days": 0.06,
+          "days": 0.08,
           "closed_trades": 0
         },
         "EXP_BO1H_v1": {
           "status": "running",
-          "days": 0.06,
+          "days": 0.08,
           "closed_trades": 0
         },
         "EXP_BO4H_V3_v1": {
           "status": "running",
-          "days": 0.02,
+          "days": 0.04,
           "closed_trades": 0
         },
         "EXP_BO4H_v1": {
           "status": "running",
-          "days": 0.06,
+          "days": 0.08,
           "closed_trades": 0
         },
         "EXP_MOM4H_v1": {
           "status": "running",
-          "days": 0.06,
+          "days": 0.08,
           "closed_trades": 0
         }
       }
     },
-    "testnet": "PENDING (owner-created testnet keys needed)"
+    "testnet": "FAIL"
   },
   "v4": {
     "prospective_protocol": "config/prospective_v4.json (prospective-v4.1, pre-registered in commit 4ed335e)",
@@ -284,7 +285,7 @@
         "label": "V2 adaptive 4h (regime-gated A/C/D/E members)",
         "status": "running",
         "started_at": "2026-12-04T19:10:29+00:00",
-        "days": 0.06,
+        "days": 0.08,
         "closed_trades": 0,
         "open_positions": 0,
         "total_equity_usdt": 100.0,
@@ -301,7 +302,7 @@
         "label": "V2 breakout 1h (C_breakout n55, volume z 1.5, 2xATR stop)",
         "status": "running",
         "started_at": "2026-12-04T19:10:29+00:00",
-        "days": 0.06,
+        "days": 0.08,
         "closed_trades": 0,
         "open_positions": 0,
         "total_equity_usdt": 100.0,
@@ -318,7 +319,7 @@
         "label": "V3 breakout 4h (C3_breakout n20, Donchian-half exit, 2xATR stop)",
         "status": "running",
         "started_at": "2026-12-04T20:12:46+00:00",
-        "days": 0.02,
+        "days": 0.04,
         "closed_trades": 0,
         "open_positions": 0,
         "total_equity_usdt": 100.0,
@@ -335,7 +336,7 @@
         "label": "V2 breakout 4h (C_breakout n20, volume z 1.5, 3xATR stop)",
         "status": "running",
         "started_at": "2026-12-04T19:10:29+00:00",
-        "days": 0.06,
+        "days": 0.08,
         "closed_trades": 0,
         "open_positions": 0,
         "total_equity_usdt": 100.0,
@@ -352,7 +353,7 @@
         "label": "V2 momentum 4h (D_momentum roc48, z 2.0, 3xATR stop)",
         "status": "running",
         "started_at": "2026-12-04T19:10:29+00:00",
-        "days": 0.06,
+        "days": 0.08,
         "closed_trades": 0,
         "open_positions": 0,
         "total_equity_usdt": 100.0,
@@ -395,7 +396,7 @@
     },
     "execution": {
       "order_journal": "live-only write-ahead journal, client order ids, lookup-based reconciliation (reports/EXECUTION_RELIABILITY.md)",
-      "testnet": "PENDING (owner-created testnet keys needed; keyless sandbox check passed)",
+      "testnet": "FAIL",
       "live_preflight_requires_testnet": true
     },
     "operations": {
@@ -406,7 +407,7 @@
       "restore_test_at": "2026-12-04T20:19:35+00:00",
       "recorded_outages": 1,
       "tests": {
-        "total": 946,
+        "total": 959,
         "failed": 0
       }
     },
@@ -536,5 +537,24 @@
       ],
       "status": "NOT MET"
     }
-  ]
+  ],
+  "v5": {
+    "conclusion": "forward evidence alone needs ~6-8 years with the full historical edge, 10-35 years with a realistic shrunk edge; a pre-registered cross-market replication (proposal, not executed) is the only fast information source and is mainly a falsification test",
+    "bo_v3_4h": {
+      "effective_n": 86.91519648721432,
+      "mean_r_95ci": [
+        0.0015680115052294846,
+        0.007684960437711109
+      ],
+      "trades_to_zero_expectancy": 14,
+      "posterior_mean_sr": 0.20456524739194532,
+      "anytime_valid_median_years_full_edge": 6.230886850152905,
+      "fixed_200_power_half_edge": 0.2295
+    },
+    "proposals_awaiting_owner": [
+      "reports/INDEPENDENT_EVIDENCE_PROPOSAL.md",
+      "prospective-v5.0 anytime-valid monitoring (PRACTICAL_VALIDATION_REVIEW.md section 4)"
+    ],
+    "execution_safety": "V5 fixes: converging evidence before not_placed; protective sells never auto-cancelled; journal lock; install guard; production path verified offline (reports/ORDER_EXECUTION_SAFETY_REVIEW.md)"
+  }
 }

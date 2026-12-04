@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:50:22.749715+00:00",
+  "generated_at": "2026-12-04T20:45:32.704179+00:00",
   "exchange": "binance",
   "data_dir": "/workspace/user_data/data/binance",
   "all_ok": true,
@@ -9,11 +9,11 @@
       "timeframe": "5m",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-5m.feather",
-      "sha256": "8586cee2c4755a131ed2264cd592bd39b2d4514ac289415a939d068fba4b63bd",
-      "bytes": 26309530,
-      "rows": 976523,
+      "sha256": "a9e512884a15cc091ba7bcd7853da79dab49058a1ac62b910d23920b1690be59",
+      "bytes": 26309874,
+      "rows": 976534,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T19:45:00+00:00",
+      "last": "2026-12-04T20:40:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -155,7 +155,7 @@
       "nan_rows": 0,
       "zero_volume": 910,
       "incomplete_last": false,
-      "stale_seconds": 22.749715089797974,
+      "stale_seconds": 32.70417904853821,
       "coverage_frac": 1.0
     },
     {
@@ -163,11 +163,11 @@
       "timeframe": "15m",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-15m.feather",
-      "sha256": "4a4bfad325551ea7010051e9984319fc44288396d6e4b4a3de6a1c34427f4b09",
-      "bytes": 9099402,
-      "rows": 325514,
+      "sha256": "3edff3e2d743a2ce125f033b8943d553d517f03e4ebed4bdcfb38b2ed07e8b59",
+      "bytes": 9099530,
+      "rows": 325518,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T19:30:00+00:00",
+      "last": "2026-12-04T20:30:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -309,7 +309,7 @@
       "nan_rows": 0,
       "zero_volume": 56,
       "incomplete_last": false,
-      "stale_seconds": 322.749715089798,
+      "stale_seconds": 32.70417904853821,
       "coverage_frac": 1.0
     },
     {
@@ -317,11 +317,11 @@
       "timeframe": "1h",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-1h.feather",
-      "sha256": "d2bc493a3d1cf094424106383646f7b0a5be0c6e8d4826ec5d145c34b1d25890",
-      "bytes": 2379970,
-      "rows": 81391,
+      "sha256": "c808a81b6a1808671d07b1eb19edd573ce6496f927d28cd0f72ab0fbdf300583",
+      "bytes": 2380010,
+      "rows": 81392,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T18:00:00+00:00",
+      "last": "2026-12-04T19:00:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -463,7 +463,7 @@
       "nan_rows": 0,
       "zero_volume": 4,
       "incomplete_last": false,
-      "stale_seconds": 3022.749715089798,
+      "stale_seconds": 2732.704179048538,
       "coverage_frac": 1.0
     },
     {
@@ -471,11 +471,11 @@
       "timeframe": "4h",
       "present": true,
       "path": "/workspace/user_data/data/binance/BTC_USDT-4h.feather",
-      "sha256": "ca711593aa0d7cfccf90e3c8ed9b04f546732527af356c84b779c9c2b86112fe",
-      "bytes": 621154,
-      "rows": 20363,
+      "sha256": "d567b0e33c378a71157c4f44ca63b9b3678797c2462196ea620be64a93e32783",
+      "bytes": 621178,
+      "rows": 20364,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T12:00:00+00:00",
+      "last": "2026-12-04T16:00:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -532,7 +532,7 @@
       "nan_rows": 0,
       "zero_volume": 1,
       "incomplete_last": false,
-      "stale_seconds": 13822.749715089798,
+      "stale_seconds": 2732.704179048538,
       "coverage_frac": 1.0
     },
     {
@@ -557,7 +557,7 @@
       "nan_rows": 0,
       "zero_volume": 0,
       "incomplete_last": false,
-      "stale_seconds": 71422.7497150898,
+      "stale_seconds": 74732.70417904854,
       "coverage_frac": 1.0
     },
     {
@@ -565,11 +565,11 @@
       "timeframe": "5m",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-5m.feather",
-      "sha256": "acb69a5f0605b6fba4136ef5754d24b168b3c5460c1d25689c16c170ba52b471",
-      "bytes": 23812402,
-      "rows": 976523,
+      "sha256": "233efe80668e2b2fee76ea613c759dee0796d5be0c4c2ddd1fca7d14c776f633",
+      "bytes": 23812706,
+      "rows": 976534,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T19:45:00+00:00",
+      "last": "2026-12-04T20:40:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -711,7 +711,7 @@
       "nan_rows": 0,
       "zero_volume": 1795,
       "incomplete_last": false,
-      "stale_seconds": 22.749715089797974,
+      "stale_seconds": 32.70417904853821,
       "coverage_frac": 1.0
     },
     {
@@ -719,11 +719,11 @@
       "timeframe": "15m",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-15m.feather",
-      "sha256": "7075ef4b90ba78f1241eb39d11b79c4124015077e42fe531fd77d76b464aedd6",
-      "bytes": 8288066,
-      "rows": 325514,
+      "sha256": "6023120778145ecfd00d84f6eddcb1ca5c86c6963e669c33cc1c7e83f9c83b9a",
+      "bytes": 8288170,
+      "rows": 325518,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T19:30:00+00:00",
+      "last": "2026-12-04T20:30:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -865,7 +865,7 @@
       "nan_rows": 0,
       "zero_volume": 150,
       "incomplete_last": false,
-      "stale_seconds": 322.749715089798,
+      "stale_seconds": 32.70417904853821,
       "coverage_frac": 1.0
     },
     {
@@ -873,11 +873,11 @@
       "timeframe": "1h",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-1h.feather",
-      "sha256": "7e8e3532979559027fc626d4464cf8e09182dde7b68202c0a896186afb5bcda7",
-      "bytes": 2163514,
-      "rows": 81391,
+      "sha256": "94a20fddd0558f45022ec5ff659b398cd37d25063b47a73ebffb22575ac950ba",
+      "bytes": 2163538,
+      "rows": 81392,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T18:00:00+00:00",
+      "last": "2026-12-04T19:00:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -1019,7 +1019,7 @@
       "nan_rows": 0,
       "zero_volume": 6,
       "incomplete_last": false,
-      "stale_seconds": 3022.749715089798,
+      "stale_seconds": 2732.704179048538,
       "coverage_frac": 1.0
     },
     {
@@ -1027,11 +1027,11 @@
       "timeframe": "4h",
       "present": true,
       "path": "/workspace/user_data/data/binance/ETH_USDT-4h.feather",
-      "sha256": "46f764aa7e37ef044a782e0770420feb3f53f9f6e2d7a9ce60670b68d9cc2f70",
-      "bytes": 568314,
-      "rows": 20363,
+      "sha256": "5a0dbff3ce721a8864a88e6e034b9029813b2fdc5c2a4a20a5965a6f216b737d",
+      "bytes": 568346,
+      "rows": 20364,
       "first": "2017-08-17T04:00:00+00:00",
-      "last": "2026-12-04T12:00:00+00:00",
+      "last": "2026-12-04T16:00:00+00:00",
       "ok": true,
       "errors": [],
       "warnings": [
@@ -1088,7 +1088,7 @@
       "nan_rows": 0,
       "zero_volume": 1,
       "incomplete_last": false,
-      "stale_seconds": 13822.749715089798,
+      "stale_seconds": 2732.704179048538,
       "coverage_frac": 1.0
     },
     {
@@ -1113,7 +1113,7 @@
       "nan_rows": 0,
       "zero_volume": 0,
       "incomplete_last": false,
-      "stale_seconds": 71422.7497150898,
+      "stale_seconds": 74732.70417904854,
       "coverage_frac": 1.0
     }
   ],

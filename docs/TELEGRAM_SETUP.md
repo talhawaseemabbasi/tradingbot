@@ -3,10 +3,23 @@
 **Status: implemented, not configured.** `make telegram-test` currently reports `telegram configured: no`. Alerts
 also go to the container logs, so nothing is lost without Telegram. You just won't be notified.
 
+**Quick version:** in Telegram, talk to @BotFather → `/newbot` → copy the token → send your bot "hi" → open
+`https://api.telegram.org/bot<TOKEN>/getUpdates` in your browser to read your chat id → put both into `.env` →
+`docker compose up -d --force-recreate tradebot tradebot-scheduler` → `make telegram-test`. Details in "Setup" below.
+
 ## What you will receive
 
-Every message starts with its source, e.g. `[PAPER]` or `[HOST WATCHDOG]`. Experiment messages always say
-**SIMULATED - experimental paper, not real money**.
+Every message starts with a label that tells you what kind of money is involved:
+
+| label | meaning |
+|---|---|
+| `[PAPER - SIMULATED, no real money]` | paper bot, experiment accounts, scheduler. **All current messages.** |
+| `[LIVE - REAL MONEY]` | only ever after a future, explicitly authorized live start (none exists) |
+| `[HOST WATCHDOG - operational alert, no trading]` | Docker or the host itself |
+
+After the label, `ACTION REQUIRED` means you need to do something (a reconciliation problem, unexpected balance, failed
+backup, a stopped bot, low disk, database problem); `RISK WARNING` means a risk limit or halt fired. Experiment trade
+messages also say **SIMULATED - experimental paper, not real money**.
 
 | event | sent by | when |
 |---|---|---|

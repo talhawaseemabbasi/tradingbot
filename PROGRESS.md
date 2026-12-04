@@ -1,9 +1,9 @@
-# TradeMind AI — persistent progress checklist (V2 + V3 + V4)
+# TradeMind AI — persistent progress checklist (V2 – V5)
 
 Single source of truth for what is done, running, pending or blocked; updated as work proceeds so an interrupted
 session can resume. `[x]` done · `[~]` running · `[ ]` pending · `[!]` blocked (reason given).
 
-Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c` · tag `v2-final` · V3 protocol + stop fix `be20688` · V3 experiments/parity `7c759c6` · V3 complete `55e0324` · V4 pre-registration `4ed335e` · V4 ops `de40e27`.
+Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research engine `09d7586` · V2 systems `6d1bca3` · dashboard `39cd84f` · SQLite fix `78881b4` · final reports `f4cb82c` · tag `v2-final` · V3 protocol + stop fix `be20688` · V3 experiments/parity `7c759c6` · V3 complete `55e0324` · V4 pre-registration `4ed335e` · V4 ops `de40e27` · V4 complete `2b8ec10` · V5 safety fixes `0c72e90`.
 
 ## Phase 1 — finish and audit V1
 - [x] Extended data download 2017-08-17 → latest closed candle (5m/15m/1h/4h/1d), manifest OK (0 duplicates; outages flagged)
@@ -71,6 +71,20 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - [~] Forward experiments collecting evidence (day-90 review 2027-03-04; confirmatory tests years away)
 - [x] Real-money verdict after V4: NOT READY (4 PASS / 6 FAIL / 10 PENDING; NOT ELIGIBLE) -> reports/V4_OPERATIONAL_READINESS.md
 
+## V5 — practical validation and final operational review
+- [x] Statistical power review (read-only): effective n ~87 of 143; MDE at 200 trades = historical Sharpe; shrinkage posterior SR 0.20; sequential/anytime-valid designs save ~20% only -> reports/STATISTICAL_POWER_REVIEW.md
+- [x] Conclusion: NO forward-only validation shorter than several years is defensible -> reports/PRACTICAL_VALIDATION_REVIEW.md
+- [ ] Owner decision: independent evidence proposal (cross-market replication of frozen BO_V3@4h; NOT executed) -> reports/INDEPENDENT_EVIDENCE_PROPOSAL.md
+- [ ] Owner decision: prospective-v5.0 anytime-valid monitoring (only valid while accounts have 0 trades; NOT adopted)
+- [x] Order execution safety review: 2 defects fixed (premature not_placed; protective-order cancellation) + lock + install guard; production path verified via Freqtrade's real Binance order code -> reports/ORDER_EXECUTION_SAFETY_REVIEW.md
+- [x] Alerts labelled SIMULATED / REAL MONEY, ACTION REQUIRED / RISK WARNING
+- [x] Experiments verified end to end (data, 100% candle coverage, signals, equity, hashes); no entry signal yet, so simulated fills not yet exercised forward
+- [x] Equivalence: 5/5 experiment configs identical with old vs new code (reports/research_v5/equivalence_v5.json); code_update events logged
+- [!] Mac on battery; on power it sleeps ~20 min after activity -> owner action (docs/OWNER_QUICKSTART.md)
+- [x] Owner quickstart, testnet and Telegram guides (beginner level)
+- [x] Verification: 959 Python tests (local + Docker), 106 frontend, ruff, compose, security PASS, experiments-verify OK, backups/restore/export OK
+- [x] Verdict: NOT READY (4 PASS / 6 FAIL / 10 PENDING); engineering scope closed — remaining items are owner actions, decisions and time
+
 ## Documentation and reports
 - [x] docs/: ARCHITECTURE, INSTALLATION, STRATEGIES, AI_MODELS, RESEARCH_PROTOCOL, RISK_MANAGEMENT, SECURITY, PAPER_TRADING, LIVE_TRADING, LIVE_CHECKLIST, RUNBOOK, TROUBLESHOOTING, DEPLOYMENT
 - [x] reports regenerated after Phase 1 completes (FINAL_RESEARCH_REPORT, STRATEGY_COMPARISON, OVERFITTING_ANALYSIS, STRESS_TEST_REPORT, PAPER_TRADING_REPORT, LIVE_READINESS_REPORT, VALIDATION_GATE.json)
@@ -95,3 +109,6 @@ Commits: baseline `98e86a6` · V2 protocol pre-registered `d138e5d` · research 
 - 20:20 — first comprehensive `make daily` found the AI-shadow signal-audit defect; fixed (`de40e27`), logged restart.
 - 20:35 — audits complete: holdout information-exposed (ML partially contaminated); Holm m defect logged (#11).
 - 20:45 — 946 Python + 106 frontend tests pass; reports regenerated; verdict NOT READY.
+- 20:53 — V5: power review computed (read-only).
+- 21:00 — V5 journal safety fixes committed (`0c72e90`); equivalence 5/5 identical; logged restart of all bots.
+- 21:05 — V5 reports, owner quickstart; 959 + 106 tests pass; verdict NOT READY; nothing pushed to GitHub.

@@ -1,4 +1,6 @@
-# Execution reliability: order submission, ambiguity and reconciliation (V4)
+# Execution reliability: order submission, ambiguity and reconciliation (V4, amended in V5)
+
+> V5 amendments (`reports/ORDER_EXECUTION_SAFETY_REVIEW.md`): stricter evidence before `not_placed`; protective sells are never auto-cancelled; journal lock for concurrent submissions; runtime check that the wrapper is installed.
 
 Scope: what happens between "the strategy wants an order" and "the exchange's records agree with ours", in **live**
 mode. Paper and experiment accounts use Freqtrade's simulated fills and never send exchange orders, so none of
@@ -32,10 +34,10 @@ exits and exchange stop-losses:
    * `ambiguous` (timeout, network error, unparseable response, duplicate-id error, or a crash before the response;
      rows still in `sending` at startup become `ambiguous`).
 3. **Reconciliation, every bot loop (live):** each uncertain row is looked up by client id and never resent.
-   * Not found on two lookups at least 60 s apart, after the receive window → `not_placed`. The matching entry
+   * **(V5)** Not found on at least 3 lookups (each at least 60 s apart, spanning at least 5 min) **and** absent from the account's order history → `not_placed`. The matching entry
      intent is cancelled and entries resume automatically.
    * Found and known to Freqtrade → `tracked`.
-   * Found, unknown to Freqtrade, still **open** → cancelled automatically (risk-reducing only) → `orphan_cancelled`
+   * Found, unknown to Freqtrade, still **open**: an **entry** is cancelled automatically → `orphan_cancelled`; **(V5)** an exit/stop is never cancelled → `orphan_protective`
      if nothing filled.
    * Found with a fill, unknown to Freqtrade → entry: `orphan_fill` (blocked, critical alert); exit or stop:
      `await_freqtrade` for 30 minutes (Freqtrade normally adopts it), then `orphan_fill`.

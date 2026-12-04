@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-04T20:23:12.332933+00:00",
+  "at": "2026-12-04T21:00:29.560326+00:00",
   "sandbox_endpoints": {
     "public": "https://testnet.binance.vision/api/v3",
     "private": "https://testnet.binance.vision/api/v3"
   },
-  "server_time_skew_s": -1.77,
+  "server_time_skew_s": -2.1,
   "btc_usdt_listed": true
 }

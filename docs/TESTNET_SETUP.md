@@ -1,5 +1,10 @@
 # Binance Spot Testnet: setup and execution checks (test funds only, never real money)
 
+**In 6 steps:** (1) open https://testnet.binance.vision → (2) log in → (3) generate an HMAC key → (4) put it in
+`.env.testnet` → (5) `make testnet-public` → (6) `make testnet-check`. Details below. Testnet access depends on
+Binance's own terms and your eligibility; if the site is unavailable to you, stop there and tell me. Never use a
+real (mainnet) key for any of this.
+
 **Status: PENDING.** The checker, its safety guards and the keyless sandbox check exist and work
 (`reports/testnet/testnet_public.json`: endpoints `https://testnet.binance.vision/api/v3`, reachable). The
 order-placing checks have **not** run, because they need testnet API keys that only you can create.
@@ -83,8 +88,39 @@ orders and sells back any test BTC bought during the run. Results are always wri
 | market_buy_and_exchange_stop | a stop-loss-limit order is accepted and rests on the exchange |
 | emergency_market_exit | the test position can be closed with a market order; no open orders remain |
 | journal_client_id_roundtrip | the TradeMind journal assigns and records the client id; the exchange echoes it |
-| journal_resolves_never_placed_order | a journaled order that never reached Binance → `not_placed` after 2 lookups |
+| journal_resolves_never_placed_order | a journaled order that never reached Binance → `not_placed` only after ≥ 3 not-found lookups over ≥ 5 min **and** absence from the real order history (V5 rule) |
 | journal_cancels_orphan_open_order | order accepted but its response "lost" → found by client id and cancelled automatically |
+
+### Expected output (success)
+
+```
+  [PASS] sandbox_guard: sandbox mode on; spot endpoints on testnet.binance.vision
+  [PASS] permissions: {'canTrade': True, 'accountType': 'SPOT'}
+  [PASS] min_notional_rejected: InvalidOrder
+  [PASS] limit_order_lifecycle: {'status': 'open'}
+  [PASS] duplicate_client_id_rejected: InvalidOrder
+  [PASS] lookup_after_ambiguous_timeout: {'status': 'NEW'}
+  [PASS] journal_client_id_roundtrip: {'journal_state': 'acknowledged', 'client_id_matches': True}
+  [PASS] journal_resolves_never_placed_order: {'state': 'not_placed', 'events': ['not_placed']}
+  [PASS] journal_cancels_orphan_open_order: {'journal_state': 'orphan_cancelled', 'exchange_status': 'CANCELED', ...}
+  [PASS] market_buy_and_exchange_stop: {'filled': 0.0001, 'stop_open': True}
+  [PASS] emergency_market_exit: {'open_orders_left': 0}
+wrote reports/testnet/testnet_check.json  all_passed=True
+```
+(Exact error class names and numbers can differ.) Exit code 0 = everything passed. Any `[FAIL]` line names the check
+and the reason; the run still cleans up after itself.
+
+### Common errors
+
+| message | meaning | fix |
+|---|---|---|
+| `BINANCE_TESTNET_API_KEY / BINANCE_TESTNET_API_SECRET not set` | `.env.testnet` missing, misnamed or empty | step 2; the names must match exactly |
+| `REFUSING: not in Binance spot testnet sandbox mode` | safety guard: the client is not pointing at the testnet | don't work around it; tell me (it means ccxt changed its URLs) |
+| `AuthenticationError` / `-2015 Invalid API-key, IP, or permissions` | wrong or expired testnet key (the testnet resets keys periodically) | generate a new key, update `.env.testnet` |
+| `-1021 Timestamp for this request is outside of the recvWindow` | the Mac clock is off | System Settings → General → Date & Time → "Set automatically" |
+| `InsufficientFunds` in `market_buy_and_exchange_stop` | the testnet wallet was reset to zero | wait for the periodic testnet refill or regenerate the account |
+| `NetworkError` / `ExchangeNotAvailable` / timeout | testnet down or no internet | retry later; the testnet has maintenance |
+| `run 'make setup-local' first` | the local Python environment is missing | `make setup-local` (once) |
 
 ## 5. Inspect the results
 
