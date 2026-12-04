@@ -54,7 +54,7 @@ def test_frozen_experiment_accounts_verify() -> None:
 
     assert v3_experiments.verify() == []
     ids = sorted(p.name for p in (ROOT / "config" / "experiments").glob("EXP_*"))
-    assert ids == ["EXP_ADAPT4H_v1", "EXP_BO1H_v1", "EXP_BO4H_v1", "EXP_MOM4H_v1"]
+    assert ids == ["EXP_ADAPT4H_v1", "EXP_BO1H_v1", "EXP_BO4H_V3_v1", "EXP_BO4H_v1", "EXP_MOM4H_v1"]
     for i in ids:
         o = json.loads((ROOT / "config" / "experiments" / i / "override.json").read_text())
         r = json.loads((ROOT / "config" / "experiments" / i / "risk.json").read_text())
@@ -222,6 +222,8 @@ def _fake_root(tmp: Path) -> Path:
 
     root = tmp / "root"
     shutil.copytree(ROOT / "config" / "experiments", root / "config" / "experiments")
+    shutil.copy(ROOT / "config" / "prospective_v4.json", root / "config" / "prospective_v4.json")
+    shutil.copy(ROOT / "config.paper.json", root / "config.paper.json")
     (root / "user_data" / "state" / "paper").mkdir(parents=True)
     now = datetime.now(UTC)
     start = now - timedelta(days=3)
@@ -231,12 +233,14 @@ def _fake_root(tmp: Path) -> Path:
     sd.mkdir(parents=True)
     with sqlite3.connect(sd / "tradesv3.sqlite") as c:
         c.execute("CREATE TABLE trades (id INTEGER, pair TEXT, is_open INTEGER, enter_tag TEXT, exit_reason TEXT, open_date TEXT, "
-                  "close_date TEXT, open_rate REAL, close_rate REAL, amount REAL, stake_amount REAL, close_profit REAL, "
-                  "close_profit_abs REAL, fee_open_cost REAL, fee_close_cost REAL)")
-        c.executemany("INSERT INTO trades VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
-            (1, "BTC/USDT", 0, "v2:exp_bo1h", "trailing_exit", str(start), str(start + timedelta(hours=5)), 1, 1, 1, 10, 0.05, 0.5, 0.01, 0.01),
-            (2, "ETH/USDT", 0, "v2:exp_bo1h", "stop_loss", str(start), str(start + timedelta(hours=9)), 1, 1, 1, 10, -0.02, -0.2, 0.01, 0.01),
-            (3, "BTC/USDT", 1, "v2:exp_bo1h", None, str(now), None, 1, None, 1, 10, None, None, 0.01, None)])
+                  "close_date TEXT, open_rate REAL, open_rate_requested REAL, close_rate REAL, close_rate_requested REAL, "
+                  "amount REAL, stake_amount REAL, close_profit REAL, close_profit_abs REAL, fee_open_cost REAL, fee_close_cost REAL)")
+        c.executemany("INSERT INTO trades VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+            (1, "BTC/USDT", 0, "v2:exp_bo1h", "trailing_exit", str(start), str(start + timedelta(hours=5)), 1.001, 1, 1, 1, 1, 10,
+             0.05, 0.5, 0.01, 0.01),
+            (2, "ETH/USDT", 0, "v2:exp_bo1h", "stop_loss", str(start), str(start + timedelta(hours=9)), 1, 1, 0.999, 1, 1, 10,
+             -0.02, -0.2, 0.01, 0.01),
+            (3, "BTC/USDT", 1, "v2:exp_bo1h", None, str(now), None, 1, 1, None, None, 1, 10, None, None, 0.01, None)])
     s = RiskStateStore(sd / "risk_state.sqlite")
     s.set("heartbeat", {"ts": now.isoformat(), "process_blocks": []}, now)
     t = start
@@ -252,9 +256,16 @@ def test_experiment_status_metrics_and_downtime(tmp_path: Path) -> None:
 
     root = _fake_root(tmp_path)
     e = X.account_status(root, "EXP_BO1H_v1")
-    assert e["closed_trades"] == 2 and len(e["open_positions"]) == 1 and e["win_rate"] == 0.5
-    assert e["profit_factor"] == pytest.approx(2.5) and e["realized_usdt"] == pytest.approx(0.3)
-    assert e["config_intact"] and 9.5 < e["downtime_hours"] < 10.5 and e["verdict"].startswith("INCONCLUSIVE")
+    assert e["closed_trades"] == 2 and len(e["open_positions"]) == 1 and e["wins"] == 1 and e["losses"] == 1
+    # V4: two trades are too few for a win rate / profit factor -> unavailable with a reason, never a number
+    assert e["win_rate"] is None and e["profit_factor"] is None and "needs >= 10" in e["unavailable"]["profit_factor"]
+    assert e["realized_usdt"] == pytest.approx(0.3)
+    # total equity keeps the 1% Freqtrade reserve (not a loss): 100 + 0.3 realized; tradable basis is the risk-engine view
+    assert e["reserved_usdt"] == pytest.approx(1.0) and e["equity"] == pytest.approx(100.3)
+    assert e["available_usdt"] == pytest.approx(100 + 0.3 - 10 - 1.0)
+    assert e["execution_quality"]["entry_slippage_bp_mean"] == pytest.approx(10 / 3)  # 10 bp on 1 of 3 entries (incl. open)
+    assert e["config_intact"] and 9.5 < e["downtime_hours"] < 10.5 and e["validation_status"] == "COLLECTING"
+    assert e["next_checkpoint"]["id"] == "initial_90d" and e["confirmatory_trades"] == 420
     assert e["evidence"] == "experimental paper" and e["counts_as_production_validation"] is False
     other = X.account_status(root, "EXP_BO4H_v1")
     assert other["closed_trades"] == 0 and other["profit_factor"] is None and other["win_rate"] is None  # undefined, not 0
@@ -293,10 +304,12 @@ def test_v3_api_endpoints_are_authenticated_read_only_and_labelled(tmp_path: Pat
         for m in ("post", "put", "patch", "delete"):
             assert getattr(c, m)(path, headers=h).status_code in (404, 405)
     ex = c.get("/api/v3/experiments", headers=h).json()
-    assert {e["experiment_id"] for e in ex["experiments"]} == {"EXP_BO1H_v1", "EXP_BO4H_v1", "EXP_MOM4H_v1", "EXP_ADAPT4H_v1"}
+    assert {e["experiment_id"] for e in ex["experiments"]} == {"EXP_BO1H_v1", "EXP_BO4H_v1", "EXP_MOM4H_v1", "EXP_ADAPT4H_v1", "EXP_BO4H_V3_v1"}
     cmp_ = c.get("/api/v3/comparison", headers=h).json()
     assert set(cmp_["labels"]) == {"historical_backtest", "locked_holdout", "experimental_shadow", "experimental_paper",
-                                   "approved_prospective_paper", "real_money"}
+                                   "approved_prospective_paper", "exchange_testnet", "real_money"}
+    assert all(not k.startswith("_") for e in ex["experiments"] for k in e)  # internal fields never leave the API
     row = next(r for r in cmp_["rows"] if r["candidate"] == "C_breakout@1h")
+    assert row["exchange_testnet"]["available"] is False  # no testnet run yet -> unavailable, never assumed
     assert row["experimental_paper"]["closed_trades"] == 2 and row["real_money"]["available"] is False
     assert row["locked_holdout"]["status"].startswith("SEALED") and row["approved_prospective_paper"]["available"] is False

@@ -1,0 +1,286 @@
+{
+  "_comment": "Time-to-evidence estimates for the forward experiments (descriptive planning numbers).",
+  "generated_at": "2026-12-04T20:09:19+00:00",
+  "experiments": {
+    "EXP_BO1H_v1": {
+      "research_candidate": "C_breakout@1h",
+      "walk_forward_oos": {
+        "period": "2019-01-01 -> 2025-06-01",
+        "trades": 541,
+        "trades_per_month": 7.03,
+        "per_trade_sharpe": 0.156
+      },
+      "freqtrade_exact_config_backtest": {
+        "period": "2024-01-01 -> 2025-06-01",
+        "trades": 98,
+        "trades_per_month": 5.77,
+        "note": "100 USDT account, production risk engine; partly in-sample"
+      },
+      "expected_trades_per_month": 5.77,
+      "range_trades_per_month": [
+        5.77,
+        7.03
+      ],
+      "expected_closed_trades_by_day_90": 17.1,
+      "months_to_trades": {
+        "30": {
+          "central": 5.2,
+          "range": [
+            4.3,
+            5.2
+          ]
+        },
+        "60": {
+          "central": 10.4,
+          "range": [
+            8.5,
+            10.4
+          ]
+        },
+        "120": {
+          "central": 20.8,
+          "range": [
+            17.1,
+            20.8
+          ]
+        },
+        "200": {
+          "central": 34.7,
+          "range": [
+            28.5,
+            34.7
+          ]
+        }
+      },
+      "months_to_30_trades": 5.2,
+      "months_to_200_trades": 34.7,
+      "trades_for_80pct_power_if_historical_sharpe_holds": 414,
+      "trades_for_80pct_power_if_true_sharpe_is_half": 1653,
+      "assumption": "ESTIMATE, not a result: assumes the future trade frequency resembles the development period (both bases shown); market regimes change frequency materially. Power: one-sided alpha 0.01, 80% power, per-trade Sharpe from walk-forward OOS trades; historical Sharpe is likely optimistic after selection, hence the 'half' scenario."
+    },
+    "EXP_BO4H_v1": {
+      "research_candidate": "C_breakout@4h",
+      "walk_forward_oos": {
+        "period": "2019-01-01 -> 2025-06-01",
+        "trades": 149,
+        "trades_per_month": 1.94,
+        "per_trade_sharpe": 0.239
+      },
+      "freqtrade_exact_config_backtest": {
+        "period": "2024-01-01 -> 2025-06-01",
+        "trades": 36,
+        "trades_per_month": 2.12,
+        "note": "100 USDT account, production risk engine; partly in-sample"
+      },
+      "expected_trades_per_month": 2.12,
+      "range_trades_per_month": [
+        1.94,
+        2.12
+      ],
+      "expected_closed_trades_by_day_90": 6.3,
+      "months_to_trades": {
+        "30": {
+          "central": 14.2,
+          "range": [
+            14.2,
+            15.5
+          ]
+        },
+        "60": {
+          "central": 28.3,
+          "range": [
+            28.3,
+            31.0
+          ]
+        },
+        "120": {
+          "central": 56.6,
+          "range": [
+            56.6,
+            62.0
+          ]
+        },
+        "200": {
+          "central": 94.4,
+          "range": [
+            94.4,
+            103.3
+          ]
+        }
+      },
+      "months_to_30_trades": 14.2,
+      "months_to_200_trades": 94.4,
+      "trades_for_80pct_power_if_historical_sharpe_holds": 176,
+      "trades_for_80pct_power_if_true_sharpe_is_half": 701,
+      "assumption": "ESTIMATE, not a result: assumes the future trade frequency resembles the development period (both bases shown); market regimes change frequency materially. Power: one-sided alpha 0.01, 80% power, per-trade Sharpe from walk-forward OOS trades; historical Sharpe is likely optimistic after selection, hence the 'half' scenario."
+    },
+    "EXP_MOM4H_v1": {
+      "research_candidate": "D_momentum@4h",
+      "walk_forward_oos": {
+        "period": "2019-01-01 -> 2025-06-01",
+        "trades": 255,
+        "trades_per_month": 3.31,
+        "per_trade_sharpe": 0.172
+      },
+      "freqtrade_exact_config_backtest": {
+        "period": "2024-01-01 -> 2025-06-01",
+        "trades": 15,
+        "trades_per_month": 0.88,
+        "note": "100 USDT account, production risk engine; partly in-sample"
+      },
+      "expected_trades_per_month": 0.88,
+      "range_trades_per_month": [
+        0.88,
+        3.31
+      ],
+      "expected_closed_trades_by_day_90": 2.6,
+      "months_to_trades": {
+        "30": {
+          "central": 34.0,
+          "range": [
+            9.1,
+            34.0
+          ]
+        },
+        "60": {
+          "central": 67.9,
+          "range": [
+            18.1,
+            67.9
+          ]
+        },
+        "120": {
+          "central": 135.9,
+          "range": [
+            36.2,
+            135.9
+          ]
+        },
+        "200": {
+          "central": 226.5,
+          "range": [
+            60.4,
+            226.5
+          ]
+        }
+      },
+      "months_to_30_trades": 34.0,
+      "months_to_200_trades": 226.5,
+      "trades_for_80pct_power_if_historical_sharpe_holds": 342,
+      "trades_for_80pct_power_if_true_sharpe_is_half": 1365,
+      "assumption": "ESTIMATE, not a result: assumes the future trade frequency resembles the development period (both bases shown); market regimes change frequency materially. Power: one-sided alpha 0.01, 80% power, per-trade Sharpe from walk-forward OOS trades; historical Sharpe is likely optimistic after selection, hence the 'half' scenario."
+    },
+    "EXP_ADAPT4H_v1": {
+      "research_candidate": "ADAPTIVE@4h",
+      "walk_forward_oos": {
+        "period": "2019-01-01 -> 2025-06-01",
+        "trades": 292,
+        "trades_per_month": 3.79,
+        "per_trade_sharpe": 0.148
+      },
+      "freqtrade_exact_config_backtest": {
+        "period": "2024-01-01 -> 2025-06-01",
+        "trades": 49,
+        "trades_per_month": 2.88,
+        "note": "100 USDT account, production risk engine; partly in-sample"
+      },
+      "expected_trades_per_month": 2.88,
+      "range_trades_per_month": [
+        2.88,
+        3.79
+      ],
+      "expected_closed_trades_by_day_90": 8.5,
+      "months_to_trades": {
+        "30": {
+          "central": 10.4,
+          "range": [
+            7.9,
+            10.4
+          ]
+        },
+        "60": {
+          "central": 20.8,
+          "range": [
+            15.8,
+            20.8
+          ]
+        },
+        "120": {
+          "central": 41.6,
+          "range": [
+            31.6,
+            41.6
+          ]
+        },
+        "200": {
+          "central": 69.3,
+          "range": [
+            52.7,
+            69.3
+          ]
+        }
+      },
+      "months_to_30_trades": 10.4,
+      "months_to_200_trades": 69.3,
+      "trades_for_80pct_power_if_historical_sharpe_holds": 460,
+      "trades_for_80pct_power_if_true_sharpe_is_half": 1840,
+      "assumption": "ESTIMATE, not a result: assumes the future trade frequency resembles the development period (both bases shown); market regimes change frequency materially. Power: one-sided alpha 0.01, 80% power, per-trade Sharpe from walk-forward OOS trades; historical Sharpe is likely optimistic after selection, hence the 'half' scenario."
+    },
+    "EXP_BO4H_V3_v1": {
+      "research_candidate": "BO_V3@4h",
+      "walk_forward_oos": {
+        "period": "2019-01-01 -> 2025-06-01",
+        "trades": 143,
+        "trades_per_month": 1.86,
+        "per_trade_sharpe": 0.272
+      },
+      "freqtrade_exact_config_backtest": {
+        "period": "2024-01-01 -> 2025-06-01",
+        "trades": 37,
+        "trades_per_month": 2.18,
+        "note": "100 USDT account, production risk engine; partly in-sample"
+      },
+      "expected_trades_per_month": 2.18,
+      "range_trades_per_month": [
+        1.86,
+        2.18
+      ],
+      "expected_closed_trades_by_day_90": 6.4,
+      "months_to_trades": {
+        "30": {
+          "central": 13.8,
+          "range": [
+            13.8,
+            16.1
+          ]
+        },
+        "60": {
+          "central": 27.5,
+          "range": [
+            27.5,
+            32.3
+          ]
+        },
+        "120": {
+          "central": 55.1,
+          "range": [
+            55.1,
+            64.6
+          ]
+        },
+        "200": {
+          "central": 91.8,
+          "range": [
+            91.8,
+            107.7
+          ]
+        }
+      },
+      "months_to_30_trades": 13.8,
+      "months_to_200_trades": 91.8,
+      "trades_for_80pct_power_if_historical_sharpe_holds": 136,
+      "trades_for_80pct_power_if_true_sharpe_is_half": 544,
+      "assumption": "ESTIMATE, not a result: assumes the future trade frequency resembles the development period (both bases shown); market regimes change frequency materially. Power: one-sided alpha 0.01, 80% power, per-trade Sharpe from walk-forward OOS trades; historical Sharpe is likely optimistic after selection, hence the 'half' scenario."
+    }
+  }
+}

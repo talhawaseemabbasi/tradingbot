@@ -1,0 +1,41 @@
+{
+  "_comment": "Behaviour-equivalence check of the V4 strategy-code change (live-only order journal). Freqtrade backtests of each experiment-account config, 2024-01-01 -> 2025-06-01 (development data only, before the locked holdout), with the HEAD code (old) and the working-tree code (new). Identical trade lists = the change does not alter dry-run/backtest behaviour. In-sample smoke runs - not evidence.",
+  "generated_at": "2026-12-04T20:09:18+00:00",
+  "results": {
+    "EXP_BO1H_v1": {
+      "old_trades": 98,
+      "new_trades": 98,
+      "identical": true,
+      "net_usdt_new": 5.6275
+    },
+    "EXP_BO4H_v1": {
+      "old_trades": 36,
+      "new_trades": 36,
+      "identical": true,
+      "net_usdt_new": 10.0011
+    },
+    "EXP_MOM4H_v1": {
+      "old_trades": 15,
+      "new_trades": 15,
+      "identical": true,
+      "net_usdt_new": 4.2543
+    },
+    "EXP_ADAPT4H_v1": {
+      "old_trades": 49,
+      "new_trades": 49,
+      "identical": true,
+      "net_usdt_new": 14.257
+    },
+    "EXP_BO4H_V3_v1_smoke": {
+      "trades": 37,
+      "net_usdt": 15.8692,
+      "first": "2024-01-02 04:00:00+00:00",
+      "last": "2025-05-28 16:00:00+00:00",
+      "exit_reasons": {
+        "strategy_exit_signal": 21,
+        "time_limit": 2,
+        "stop_loss": 14
+      }
+    }
+  }
+}

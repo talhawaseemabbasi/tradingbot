@@ -29,6 +29,7 @@ from freqtrade.strategy import IStrategy, stoploss_from_absolute
 from pandas import DataFrame
 
 from trademind import features as F
+from trademind.ft import order_journal as OJ
 from trademind.notify import Notifier
 from trademind.redact import install_redaction
 from trademind.risk import killswitch
@@ -123,6 +124,16 @@ class TradeMindBaseStrategy(IStrategy):
         self._last_summary_day: str | None = None
         self._api_ok_last = True
         self._self_check()
+        # LIVE only: write-ahead order journal + client order ids (dry-run/backtest never call ccxt create_order).
+        self.order_journal: OJ.OrderJournal | None = None
+        self._live_recon: dict[str, Any] = {"last": None, "pending": {}, "alerted": set()}
+        if self.tm_runmode == "live":
+            try:
+                self.order_journal = OJ.startup_and_install(self.dp._exchange._api, state_dir / "order_journal.sqlite",
+                                                            datetime.now(UTC))
+            except Exception as exc:
+                logger.exception("order journal could not be installed -> entries blocked")
+                self._process_blocks.append(f"order_journal_unavailable:{type(exc).__name__}")
         logger.info("TradeMind %s started in %s mode (state: %s)", type(self).__name__, self.tm_runmode, state_dir)
         if self.notifier is not None:
             self.notifier.send("bot_started", f"{type(self).__name__} started ({self.tm_runmode})",
@@ -329,6 +340,8 @@ class TradeMindBaseStrategy(IStrategy):
             now = current_time.astimezone(UTC)
             if not self.risk.reconciled:
                 self._reconcile(now)
+            if self.tm_runmode == "live":
+                self._live_reconcile(now)
             self._sweep_intents(now)
             snap = self._snapshot(now)
             metrics = self.risk.refresh(now, snap)
@@ -389,6 +402,70 @@ class TradeMindBaseStrategy(IStrategy):
             if held.get(base) and total < held[base] * (1 - self.risk_cfg.balance_tolerance_frac):
                 issues.append(f"missing_position:{base}")
         return issues
+
+    # ------------------------------------------------------------------ live order reconciliation
+    def _journal_blocks(self, now: datetime) -> list[str]:
+        j = getattr(self, "order_journal", None)
+        if j is None:
+            return []
+        try:
+            return j.blocking_reasons(now.astimezone(UTC))
+        except Exception as exc:  # journal unreadable -> fail closed
+            return [f"order_journal_unreadable:{type(exc).__name__}"]
+
+    def _known_order_ids(self) -> set[str]:
+        return {o.order_id for t in Trade.get_trades_proxy() for o in t.orders if o.order_id}
+
+    def _alert(self, key: str, kind: str, message: str, details: dict[str, Any] | None = None) -> None:
+        if key in self._live_recon["alerted"]:
+            return
+        self._live_recon["alerted"].add(key)
+        if self.notifier:
+            self.notifier.send(kind, message, details or {})
+
+    def _live_reconcile(self, now: datetime, period_s: float = 900.0) -> None:
+        """LIVE: resolve ambiguous orders by client order id every loop; full exchange check every 15 minutes."""
+        j = self.order_journal
+        exchange = getattr(self.dp, "_exchange", None)
+        if j is not None and exchange is not None:
+            try:
+                for ev in OJ.reconcile(exchange._api, j, self._known_order_ids(), now):
+                    if ev["kind"] == "not_placed" and ev["purpose"] == "entry":
+                        self.risk.on_entry_cancelled(now, ev["symbol"], "exchange lookup by client order id: never placed")
+                    elif ev["kind"] in ("orphan_fill", "orphan_open", "inconsistent", "unresolved"):
+                        self.risk._event(now, SEVERITY_CRITICAL, "order_reconciliation_failed",
+                                         f"{ev['symbol']} {ev['purpose']} {ev['kind']}: entries blocked", ev)
+                        self._alert(f"{ev['kind']}:{ev['coid']}", "order_reconciliation_failed",
+                                    f"{ev['symbol']} {ev['purpose']} order {ev['kind']} - new entries blocked; see RUNBOOK",
+                                    {"client_order_id": ev["coid"], "detail": ev.get("detail", "")})
+            except Exception:
+                logger.exception("order journal reconciliation failed (entries stay blocked while orders are uncertain)")
+        last = self._live_recon["last"]
+        if last is not None and (now - last).total_seconds() < period_s:
+            return
+        self._live_recon["last"] = now
+        open_trades = Trade.get_trades_proxy(is_open=True)
+        issues = self._exchange_reconciliation(open_trades) + self._protective_stop_issues(open_trades, now)
+        # A finding must persist on two consecutive checks (>= 15 min apart) before it halts entries: an order
+        # that is filling right now can briefly look like an unexpected balance.
+        persisted = [i for i in issues if i in self._live_recon["pending"]]
+        self._live_recon["pending"] = {i: True for i in issues}
+        if persisted:
+            self.risk.halt(now, "reconciliation", "; ".join(persisted), requires_human=True)
+            kind = "unexpected_balance" if any("position" in i for i in persisted) else "order_reconciliation_failed"
+            self._alert(f"recon:{sorted(persisted)}", kind, "exchange state differs from the trade DB - entries halted",
+                        {"issues": "; ".join(persisted)[:500]})
+
+    def _protective_stop_issues(self, open_trades: list[Trade], now: datetime, grace_s: float = 600.0) -> list[str]:
+        if not self.config.get("order_types", {}).get("stoploss_on_exchange"):
+            return []
+        out = []
+        for t in open_trades:
+            opened = t.open_date_utc
+            has_stop = any(o.ft_order_side == "stoploss" and o.ft_is_open for o in t.orders)
+            if not has_stop and opened and (now - opened).total_seconds() > grace_s:
+                out.append(f"missing_protective_stop:{t.pair}")
+        return out
 
     def _sweep_intents(self, now: datetime) -> None:
         """Resolve submitted intents whose order lifecycle finished without a fill callback."""
@@ -457,6 +534,10 @@ class TradeMindBaseStrategy(IStrategy):
                 if self._process_blocks and not self._is_backtest():
                     self.risk.store.log_decision(current_time, pair, "evaluate", False, self._process_blocks, {})
                 return 0.0
+            jb = self._journal_blocks(current_time)
+            if jb:
+                self.risk.store.log_decision(current_time, pair, "evaluate", False, jb[:5], {})
+                return 0.0
             ctx = self._market_context(pair, current_time, current_rate, entry_tag)
             snap = self._snapshot(current_time)
             dec = self.risk.evaluate_entry(current_time, ctx, snap)
@@ -477,7 +558,7 @@ class TradeMindBaseStrategy(IStrategy):
                             time_in_force: str, current_time: datetime, entry_tag: str | None,
                             side: str, **kwargs: Any) -> bool:
         try:
-            if side != "long" or self._process_blocks:
+            if side != "long" or self._process_blocks or self._journal_blocks(current_time):
                 return False
             if self._is_backtest() and self._simulated_missed_fill(pair, current_time):
                 return False

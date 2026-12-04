@@ -21,7 +21,7 @@ HOSTPY := PYTHONPATH=backend python3
 BOT_UP = docker ps --format '{{.Names}}' 2>/dev/null | grep -qx tradebot
 TM_EXEC = docker compose exec -T tradebot python scripts/tm.py
 TM_TTY = docker compose exec tradebot python scripts/tm.py
-EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-exp-adapt4h
+EXP_SERVICES = tradebot-exp-bo1h tradebot-exp-bo4h tradebot-exp-mom4h tradebot-exp-adapt4h tradebot-exp-bo4hv3
 
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-local data test lint backtest holdout analysis report validate paper paper-local \

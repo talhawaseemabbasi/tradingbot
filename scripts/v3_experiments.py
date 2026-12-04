@@ -7,6 +7,11 @@ refuses an entry whose hash does not match (a changed experiment must become a n
   python scripts/v3_experiments.py build     # (re)write files; refuses to overwrite a frozen experiment that differs
   python scripts/v3_experiments.py verify    # check hashes / files (used by tests and `make experiments`)
 
+EXP_BO4H_V3_v1 (added in V4, pre-registered in config/prospective_v4.json before it started) = the BO_V3@4h candidate's
+walk-forward selection for the LAST development block (2025-01-01): C3_breakout n=20, Donchian-half exit, no
+higher-timeframe filter, no quality filter (chosen in 9 of the last 10 blocks; training data ends before the holdout).
+No regime gate (BO_V3 had none). This is NOT the V2 rule run by EXP_BO4H_v1 (C_breakout, 3xATR stop).
+
 EXP_ADAPT4H_v1 = the V2 4h family configs selected for the LAST development block (2025-01-01), each restricted
 to the regimes allowed for that block by the V2 rule (engine.regime_gate: >= 20 training trades and positive
 mean in training trades closed before block start - 7 day embargo). Only pre-holdout data is used.
@@ -113,7 +118,21 @@ def specs() -> dict[str, dict[str, Any]]:
         adapt.append(entry("EXP_ADAPT4H_v1", f"exp_adapt4h_{fam.split('_')[0].lower()}", f, "4h", params, allowed,
                            f"ADAPTIVE@4h member: {key}, regimes allowed for block {LAST_BLOCK}"))
     out["EXP_ADAPT4H_v1"] = {"tf": "4h", "entries": adapt}
+    out["EXP_BO4H_V3_v1"] = {"tf": "4h", "entries": [bo_v3_4h_last_block()]}
     return out
+
+
+def bo_v3_4h_last_block() -> dict[str, Any]:
+    sel = json.loads((ROOT / "reports" / "research_v3" / "research_side.json").read_text())["BO_V3@4h"]["selection"]
+    key = next(s["selected"] for s in sel if s["block_start"] == LAST_BLOCK)
+    fam, raw = key.split("|", 1)
+    params: dict[str, Any] = {}
+    for kv in raw.split(","):
+        k, v = kv.split("=", 1)
+        params[k] = int(v) if v.isdigit() else (v == "True") if v in ("True", "False") else v
+    assert fam == "C3_breakout" and params == {"n": 20, "exit": "donchian_half", "htf_trend": False, "quality_filter": False}
+    return entry("EXP_BO4H_V3_v1", "exp_bo4h_v3", fam, "4h", params, [],
+                 f"BO_V3@4h walk-forward selection for the last development block {LAST_BLOCK}: {key}")
 
 
 def base_risk() -> dict[str, Any]:

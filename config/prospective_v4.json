@@ -1,0 +1,65 @@
+{
+  "_comment": "PRE-REGISTERED prospective (forward) validation protocol for the experimental paper accounts. Registered before EXP_BO4H_V3_v1 started and while every existing experiment account had 0 closed trades. Changing any rule after observing forward results requires a new protocol version and is recorded in reports/PROTOCOL_CHANGES.md; it never re-labels earlier results.",
+  "protocol_version": "prospective-v4.1",
+  "evidence_label": "experimental paper",
+  "counts_as_production_validation": false,
+  "experiments_in_family": ["EXP_BO1H_v1", "EXP_BO4H_v1", "EXP_MOM4H_v1", "EXP_ADAPT4H_v1", "EXP_BO4H_V3_v1"],
+  "observation": {
+    "start_rule": "The start is the time recorded once in reports/research_v3/forward_ledger.json when the account's container first runs. It is never moved or backdated. Only trades whose entry signal candle CLOSES after the start count; downloaded historical candles are never observations.",
+    "min_days": 90,
+    "restart_policy": "An experiment is never reset or restarted from scratch after losses, drawdown or downtime. Container restarts keep the same database and are logged as events. A changed configuration is a NEW version with a new start.",
+    "downtime_rule": "Equity is sampled every 5 minutes while the bot runs; a gap longer than 15 minutes counts as downtime. Downtime is reported, never removed."
+  },
+  "display_minimums": {
+    "_comment": "Statistics below these sample sizes are shown as unavailable (null) with the reason, never as a number.",
+    "win_rate_min_closed_trades": 10,
+    "profit_factor_min_closed_trades": 10,
+    "expectancy_min_closed_trades": 10,
+    "per_trade_sharpe_min_closed_trades": 30,
+    "daily_sharpe_min_days": 90,
+    "daily_sharpe_min_closed_trades": 20
+  },
+  "checkpoints": [
+    {"id": "daily_ops", "when": "every UTC day (scheduler 00:05 summary + `make daily`)", "kind": "operational", "statistics": "none"},
+    {"id": "weekly_summary", "when": "Mondays 00:06 UTC", "kind": "descriptive", "statistics": "descriptive only - no p-values"},
+    {"id": "monthly_summary", "when": "1st of each month 00:07 UTC", "kind": "descriptive", "statistics": "descriptive only - no p-values"},
+    {"id": "initial_90d", "when": "start + 90 days", "kind": "operational + descriptive review", "statistics": "descriptive; futility check only if >= 30 closed trades"},
+    {"id": "trades_30", "when": "30 closed trades", "kind": "futility look (non-binding)", "statistics": "futility only"},
+    {"id": "trades_60", "when": "60 closed trades", "kind": "futility look (non-binding)", "statistics": "futility only"},
+    {"id": "trades_120", "when": "120 closed trades", "kind": "futility look (non-binding)", "statistics": "futility only"},
+    {"id": "trades_200", "when": "200 closed trades (only where 200 < the experiment's confirmatory trade count)", "kind": "futility look (non-binding)", "statistics": "futility only"},
+    {"id": "confirmatory", "when": "confirmatory_trades[experiment] closed trades AND >= 90 days", "kind": "confirmatory evaluation (single test)", "statistics": "the one pre-registered significance test + financial acceptance criteria"}
+  ],
+  "confirmatory_test": {
+    "hypothesis": "H0: mean net per-trade P&L (USDT, after simulated fees) <= 0; H1: > 0",
+    "statistic": "one-sided circular block bootstrap p-value of the mean (block 5, 10000 draws, seed 29), the same estimator family as the research protocol",
+    "performed_once_at": "confirmatory checkpoint: confirmatory_trades[experiment] closed trades and >= 90 days",
+    "confirmatory_trades": {"EXP_BO1H_v1": 420, "EXP_BO4H_v1": 200, "EXP_MOM4H_v1": 350, "EXP_ADAPT4H_v1": 460, "EXP_BO4H_V3_v1": 200},
+    "confirmatory_trades_rule": "max(200, closed trades needed for 80% power at one-sided alpha 0.01 if the walk-forward per-trade Sharpe of the frozen strategy held), rounded up to a multiple of 10. Computed from development-period outputs only (reports/research_v4/time_to_evidence.json) before any forward trade was observed. 200 is the existing production minimum; larger counts avoid an underpowered test.",
+    "alpha_family": 0.05,
+    "alpha_per_experiment": 0.01,
+    "alpha_rule": "Bonferroni over the 5 experiments in this family. There is exactly one efficacy test per experiment, so there is no alpha spending over looks. Experiments added later need a new protocol version and their own declared alpha; the cumulative number of forward tests is always reported.",
+    "no_interim_p_values": "No p-value is computed or displayed before the confirmatory checkpoint."
+  },
+  "futility_rule": {
+    "applies_at": ["trades_30", "trades_60", "trades_120", "trades_200 (if before the confirmatory count)", "initial_90d"],
+    "rule": "If the one-sided 95% upper confidence bound of the mean net per-trade P&L (same bootstrap) is below 0, the account is flagged FUTILITY: evidence of negative expectancy. Non-binding: it can only argue AGAINST a strategy, so it cannot inflate false positives. Retiring an experiment is an owner decision and is recorded."
+  },
+  "financial_acceptance_at_confirmatory": {
+    "_comment": "All must hold for a forward PASS. Mirrors the development gates where they apply prospectively. DSR and random-entry benchmarks are not used: a single pre-specified forward test involves no selection.",
+    "confirmatory_p_max": 0.01,
+    "min_closed_trades": "confirmatory_trades[experiment] (always >= 200)",
+    "min_days": 90,
+    "profit_factor_min": 1.5,
+    "max_drawdown_total_equity_max": 0.10,
+    "positive_net_after_doubling_observed_fees": true,
+    "both_pairs_net_positive_if_each_has_min_trades": 20,
+    "calendar_quarters_positive_min_share": 0.6,
+    "no_regime_with_min_trades_negative_mean": 30,
+    "uptime_fraction_min": 0.95,
+    "decision_coverage_min": 0.95,
+    "config_intact_and_no_unresolved_incidents": true
+  },
+  "what_a_pass_means": "A forward PASS is experimental paper evidence only. It never approves a strategy, never changes the approved registry and never enables live trading. It makes the strategy a candidate the owner MAY submit to an owner-authorized frozen approval protocol (locked-holdout evaluation if still uncontaminated, approved prospective paper trial on the production paper account, independent review) - all 20 live requirements still apply.",
+  "statuses": ["NOT_STARTED", "COLLECTING", "FUTILITY", "READY_FOR_CONFIRMATORY_TEST", "FORWARD_PASS", "FORWARD_FAIL", "STOPPED_BY_OWNER"]
+}

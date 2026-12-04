@@ -6,8 +6,14 @@ Jobs (UTC):
 * hourly :15    - strategy degradation monitor (can only SUSPEND approved strategies, never add or loosen)
 * daily 00:05   - daily summary (+ weekly on Mondays, monthly on the 1st), paper-evidence report
 * daily 00:20   - consistent backup of state databases (14 kept): paper, AI shadow and every experiment account
-* every 5 min   - V3 experiment accounts watchdog (stale heartbeat / halt / config change alerts)
-* hourly :25    - V3 forward experiment status report (reports/research_v3/forward_status.json + daily log)
+* every 5 min   - experiment accounts watchdog (stale heartbeat / halt / kill switch / config change / balance cross-check)
+                  + SIMULATED trade opened/closed alerts
+* hourly :25    - forward experiment status report + evaluation checkpoint detection (config/prospective_v4.json)
+* daily 00:30   - SQLite integrity check of every state DB; backup verification (integrity of every snapshot)
+* weekly Sun    - restore test of the latest snapshots into a temporary directory (live state untouched)
+* hourly :40    - data freshness + disk space
+Daily/weekly jobs missed while the host was asleep or Docker was down are caught up on the next start, and the
+downtime itself is recorded in reports/ops/OUTAGES.md (scheduler heartbeat gap).
 It never places orders, never changes risk limits and never edits the approved-strategy registry.
 """
 
@@ -27,6 +33,7 @@ from typing import Any
 
 import numpy as np
 
+from trademind import ops
 from trademind.backup import backup
 from trademind.notify import Notifier
 from trademind.redact import install_redaction
@@ -44,6 +51,17 @@ class Scheduler:
         self.state_file = root / "user_data" / "state" / "scheduler.json"
         self.notifier = notifier or Notifier(mode)
         self.state: dict[str, Any] = self._load()
+        self.catch_up = {"daily_summary", "paper_report", "backup", "integrity", "backup_verify"}
+        self.run_if_never = {"backup", "integrity", "backup_verify", "restore_test"}
+
+    def startup(self, now: datetime | None = None) -> dict[str, Any] | None:
+        """On (re)start: record the downtime since the last scheduler heartbeat (host asleep, Docker down, crash)."""
+        now = now or datetime.now(UTC)
+        o = ops.detect_outage(self.root, self.state.get("heartbeat"), now)
+        if o:
+            self.notifier.send("outage_recovered", f"TradeMind stack was OFFLINE {o['start']} -> {o['end']} "
+                                                   f"({o['minutes']:.0f} min). Bots restarted automatically; recorded in OUTAGES.md.")
+        return o
 
     # ------------------------------------------------------------------ persistence
     def _load(self) -> dict[str, Any]:
@@ -60,6 +78,11 @@ class Scheduler:
 
     def _due(self, job: str, now: datetime, period: timedelta, at_minute: int = 0, at_hour: int | None = None) -> bool:
         last = self.state["last_runs"].get(job)
+        if last is None and job in self.run_if_never:
+            return True
+        if at_hour is not None and job in self.catch_up and last is not None and \
+                now - parse_iso(last) > period + timedelta(hours=2):
+            return True  # missed while the host/Docker was down: catch up now instead of skipping a day
         if at_hour is not None and (now.hour != at_hour or now.minute < at_minute):
             return False
         if at_hour is None and now.minute < at_minute:
@@ -109,14 +132,18 @@ class Scheduler:
         self.state["bot_heartbeat_age_s"] = age
 
     def data_sync(self, now: datetime) -> dict[str, Any]:
-        start = (now - timedelta(days=30)).strftime("%Y%m%d")
+        # Normally the last 30 days; after a long outage, backfill from the last stored candle so no gap remains.
+        last = ops.latest_candle(self.root)
+        since = min(now - timedelta(days=30), (last - timedelta(days=1)) if last else now - timedelta(days=30))
+        start = since.strftime("%Y%m%d")
         cmd = [sys.executable, str(self.root / "scripts" / "data.py"), "--start", start,
                "--timeframes", "5m", "15m", "1h", "4h", "1d"]
         r = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, timeout=1800)
         ok = r.returncode in (0, 2)
         if not ok:
-            self.notifier.send("data_sync_failed", f"exit {r.returncode}", {"tail": r.stdout[-300:]})
-        return {"exit": r.returncode}
+            self.notifier.send("data_sync_failed", f"market-data sync failed (exit {r.returncode}); retried next hour",
+                               {"tail": r.stdout[-300:]})
+        return {"exit": r.returncode, "from": start}
 
     def summary(self, now: datetime, period: str, days: int) -> dict[str, Any]:
         since = now - timedelta(days=days)
@@ -187,31 +214,142 @@ class Scheduler:
         out = {}
         for e in X.summary(self.root, now)["experiments"]:
             eid, st = e["experiment_id"], e["status"]
+            if st == "not_started":
+                out[eid] = st
+                continue
             bad = st in ("stale", "halted") or not e["config_intact"]
             key = f"exp_{eid}"
             was = self.state["alerts"].get(key, False)
             if bad and not was:
-                self.notifier.send("experiment_problem", f"{eid}: {st}{'' if e['config_intact'] else ' (config changed)'}",
+                why = ("worker stopped / heartbeat stale" if st == "stale" else
+                       f"risk limit reached / halted: {e['halts']}{' + KILL SWITCH' if e['kill_switch'] else ''}"
+                       if st == "halted" else "configuration changed")
+                self.notifier.send("experiment_problem", f"{eid} (SIMULATED experiment): {why}",
                                    {"heartbeat_age_s": e["heartbeat_age_s"], "halts": e["halts"]})
             if not bad and was:
                 self.notifier.send("experiment_recovered", f"{eid}: running again")
             self.state["alerts"][key] = bad
+            self._experiment_trades(e)
+            self._balance_check(e)
             out[eid] = st
         return out
+
+    def _experiment_trades(self, e: dict[str, Any]) -> None:
+        """Alert on new SIMULATED experiment trades (opened/closed). The first run only records what exists."""
+        from trademind import experiments as X
+
+        eid = e["experiment_id"]
+        db = self.root / "user_data" / "state" / "experiments" / eid / "tradesv3.sqlite"
+        if not db.exists():
+            return
+        with X._ro(db) as c:
+            rows = [dict(r) for r in c.execute("SELECT id, pair, is_open, open_rate, stake_amount, close_profit, "
+                                               "close_profit_abs, exit_reason FROM trades ORDER BY id")]
+        seen = self.state.setdefault("exp_seen", {})
+        prev = seen.get(eid)
+        cur = {"open": sorted(r["id"] for r in rows), "closed": sorted(r["id"] for r in rows if not r["is_open"])}
+        seen[eid] = cur
+        if prev is None:
+            return
+        label = f"{eid} [SIMULATED - experimental paper, not real money]"
+        for r in rows:
+            if r["id"] not in prev["open"]:
+                self.notifier.send("experiment_trade_opened", f"{label}: {r['pair']} entry @ {r['open_rate']:.6g}",
+                                   {"stake_usdt": round(r["stake_amount"] or 0, 4)})
+            if not r["is_open"] and r["id"] not in prev["closed"]:
+                self.notifier.send("experiment_trade_closed", f"{label}: {r['pair']} closed ({r['exit_reason']})",
+                                   {"simulated_pnl_usdt": round(r["close_profit_abs"] or 0, 4),
+                                    "simulated_return": f"{(r['close_profit'] or 0):.2%}",
+                                    "account_realized_usdt": round(e["realized_usdt"], 4),
+                                    "closed_trades": e["closed_trades"]})
+
+    def _balance_check(self, e: dict[str, Any], tol: float = 0.5) -> None:
+        """Cross-check two independent equity computations (risk engine vs trade DB). A mismatch = unexpected balance."""
+        if e.get("tradable_equity_usdt") is None or e.get("equity") is None or e.get("open_positions"):
+            return  # unrealized P&L moves between the two samples while positions are open
+        diff = abs((e["equity"] - e["reserved_usdt"]) - e["tradable_equity_usdt"])
+        key = f"balance_{e['experiment_id']}"
+        if diff > tol and not self.state["alerts"].get(key):
+            self.notifier.send("unexpected_balance", f"{e['experiment_id']} (SIMULATED): equity mismatch {diff:.4f} USDT "
+                                                     "between risk engine and trade DB - investigate")
+        self.state["alerts"][key] = diff > tol
 
     def experiments_report(self, now: datetime) -> dict[str, Any]:
         from trademind import experiments as X
 
         s = X.write_report(self.root, now)
+        for cp in s.get("new_checkpoints") or []:
+            res = cp.get("result") or {}
+            self.notifier.send("evaluation_checkpoint_reached",
+                               f"{cp['experiment_id']} reached checkpoint {cp['checkpoint']} "
+                               f"({cp['closed_trades']} closed trades, day {cp['days_elapsed']}) - SIMULATED experiment",
+                               {k: v for k, v in res.items() if k in ("test", "n", "futility", "significant", "p_value")})
         return {e["experiment_id"]: e["closed_trades"] for e in s["experiments"]}
 
+    def experiments_digest(self, now: datetime, period: str) -> dict[str, Any] | None:
+        """Daily performance summary / weekly strategy comparison of the experiment accounts (descriptive only)."""
+        from trademind import experiments as X
+
+        if period == "weekly" and now.weekday() != 0:
+            return None
+        lines = []
+        for e in X.summary(self.root, now)["experiments"]:
+            if e["status"] == "not_started":
+                continue
+            pf = "n/a" if e.get("profit_factor") is None else f"{e['profit_factor']:.2f}"
+            lines.append(f"{e['experiment_id']}: {e['status']}, day {e['days_elapsed']:.0f}, {e['closed_trades']} trades, "
+                         f"net {e['net_pnl_usdt']:+.2f} USDT, PF {pf}, maxDD {e['max_drawdown'] or 0:.1%}")
+        title = "daily experiment summary" if period == "daily" else "weekly strategy comparison"
+        self.notifier.send(f"experiments_{period}", f"{title} - SIMULATED experimental paper (descriptive, not validation)",
+                           {"accounts": "\n" + "\n".join(lines)})
+        return {"accounts": len(lines)}
+
+    def integrity_job(self, now: datetime) -> dict[str, Any]:
+        res = ops.integrity(self.root)
+        if not res["ok"]:
+            self.notifier.send("db_integrity_failed", "SQLite integrity check failed - stop and restore (BACKUP_AND_RECOVERY.md)",
+                               {"problems": json.dumps(res["problems"])[:400]})
+        return res
+
+    def backup_verify(self, now: datetime) -> dict[str, Any]:
+        res = ops.verify_latest_backups(self.root, now=now)
+        if not res["ok"]:
+            bad = {k: v for k, v in res["accounts"].items() if not v["ok"]}
+            self.notifier.send("backup_failed", "backup verification failed", {"accounts": json.dumps(bad)[:400]})
+        return {"ok": res["ok"]}
+
+    def restore_job(self, now: datetime) -> dict[str, Any] | None:
+        if now.weekday() != 6 and self.state["last_runs"].get("restore_test"):
+            return None
+        res = ops.restore_test(self.root, now)
+        if not res["ok"]:
+            self.notifier.send("backup_failed", "weekly restore test FAILED", {"detail": json.dumps(res["accounts"])[:400]})
+        return {"ok": res["ok"]}
+
+    def health_job(self, now: datetime) -> dict[str, Any]:
+        d = ops.disk(self.root)
+        last = ops.latest_candle(self.root)
+        age_h = (now - last).total_seconds() / 3600 if last else None
+        stale = age_h is None or age_h > 3
+        if not d["ok"] and not self.state["alerts"].get("disk_low"):
+            self.notifier.send("disk_low", f"low disk space: {d['free_gb']} GB free ({d['free_frac']:.0%})")
+        if stale and not self.state["alerts"].get("data_stale"):
+            self.notifier.send("data_stale", f"stored market data is stale ({age_h if age_h is None else round(age_h, 1)} h)")
+        self.state["alerts"]["disk_low"], self.state["alerts"]["data_stale"] = not d["ok"], stale
+        return {**d, "data_age_h": None if age_h is None else round(age_h, 2)}
+
     def backups(self, now: datetime) -> list[str]:
-        out = [str(backup(self.root, self.mode, now=now))]
-        if self.mode == "paper":
-            extra = ["ai_shadow"] + [f"experiments/{d.name}" for d in sorted((self.root / "user_data" / "state" / "experiments").glob("EXP_*"))]
-            for m in extra:
-                if (self.root / "user_data" / "state" / m).exists():
-                    out.append(str(backup(self.root, m, now=now)))
+        out, failed = [], []
+        labels = [self.mode] + ([m for m in ops.state_dirs(self.root) if m != self.mode] if self.mode == "paper" else [])
+        for m in labels:
+            try:
+                snap = backup(self.root, m, now=now)
+                probs = ops.verify_snapshot(snap)
+                (failed.extend(probs) if probs else out.append(str(snap)))
+            except Exception as exc:  # one failing account must not stop the others
+                failed.append(f"{m}: {type(exc).__name__}: {exc}")
+        if failed:
+            self.notifier.send("backup_failed", f"{len(failed)} backup problem(s)", {"detail": "; ".join(failed)[:400]})
         return out
 
     def paper_report(self, now: datetime) -> dict[str, Any]:
@@ -233,6 +371,12 @@ class Scheduler:
             ("backup", timedelta(days=1), 20, 0, self.backups),
             ("experiments_watch", timedelta(minutes=5), 0, None, self.experiments_watch),
             ("experiments_report", timedelta(hours=1), 25, None, self.experiments_report),
+            ("experiments_daily", timedelta(days=1), 8, 0, lambda n: self.experiments_digest(n, "daily")),
+            ("experiments_weekly", timedelta(days=7), 9, 0, lambda n: self.experiments_digest(n, "weekly")),
+            ("integrity", timedelta(days=1), 30, 0, self.integrity_job),
+            ("backup_verify", timedelta(days=1), 35, 0, self.backup_verify),
+            ("restore_test", timedelta(days=1), 45, 0, self.restore_job),
+            ("health", timedelta(hours=1), 40, None, self.health_job),
         ]
         for name, period, minute, hour, fn in jobs:
             if not self._due(name, now, period, minute, hour):
@@ -247,7 +391,11 @@ class Scheduler:
                 self._ran(name, now, {"error": repr(exc)})
         self.state["heartbeat"] = now.isoformat()
         self.state["next_runs"] = {"data_sync": "hourly at :05", "strategy_monitor": "hourly at :15",
-                                   "summaries": "daily 00:05 UTC (weekly Mon, monthly 1st)", "backup": "daily 00:20 UTC", "experiments_report": "hourly at :25",
+                                   "summaries": "daily 00:05 UTC (weekly Mon, monthly 1st)", "backup": "daily 00:20 UTC",
+                                   "experiments_report": "hourly at :25", "integrity": "daily 00:30 UTC",
+                                   "backup_verify": "daily 00:35 UTC", "restore_test": "weekly Sunday 00:45 UTC",
+                                   "experiment_digest": "daily 00:08 UTC, weekly comparison Mondays 00:09 UTC",
+                                   "health": "hourly at :40",
                                    "freqai_retrain": "inside the bot every 24h (live_retrain_hours)"}
         self._save()
 
@@ -258,6 +406,10 @@ def main() -> None:
     root = Path(os.environ.get("TRADEMIND_ROOT", Path.cwd()))
     sched = Scheduler(root, os.environ.get("TRADEMIND_MODE", "paper"))
     sched.notifier.send("scheduler_started", f"{sched.mode} scheduler/watchdog started")
+    try:
+        sched.startup()
+    except Exception:
+        logger.exception("outage detection failed")
     while True:
         sched.tick()
         time.sleep(30)

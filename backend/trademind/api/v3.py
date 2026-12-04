@@ -1,11 +1,12 @@
 """Read-only V3 endpoints: forward experiment accounts and an evidence-labelled strategy comparison.
 
 Evidence labels (never mixed, never upgraded automatically):
-  historical_backtest        development-period walk-forward research (simulated)
+  historical_backtest        historical research: development-period walk-forward (simulated)
   locked_holdout             the sealed 2025-06-01 -> 2026-12-04 period (not opened)
   experimental_shadow        signals logged by the paper bot, no positions
-  experimental_paper         V3 research accounts (Freqtrade dry-run, 100 USDT virtual each)
+  experimental_paper         experiment accounts (Freqtrade dry-run, 100 USDT virtual each, simulated fills)
   approved_prospective_paper paper trading of an APPROVED strategy (none exists)
+  exchange_testnet           Binance spot-testnet execution checks (exchange behaviour, not strategy performance)
   real_money                 live trading (locked; none)
 Undefined metrics are null with a reason - nothing is estimated or filled in.
 """
@@ -23,18 +24,20 @@ from trademind import experiments as X
 from trademind.redact import redact_obj
 
 EVIDENCE_LABELS = {
-    "historical_backtest": "Historical backtest (development walk-forward, simulated fills)",
+    "historical_backtest": "Historical research (development walk-forward backtest, simulated fills)",
     "locked_holdout": "Locked holdout (sealed, not opened)",
     "experimental_shadow": "Experimental shadow (signals only, no positions)",
-    "experimental_paper": "Experimental paper (research account, simulated fills)",
-    "approved_prospective_paper": "Approved prospective paper",
-    "real_money": "Real money",
+    "experimental_paper": "Experimental paper trading (research account, simulated fills)",
+    "approved_prospective_paper": "Approved paper trading",
+    "exchange_testnet": "Exchange testnet (execution checks with test funds; not strategy performance)",
+    "real_money": "Real-money trading",
 }
 STRATEGIES = [  # research candidate -> (shadow id in the paper bot, experiment account)
     ("C_breakout@1h", "Donchian breakout 1h", "c_breakout_1h", "EXP_BO1H_v1"),
     ("C_breakout@4h", "Donchian breakout 4h", "c_breakout_4h", "EXP_BO4H_v1"),
     ("D_momentum@4h", "Momentum 4h", "d_momentum_4h", "EXP_MOM4H_v1"),
     ("ADAPTIVE@4h", "Adaptive regime portfolio 4h", None, "EXP_ADAPT4H_v1"),
+    ("BO_V3@4h", "V3 breakout 4h (C3)", None, "EXP_BO4H_V3_v1"),
 ]
 
 
@@ -78,7 +81,7 @@ def register_v3(app: FastAPI, settings: Any, auth: Any) -> None:
 
     @app.get("/api/v3/experiments", dependencies=dep)
     def experiments() -> dict[str, Any]:
-        return redact_obj({"mode": settings.mode, **X.summary(root)})
+        return redact_obj({"mode": settings.mode, "labels": EVIDENCE_LABELS, **X.public(X.summary(root))})
 
     @app.get("/api/v3/comparison", dependencies=dep)
     def comparison() -> dict[str, Any]:
@@ -86,6 +89,10 @@ def register_v3(app: FastAPI, settings: Any, auth: Any) -> None:
         v3 = _read_json(root / "reports" / "research_v3" / "results.json") or {}
         exps = {e["experiment_id"]: e for e in X.summary(root)["experiments"]}
         shadow = _shadow_counts(settings.state_dir)
+        tn = _read_json(root / "reports" / "testnet" / "testnet_check.json")
+        testnet = ({"available": True, "all_passed": tn.get("all_passed"), "finished_at": tn.get("finished_at"),
+                    "scope": "exchange execution behaviour with test funds - says nothing about strategy profitability"}
+                   if tn else {"available": False, "reason": "testnet checks not run yet (needs owner-created testnet keys)"})
         holdout = {"available": False, "status": "SEALED - not opened",
                    "reason": "opened only for a frozen candidate that passes every development gate, with explicit owner authorization"}
         rows = []
@@ -103,9 +110,11 @@ def register_v3(app: FastAPI, settings: Any, auth: Any) -> None:
                                         if meta[2] else {"available": False, "reason": "not run as a shadow strategy"}),
                 "experimental_paper": ({"available": True, **{k: exp.get(k) for k in (
                     "experiment_id", "status", "started_at", "days_elapsed", "days_remaining_to_minimum", "closed_trades",
-                    "win_rate", "profit_factor", "realized_usdt", "realized_return", "equity", "max_drawdown_sampled",
-                    "downtime_hours", "verdict")}} if exp else {"available": False, "reason": "no experiment account"}),
+                    "win_rate", "profit_factor", "realized_usdt", "net_pnl_usdt", "net_return", "equity", "max_drawdown",
+                    "downtime_hours", "validation_status", "verdict", "unavailable")}} if exp else
+                    {"available": False, "reason": "no experiment account"}),
                 "approved_prospective_paper": {"available": False, "reason": "no strategy is approved for paper trading"},
+                "exchange_testnet": testnet,
                 "real_money": {"available": False, "reason": "live trading is locked (no strategy passed validation)"},
             })
         return redact_obj({"mode": settings.mode, "labels": EVIDENCE_LABELS, "rows": rows,

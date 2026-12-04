@@ -37,6 +37,13 @@ x-experiment: &experiment
   mem_limit: 1g
   cpus: 0.75
   stop_grace_period: 60s
+  # Healthy only while the bot loop writes fresh heartbeats (TM_HEALTH_STATE is set per service).
+  healthcheck: &heartbeat_health
+    test: ["CMD", "python", "scripts/healthcheck.py"]
+    interval: 120s
+    timeout: 15s
+    retries: 3
+    start_period: 600s
 
 services:
   # Paper trading bot: V2 decision engine (Freqtrade dry-run). Holds cash unless a strategy is approved.
@@ -73,6 +80,9 @@ services:
       trade --config config.paper.json --config config/overrides/ai_shadow.json
       --strategy TradeMindStrategy --freqaimodel TradeMindLGBMRegressor
       --logfile user_data/logs/ai_shadow/freqtrade.log
+    environment:
+      TM_HEALTH_STATE: user_data/state/ai_shadow
+    healthcheck: *heartbeat_health
     restart: unless-stopped
     mem_limit: 3g
     cpus: 2.0
@@ -116,6 +126,12 @@ services:
       - ./frontend/dist:/workspace/frontend/dist:ro
     ports:
       - "127.0.0.1:8090:8090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/health', timeout=5)"]
+      interval: 120s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     restart: unless-stopped
     mem_limit: 512m
     cpus: 0.5
@@ -125,6 +141,8 @@ services:
   tradebot-exp-bo1h:
     <<: *experiment
     container_name: tradebot-exp-bo1h
+    environment:
+      TM_HEALTH_STATE: user_data/state/experiments/EXP_BO1H_v1
     command: >-
       trade --config config.paper.json --config config/experiments/EXP_BO1H_v1/override.json
       --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_BO1H_v1/freqtrade.log
@@ -132,6 +150,8 @@ services:
   tradebot-exp-bo4h:
     <<: *experiment
     container_name: tradebot-exp-bo4h
+    environment:
+      TM_HEALTH_STATE: user_data/state/experiments/EXP_BO4H_v1
     command: >-
       trade --config config.paper.json --config config/experiments/EXP_BO4H_v1/override.json
       --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_BO4H_v1/freqtrade.log
@@ -139,6 +159,8 @@ services:
   tradebot-exp-mom4h:
     <<: *experiment
     container_name: tradebot-exp-mom4h
+    environment:
+      TM_HEALTH_STATE: user_data/state/experiments/EXP_MOM4H_v1
     command: >-
       trade --config config.paper.json --config config/experiments/EXP_MOM4H_v1/override.json
       --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_MOM4H_v1/freqtrade.log
@@ -146,9 +168,22 @@ services:
   tradebot-exp-adapt4h:
     <<: *experiment
     container_name: tradebot-exp-adapt4h
+    environment:
+      TM_HEALTH_STATE: user_data/state/experiments/EXP_ADAPT4H_v1
     command: >-
       trade --config config.paper.json --config config/experiments/EXP_ADAPT4H_v1/override.json
       --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_ADAPT4H_v1/freqtrade.log
+
+  # V4: the improved BO_V3@4h candidate (C3_breakout, frozen last-block selection). Pre-registered in
+  # config/prospective_v4.json before it started. Separate from EXP_BO4H_v1 (the V2 rule).
+  tradebot-exp-bo4hv3:
+    <<: *experiment
+    container_name: tradebot-exp-bo4hv3
+    environment:
+      TM_HEALTH_STATE: user_data/state/experiments/EXP_BO4H_V3_v1
+    command: >-
+      trade --config config.paper.json --config config/experiments/EXP_BO4H_V3_v1/override.json
+      --strategy TradeMindV2Strategy --logfile user_data/logs/experiments/EXP_BO4H_V3_v1/freqtrade.log
 
   # LIVE (real money). Never started by default. `make live` runs the interactive preflight first.
   tradebot-live:
